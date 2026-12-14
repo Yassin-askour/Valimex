@@ -1,0 +1,47 @@
+"Source zone ID"	"Source zone"	"Zone ID"	"Source members"	Result
+1	"MARRAKECH ZONE"	12	40	populated
+2	"Tetouan Zone"	13	16	populated
+3	"Errachidia Zone"	14	14	populated
+4	"Oujda Zone"	15	35	populated
+5	"Nador Zone"	16	31	populated
+6	"Khouribga Zone"	17	9	populated
+11	"Kenitra Zone"	18	5	populated
+14	"Rabat Zone"	19	2	populated
+15	"Ouarzazat Zone"	20	23	populated
+17	"Agadir Zone"	21	20	populated
+18	"Fes Zone"	22	5	populated
+20	"berchid zone"	23	11	populated
+21	"Al Hoceima Zone"	24	11	populated
+23	"Essaouira Zone"	25	13	populated
+24	"Tanger Zone"	26	2	populated
+26			0	"omitted placeholder"
+29	"Taza Zone"	27	19	populated
+31	"Safi Zone"	28	11	populated
+34	"Casablanca Zone"	11	144	populated
+35	"Meknes Zone"	29	24	populated
+37	"El Jadida Zone"	30	37	populated
+39	"Guelmim Zone"	31	10	populated
+40	"Beni Mellal Zone"	32	48	populated
+45	"Ouazzane Zone"	33	5	populated
+50	"Zone - 8"		0	"omitted placeholder"
+54	"ZONE - MOHAMEDIA"	34	4	populated
+58	"Zone - 7"		0	"omitted placeholder"
+59	MARRAKECH-ENVIRONS	35	0	"inactive empty zone"
+60	"ZONE - AFDAS"	36	33	populated
+61	"AGADIR ZONE 2"	37	2	populated
+62	"Zone - 6"		0	"omitted placeholder"
+63	"Zone - 5"		0	"omitted placeholder"
+64	"SIDI KACEM"	38	12	populated
+65	"Zone - 4"		0	"omitted placeholder"
+66	"SALE ZONE"	39	3	populated
+67	"TEMARA ZONE"	40	9	populated
+68	"Zone - 3"		0	"omitted placeholder"
+69	"Zone - 2"		0	"omitted placeholder"
+70	"Zone - 1"		0	"omitted placeholder"
+71	"TAROUDANT ZONE"	41	21	populated
+72	"LARACHE ZONE"	42	6	populated
+73	"LAAYOUNE ZONE"	43	1	populated
+74	"DAKHLA ZONE"	44	2	populated
+75	"CHTOUKA AIT BAHA ZONE"	45	9	populated
+76	"TIZNIT ZONE"	46	9	populated
+77	"Region fes"	47	12	populated

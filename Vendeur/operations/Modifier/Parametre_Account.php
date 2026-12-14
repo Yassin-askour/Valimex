@@ -1,0 +1,6 @@
+<?php
+require __DIR__ . '/../../Config/config.php';
+require __DIR__ . '/../verify.php';
+
+header('Location: ' . Vendeur_URL_ . 'Parametre_Account', true, 303);
+exit;

@@ -1,0 +1,369 @@
+"Source rows"	Location	"City ID"	Result	"Operational zone"	Delivery/return/min/max	Note
+1	Casablanca	504	matched	Casablanca	18/0/12/12	
+12	"Sidi Rahal"	501	matched	Casablanca	29/0/12/12	
+7	"Ain Harrouda"	508	added	Unassigned	33/0/12/12	
+8	Deroua	509	added	Unassigned	33/0/12/12	
+9	Nouasser	506	matched	Casablanca	33/0/12/12	
+10	Médiouna	510	added	Unassigned	33/0/12/12	
+"11, 13"	"Tit Mellil"	511	added	Unassigned	33/0/12/12	"Equivalent rows with identical tariffs."
+2	Mohammedia	512	added	Unassigned	35/0/12/12	
+3	Bouskoura	505	matched	Casablanca	35/0/12/12	
+4	"Dar Bouazza"	499	matched	Casablanca	35/0/12/12	
+5	Errahma	503	matched	Casablanca	35/0/12/12	
+6	Tamaris	502	matched	Casablanca	35/0/12/12	
+14	Marrakech	513	added	Unassigned	35/0/24/24	
+15	Meknès	514	added	Unassigned	35/0/24/24	
+16	Tétouan	515	added	Unassigned	35/0/24/24	
+17	Kénitra	516	added	Unassigned	35/0/24/24	
+18	Rabat	517	added	Unassigned	35/0/24/24	
+19	Salé	518	added	Unassigned	35/0/24/24	
+20	"Salé El Jadida"	519	added	Unassigned	35/0/24/24	
+21	Témara	520	added	Unassigned	35/0/24/24	
+22	Agadir	521	added	Unassigned	35/0/24/24	
+23	Fès	522	added	Unassigned	35/0/24/24	
+24	Berrechid	523	added	Unassigned	35/0/24/24	
+25	"Had Soualem"	500	matched	Casablanca	35/0/24/24	
+26	Tanger	524	added	Unassigned	35/0/24/24	
+27	Safi	525	added	Unassigned	35/0/24/24	
+28	"El Jadida"	526	added	Unassigned	35/0/24/24	
+29	Bouznika	527	added	Unassigned	35/0/24/24	
+30	"Ait Addou"	528	added	Unassigned	35/0/24/24	
+"31, 223"	Agdz		review		"35/0/24/24 / 45/0/24/72"	"Conflicting delivery fees or estimates in the source rows."
+43	Settat	529	added	Unassigned	35/0/24/24	
+44	"Beni Mellal"	530	added	Unassigned	35/0/24/24	
+32	Bouderbala	531	added	Unassigned	37/0/24/24	
+33	Chefchaouen	532	added	Unassigned	37/0/24/24	
+34	"Sidi Bouzid"	533	added	Unassigned	37/0/24/24	
+"35, 311"	Zoumi		review		"37/0/24/24 / 45/0/24/72"	"Conflicting delivery fees or estimates in the source rows."
+"36, 294"	"Oulad Berhili"		review		"37/0/24/24 / 45/0/24/72"	"Conflicting delivery fees or estimates in the source rows."
+37	"Ait Balouna"	534	added	Unassigned	39/0/24/24	
+38	Toumliwana	535	added	Unassigned	39/0/24/24	
+39	Igoudmanet	536	added	Unassigned	39/0/24/24	
+40	Mrimina	537	added	Unassigned	39/0/24/24	
+41	Battou	538	added	Unassigned	39/0/24/24	
+42	"Guelta Zemmur"	539	added	Unassigned	39/0/24/24	
+45	Rehamna	540	added	Unassigned	40/0/24/24	
+46	"Tnine Mhaya"	541	added	Unassigned	45/0/24/72	
+47	"Ain Taoujdate"	542	added	Unassigned	45/0/24/72	
+48	"Sabaa Aiyoun"	543	added	Unassigned	45/0/24/72	
+49	Boufakrane	544	added	Unassigned	45/0/24/72	
+50	"El Hajeb"	545	added	Unassigned	45/0/24/72	
+51	Agourai	546	added	Unassigned	45/0/24/72	
+52	Boujdour	547	added	Unassigned	45/0/24/72	
+53	Martil	548	added	Unassigned	45/0/24/72	
+54	M’diq	549	added	Unassigned	45/0/24/72	
+55	Fnideq	550	added	Unassigned	45/0/24/72	
+56	Errachidia	551	added	Unassigned	45/0/24/72	
+57	Oujda	552	added	Unassigned	45/0/24/72	
+58	Nador	553	added	Unassigned	45/0/24/72	
+59	Selouane	554	added	Unassigned	45/0/24/72	
+60	"Al Aaroui"	555	added	Unassigned	45/0/24/72	
+61	Zaio	556	added	Unassigned	45/0/24/72	
+62	Driouch	557	added	Unassigned	45/0/24/72	
+63	Khouribga	558	added	Unassigned	45/0/24/72	
+64	"Oued Zem"	559	added	Unassigned	45/0/24/72	
+65	Boulanouar	560	added	Unassigned	45/0/24/72	
+66	Boujniba	561	added	Unassigned	45/0/24/72	
+67	"Bir Mezoui"	562	added	Unassigned	45/0/24/72	
+68	Khemisset	563	added	Unassigned	45/0/24/72	
+69	Tiflet	564	added	Unassigned	45/0/24/72	
+70	Dakhla	565	added	Unassigned	45/0/24/72	
+71	"Sidi Taibi"	566	added	Unassigned	45/0/24/72	
+72	"Sidi Yahya El Gharb"	567	added	Unassigned	45/0/24/72	
+73	"Allal Tazi"	568	added	Unassigned	45/0/24/72	
+74	"Mechra Bel Ksiri"	569	added	Unassigned	45/0/24/72	
+75	"Sidi Sliman"	570	added	Unassigned	45/0/24/72	
+76	"Sidi Kacem"	571	added	Unassigned	45/0/24/72	
+77	Mehdya	572	added	Unassigned	45/0/24/72	
+78	"Tan Tan"	573	added	Unassigned	45/0/24/72	
+79	Guelmim	574	added	Unassigned	45/0/24/72	
+80	Bouizakarne	575	added	Unassigned	45/0/24/72	
+"81, 244"	Lakhsas	576	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+82	Tarhjijt	577	added	Unassigned	45/0/24/72	
+83	"Ifrane Atlas Saghir"	578	added	Unassigned	45/0/24/72	
+84	Timoulay	579	added	Unassigned	45/0/24/72	
+85	"Sidi Ifni"	580	added	Unassigned	45/0/24/72	
+86	Tamesna	581	added	Unassigned	45/0/24/72	
+87	Skhirat	582	added	Unassigned	45/0/24/72	
+88	Ouarzazate	583	added	Unassigned	45/0/24/72	
+89	"Ait Zineb"	584	added	Unassigned	45/0/24/72	
+90	Tabounte	585	added	Unassigned	45/0/24/72	
+91	Tajda	586	added	Unassigned	45/0/24/72	
+92	Timdline	587	added	Unassigned	45/0/24/72	
+93	Tifoultoute	588	added	Unassigned	45/0/24/72	
+94	Ifrane	589	added	Unassigned	45/0/24/72	
+95	Azrou	590	added	Unassigned	45/0/24/72	
+96	Inezgane	591	added	Unassigned	45/0/24/72	
+97	Dcheira	592	added	Unassigned	45/0/24/72	
+98	"Ait Meloul"	593	added	Unassigned	45/0/24/72	
+99	"Sidi Bibi"	594	added	Unassigned	45/0/24/72	
+100	Taghazoute	595	added	Unassigned	45/0/24/72	
+101	"Ain Bida"	596	added	Unassigned	45/0/24/72	
+102	"Oulad Ettayeb"	597	added	Unassigned	45/0/24/72	
+103	"Ain Allah"	598	added	Unassigned	45/0/24/72	
+104	"Sidi Harazem"	599	added	Unassigned	45/0/24/72	
+105	Essmara	600	added	Unassigned	45/0/24/72	
+106	"Al Hoceima"	601	added	Unassigned	45/0/24/72	
+107	Ajdir	602	added	Unassigned	45/0/24/72	
+"108, 283"	Boukidan	603	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+109	"Ait Kamra"	604	added	Unassigned	45/0/24/72	
+110	Imzouren	605	added	Unassigned	45/0/24/72	
+111	Youssoufia	606	added	Unassigned	45/0/24/72	
+112	Essaouira	607	added	Unassigned	45/0/24/72	
+113	Ounagha	608	added	Unassigned	45/0/24/72	
+114	Taftecht	609	added	Unassigned	45/0/24/72	
+115	Mejji	610	added	Unassigned	45/0/24/72	
+116	Talmest	611	added	Unassigned	45/0/24/72	
+117	Akermoud	612	added	Unassigned	45/0/24/72	
+118	"Zaouiet Bouzarktoune"	613	added	Unassigned	45/0/24/72	
+119	Smimou	614	added	Unassigned	45/0/24/72	
+120	Tamanar	615	added	Unassigned	45/0/24/72	
+121	"Sidi Kaouki"	616	added	Unassigned	45/0/24/72	
+122	Mrirt	617	added	Unassigned	45/0/24/72	
+123	Khenifra	618	added	Unassigned	45/0/24/72	
+124	Benguerir	619	added	Unassigned	45/0/24/72	
+125	Taroudannt	620	added	Unassigned	45/0/24/72	
+126	"Oulad Teima"	621	added	Unassigned	45/0/24/72	
+127	"Ait Laaza"	622	added	Unassigned	45/0/24/72	
+128	Aoulouz	623	added	Unassigned	45/0/24/72	
+129	Irherm	624	added	Unassigned	45/0/24/72	
+130	Taliouine	625	added	Unassigned	45/0/24/72	
+131	"Sebt El Guerdane"	626	added	Unassigned	45/0/24/72	
+132	Berkane	627	added	Unassigned	45/0/24/72	
+133	Saidia	628	added	Unassigned	45/0/24/72	
+134	"Ras El Ma"	629	added	Unassigned	45/0/24/72	
+135	"Bni Drar"	630	added	Unassigned	45/0/24/72	
+136	Ahfir	631	added	Unassigned	45/0/24/72	
+137	Aklim	632	added	Unassigned	45/0/24/72	
+138	Zeghanghane	633	added	Unassigned	45/0/24/72	
+139	Farkhana	634	added	Unassigned	45/0/24/72	
+140	Taza	635	added	Unassigned	45/0/24/72	
+141	Guercif	636	added	Unassigned	45/0/24/72	
+142	Tiznit	637	added	Unassigned	45/0/24/72	
+143	"Had Hrara"	638	added	Unassigned	45/0/24/72	
+144	"Sebt Gzoula"	639	added	Unassigned	45/0/24/72	
+145	"Tleta Sidi Bouguedra"	640	added	Unassigned	45/0/24/72	
+146	Larache	641	added	Unassigned	45/0/24/72	
+147	"Ksar El Kebir"	642	added	Unassigned	45/0/24/72	
+148	"Sidi Messaoud"	643	added	Unassigned	45/0/24/72	
+149	"El Kelaa Des Sraghna"	644	added	Unassigned	45/0/24/72	
+150	Azemmour	645	added	Unassigned	45/0/24/72	
+"151, 238"	"Moulay Abdellah"	646	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+152	Oualidia	647	added	Unassigned	45/0/24/72	
+153	"Sidi Bennour"	648	added	Unassigned	45/0/24/72	
+154	"Beni Ansar"	649	added	Unassigned	45/0/24/72	
+155	Izemmouren	650	added	Unassigned	45/0/24/72	
+156	Laayoune	651	added	Unassigned	45/0/24/72	
+157	"El Marsa"	652	added	Unassigned	45/0/24/72	
+158	"Fquih Ben Salah"	653	added	Unassigned	45/0/24/72	
+159	"Sebt Oulad Nemma"	654	added	Unassigned	45/0/24/72	
+160	Afourer	655	added	Unassigned	45/0/24/72	
+161	"Ouled Yaiche"	656	added	Unassigned	45/0/24/72	
+162	"El Ksiba"	657	added	Unassigned	45/0/24/72	
+163	"Ain Aouda"	658	added	Unassigned	45/0/24/72	
+164	Tamansourt	659	added	Unassigned	45/0/24/72	
+165	Benslimane	660	added	Unassigned	45/0/24/72	
+166	"Kasbah Tadla"	661	added	Unassigned	45/0/24/72	
+167	Chemaia	662	added	Unassigned	45/0/24/72	
+168	Ourika	663	added	Unassigned	45/0/24/72	
+169	Tahannaout	664	added	Unassigned	45/0/24/72	
+170	"Ait Ourir"	665	added	Unassigned	45/0/24/72	
+171	Touama	666	added	Unassigned	45/0/24/72	
+172	Oudaya	667	added	Unassigned	45/0/24/72	
+173	Chichaoua	668	added	Unassigned	45/0/24/72	
+174	Assilah	669	added	Unassigned	45/0/24/72	
+175	Sefrou	670	added	Unassigned	45/0/24/72	
+176	Taourirt	671	added	Unassigned	45/0/24/72	
+177	Chouiter	672	added	Unassigned	45/0/24/72	
+178	"Sidi Allal El Bahraoui"	673	added	Unassigned	45/0/24/72	
+179	Romani	674	added	Unassigned	45/0/24/72	
+180	Oualmas	675	added	Unassigned	45/0/24/72	
+181	Ouazzane	676	added	Unassigned	45/0/24/72	
+182	"Ain Dorij"	677	added	Unassigned	45/0/24/72	
+183	Masmouda	678	added	Unassigned	45/0/24/72	
+184	"Sidi Redouane"	679	added	Unassigned	45/0/24/72	
+185	Asjen	680	added	Unassigned	45/0/24/72	
+186	Moqrisset	681	added	Unassigned	45/0/24/72	
+187	Harhoura	682	added	Unassigned	45/0/24/72	
+188	Laattaouia	683	added	Unassigned	45/0/24/72	
+189	Rissani	684	added	Unassigned	45/0/24/72	
+190	Arfoud	685	added	Unassigned	45/0/24/72	
+191	Merzouga	686	added	Unassigned	45/0/24/72	
+192	Taddart	687	added	Unassigned	45/0/24/72	
+193	"Bni Bouayach"	688	added	Unassigned	45/0/24/72	
+194	Azilal	689	added	Unassigned	45/0/24/72	
+195	Ouaouizeght	690	added	Unassigned	45/0/24/72	
+196	Bejaad	691	added	Unassigned	45/0/24/72	
+197	Tinghir	692	added	Unassigned	45/0/24/72	
+198	"Boumalne Dades"	693	added	Unassigned	45/0/24/72	
+199	"Kalaat Mgouna"	694	added	Unassigned	45/0/24/72	
+200	Alnif	695	added	Unassigned	45/0/24/72	
+201	"Bou Adel"	696	added	Unassigned	45/0/24/72	
+202	Khlalfa	697	added	Unassigned	45/0/24/72	
+203	"Ain Mediouna"	698	added	Unassigned	45/0/24/72	
+204	"Ain Aicha"	699	added	Unassigned	45/0/24/72	
+205	Taounate	700	added	Unassigned	45/0/24/72	
+206	Awrir	701	added	Unassigned	45/0/24/72	
+207	"Ait Amira"	702	added	Unassigned	45/0/24/72	
+208	Belfaa	703	added	Unassigned	45/0/24/72	
+209	Anza	704	added	Unassigned	45/0/24/72	
+210	Derdara	705	added	Unassigned	45/0/24/72	
+211	"Bab Taza"	706	added	Unassigned	45/0/24/72	
+212	Akchour	707	added	Unassigned	45/0/24/72	
+213	"Bab Berred"	708	added	Unassigned	45/0/24/72	
+214	"El Jebeha"	709	added	Unassigned	45/0/24/72	
+215	Midelt	710	added	Unassigned	45/0/24/72	
+"216, 291"	Jerada	711	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+"217, 302, 303"	Bouarfa	712	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+"218, 292"	"El Aïoun Sidi Mellouk"	713	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+219	Zagora	714	added	Unassigned	45/0/24/72	
+220	Tamegroute	715	added	Unassigned	45/0/24/72	
+221	Tagomite	716	added	Unassigned	45/0/24/72	
+222	"Mhamid Lghezlane"	717	added	Unassigned	45/0/24/72	
+224	Nkob	718	added	Unassigned	45/0/24/72	
+225	Tazzarine	719	added	Unassigned	45/0/24/72	
+226	Taghbalte	720	added	Unassigned	45/0/24/72	
+227	Errich	721	added	Unassigned	45/0/24/72	
+"228, 279"	Missour	722	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+229	Boumia	723	added	Unassigned	45/0/24/72	
+230	Tinjdad	724	added	Unassigned	45/0/24/72	
+231	Gulmima	725	added	Unassigned	45/0/24/72	
+232	"Sidi Bouknadel"	726	added	Unassigned	45/0/24/72	
+233	Imintanoute	727	added	Unassigned	45/0/24/72	
+234	Demnate	728	added	Unassigned	45/0/24/72	
+235	"Ouad Laou"	729	added	Unassigned	45/0/24/72	
+236	"Cabo Negro"	730	added	Unassigned	45/0/24/72	
+237	"Khmiss Zemamera"	731	added	Unassigned	45/0/24/72	
+"239, 264"	"Sidi Smaïl"	732	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+240	"Oulad Fraj"	733	added	Unassigned	45/0/24/72	
+241	Mellalyène	734	added	Unassigned	45/0/24/72	
+"242, 243"	Assa	735	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+245	Aoufous	736	added	Unassigned	45/0/24/72	
+246	Boudnib	737	added	Unassigned	45/0/24/72	
+247	"Ben Ahmed"	738	added	Unassigned	45/0/24/72	
+248	"Sidi Bou Othmane"	739	added	Unassigned	45/0/24/72	
+249	Asni	740	added	Unassigned	45/0/24/72	
+250	"Souk Elarbaa Du Gharb"	741	added	Unassigned	45/0/24/72	
+251	"Ajdir (Taza)"	742	added	Unassigned	45/0/24/72	
+252	Azla	743	added	Unassigned	45/0/24/72	
+253	Marina		review		45/0/24/72	"Marina lacks a locality qualifier."
+254	"Ain Atig"	744	added	Unassigned	45/0/24/72	
+255	"Mers Lkhir"	745	added	Unassigned	45/0/24/72	
+256	"Sidi Yahya Zair"	746	added	Unassigned	45/0/24/72	
+257	"Ain Chgeg"	747	added	Unassigned	45/0/24/72	
+258	"Jorf Sfer"	748	added	Unassigned	45/0/24/72	
+259	"Bir Jdid"	749	added	Unassigned	45/0/24/72	
+260	Midar	750	added	Unassigned	45/0/24/72	
+261	Tamsaman	751	added	Unassigned	45/0/24/72	
+262	Tafarist	752	added	Unassigned	45/0/24/72	
+263	Bentayab	753	added	Unassigned	45/0/24/72	
+265	"El Gara"	754	added	Unassigned	45/0/24/72	
+266	"Bni Oukil"	755	added	Unassigned	45/0/24/72	
+267	"Jemaat Shaim"	756	added	Unassigned	45/0/24/72	
+268	"Beni Kla"	757	added	Unassigned	45/0/24/72	
+269	"Jorf El Melha"	758	added	Unassigned	45/0/24/72	
+270	Tikiwine	759	added	Unassigned	45/0/24/72	
+271	Arzou-Agadir	760	added	Unassigned	45/0/24/72	
+272	"El Outia"	761	added	Unassigned	45/0/24/72	
+273	"Tizi Ousli"	762	added	Unassigned	45/0/24/72	
+274	Merzoqa		review		45/0/24/72	"Merzoqa may be a variant of Merzouga, but the separate source row gives no confirming detail."
+275	Tahla	763	added	Unassigned	45/0/24/72	
+276	Mrija	764	added	Unassigned	45/0/24/72	
+"277, 370"	"Had Oulad Zbaïr"	765	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+278	"El Cap"		review		45/0/24/72	"El Cap lacks a locality qualifier."
+"280, 376"	Azghar		review		45/0/24/72	"Azghar occurs twice and can refer to more than one locality."
+281	"Ait Hicham"	766	added	Unassigned	45/0/24/72	
+282	Talla		review		45/0/24/72	"Talla and Tala cannot be disambiguated from the table."
+284	Swani	767	added	Unassigned	45/0/24/72	
+285	"Skhour Rhamna"	768	added	Unassigned	45/0/24/72	
+286	"Imouzar Kandar"	769	added	Unassigned	45/0/24/72	
+"287, 365"	"Oued Amlil"	770	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+288	Biougra	771	added	Unassigned	45/0/24/72	
+289	Mensouria	772	added	Unassigned	45/0/24/72	
+290	Tighsalin	773	added	Unassigned	45/0/24/72	
+293	Kkerrouchen	774	added	Unassigned	45/0/24/72	
+295	Ghafsai	775	added	Unassigned	45/0/24/72	
+296	Tata	776	added	Unassigned	45/0/24/72	
+297	"Moulay Yacoub"	777	added	Unassigned	45/0/24/72	
+298	"Ait Ishak"	778	added	Unassigned	45/0/24/72	
+299	"Ighrem Laalam"	779	added	Unassigned	45/0/24/72	
+"300, 301"	"Sidi Jaber"	780	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+304	Figuig	781	added	Unassigned	45/0/24/72	
+305	"Ksar Sghir"	782	added	Unassigned	45/0/24/72	
+306	"Oulad Ayad"	783	added	Unassigned	45/0/24/72	
+307	"Dar Oulad Zidoune"	784	added	Unassigned	45/0/24/72	
+308	"Zaouiat Cheikh"	785	added	Unassigned	45/0/24/72	
+309	"Moulay Bouaza"	786	added	Unassigned	45/0/24/72	
+310	Laouamra	787	added	Unassigned	45/0/24/72	
+312	Aglmous	788	added	Unassigned	45/0/24/72	
+313	Houara	789	added	Unassigned	45/0/24/72	
+314	Mireleft	790	added	Unassigned	45/0/24/72	
+315	Tilmia	791	added	Unassigned	45/0/24/72	
+316	Bouljami	792	added	Unassigned	45/0/24/72	
+317	"Ait Marghade"	793	added	Unassigned	45/0/24/72	
+318	Msemriro	794	added	Unassigned	45/0/24/72	
+319	Taadadati	795	added	Unassigned	45/0/24/72	
+320	"Ait Karmas"		review		45/0/24/72	"Ait karmas may be a different locality from Ait Kamra. No reliable match was established."
+321	"Bab Attoutchy"	796	added	Unassigned	45/0/24/72	
+322	Tiidrinas	797	added	Unassigned	45/0/24/72	
+323	"Ait Hanik"	798	added	Unassigned	45/0/24/72	
+324	Tamtetouchte	799	added	Unassigned	45/0/24/72	
+325	Timkitek	800	added	Unassigned	45/0/24/72	
+326	Akouras	801	added	Unassigned	45/0/24/72	
+327	"Ait Oulghouma"	802	added	Unassigned	45/0/24/72	
+328	Illigha	803	added	Unassigned	45/0/24/72	
+329	"Foum Zguid"	804	added	Unassigned	45/0/24/72	
+330	"El Merja"	805	added	Unassigned	45/0/24/72	
+331	Hassilabied	806	added	Unassigned	45/0/24/72	
+332	"Ait Chaib Rass"	807	added	Unassigned	45/0/24/72	
+333	Tadaout	808	added	Unassigned	45/0/24/72	
+334	Alnifa		review		45/0/24/72	"Alnifa may be a variant of Alnif, but the separate source row gives no confirming detail."
+335	Tanout	809	added	Unassigned	45/0/24/72	
+336	"Ait Kherdi"	810	added	Unassigned	45/0/24/72	
+337	Tifirit	811	added	Unassigned	45/0/24/72	
+338	Oumjrane	812	added	Unassigned	45/0/24/72	
+339	Takchawa	813	added	Unassigned	45/0/24/72	
+340	Tarnawa	814	added	Unassigned	45/0/24/72	
+341	Aghallal	815	added	Unassigned	45/0/24/72	
+342	"Al Mahbes"	816	added	Unassigned	45/0/24/72	
+343	"Al Farssia"	817	added	Unassigned	45/0/24/72	
+344	Tifariti	818	added	Unassigned	45/0/24/72	
+345	"Bir Lehlou"	819	added	Unassigned	45/0/24/72	
+346	"Oum Dreyga"	820	added	Unassigned	45/0/24/72	
+347	Lqliaa	821	added	Unassigned	45/0/24/72	
+348	Madagh	822	added	Unassigned	45/0/24/72	
+349	Regada	823	added	Unassigned	45/0/24/72	
+350	Jaadar	824	added	Unassigned	45/0/24/72	
+351	Bouarg	825	added	Unassigned	45/0/24/72	
+352	Arkman	826	added	Unassigned	45/0/24/72	
+353	Teztoutin	827	added	Unassigned	45/0/24/72	
+354	"Dar El Kebdani"	828	added	Unassigned	45/0/24/72	
+355	Taouima	829	added	Unassigned	45/0/24/72	
+356	Ihdaden	830	added	Unassigned	45/0/24/72	
+357	Kassita	831	added	Unassigned	45/0/24/72	
+358	Crona	832	added	Unassigned	45/0/24/72	
+359	"Ouled Settout"	833	added	Unassigned	45/0/24/72	
+360	Boudinar	834	added	Unassigned	45/0/24/72	
+361	Anwal	835	added	Unassigned	45/0/24/72	
+362	Amzarou	836	added	Unassigned	45/0/24/72	
+363	Mariouari	837	added	Unassigned	45/0/24/72	
+364	Bouhlou	838	added	Unassigned	45/0/24/72	
+366	Aknoul	839	added	Unassigned	45/0/24/72	
+367	Bourd	840	added	Unassigned	45/0/24/72	
+368	"Sidi Ali Bourakba"	841	added	Unassigned	45/0/24/72	
+369	"Ain Hamra"	842	added	Unassigned	45/0/24/72	
+371	Kaldman	843	added	Unassigned	45/0/24/72	
+372	Issagen	844	added	Unassigned	45/0/24/72	
+373	Targist	845	added	Unassigned	45/0/24/72	
+374	Tala		review		45/0/24/72	"Talla and Tala cannot be disambiguated from the table."
+375	Souani	846	added	Unassigned	45/0/24/72	
+377	Debdou	847	added	Unassigned	45/0/24/72	
+378	Tendrara	848	added	Unassigned	45/0/24/72	
+"379, 387"	"Aïn Beni Mathar"	849	added	Unassigned	45/0/24/72	"Equivalent rows with identical tariffs."
+380	Bergem	850	added	Unassigned	45/0/24/72	
+381	"Cafe Maure"		review		45/0/24/72	"Cafe maure lacks a locality qualifier."
+382	Lamris	851	added	Unassigned	45/0/24/72	
+383	"Naima Région"	852	added	Unassigned	45/0/24/72	
+384	"Moulay Bousselham"	853	added	Unassigned	45/0/24/72	
+385	Khenichet	854	added	Unassigned	45/0/24/72	
+386	"Lalla Mimouna"	855	added	Unassigned	45/0/24/72	

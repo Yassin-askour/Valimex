@@ -1,0 +1,220 @@
+.account-courier {
+    --bs-body-font-family: Inter, "Segoe UI", sans-serif;
+    --bs-body-bg: #f2ecfb;
+    --bs-body-color: #201234;
+    --bs-primary: #6632b8;
+    --bs-primary-rgb: 102, 50, 184;
+}
+
+.account-courier .layout-page { background: #f2ecfb; }
+.account-courier .account-courier-brand {
+    display: block;
+    width: 11.5rem;
+    height: 3.25rem;
+    overflow: hidden;
+    border-radius: .35rem;
+}
+.account-courier .account-courier-brand img { width: 100%; height: 100%; object-fit: cover; }
+.account-courier .menu-inner > .menu-item.active > .menu-link {
+    background: #ece0fa;
+    color: #54249d;
+}
+
+.account-content {
+    --account-surface: var(--seller-panel, var(--admin-panel, #fff));
+    --account-field: var(--seller-field, var(--admin-field, #fffdff));
+    --account-text: var(--seller-ink, var(--admin-ink, #201234));
+    --account-muted: var(--seller-muted, var(--admin-muted, #605078));
+    --account-line: var(--seller-line, var(--admin-line, #e2d8f1));
+    --account-input: var(--seller-input-line, var(--admin-input, #cdbde3));
+    --account-accent: var(--seller-accent, var(--admin-accent, #6632b8));
+    --account-link: var(--seller-accent-ink, var(--admin-link, #54249d));
+    --account-soft: var(--seller-accent-soft, var(--admin-accent-soft, #ece0fa));
+    --account-focus: var(--seller-focus, var(--admin-focus, #763dc4));
+    --account-error-color: var(--seller-red, var(--admin-red, #a52b48));
+    --account-success-color: var(--seller-green, var(--admin-green, #17633f));
+    --account-gutter: var(--seller-gutter, var(--admin-gutter, clamp(1rem, 2vw, 1.65rem)));
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 81rem;
+    margin-inline: auto;
+    padding: var(--account-gutter);
+    padding-bottom: calc(var(--account-gutter) * 2);
+    color: var(--account-text);
+}
+
+.account-content > h1 {
+    margin: 0 0 1.15rem;
+    color: inherit;
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+.valimex-seller .account-content { padding-top: .2rem; }
+
+.account-overview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.45rem);
+    margin-bottom: 1.15rem;
+    border: 1px solid var(--account-line);
+    border-radius: 1.1rem;
+    background: var(--account-surface);
+}
+
+.account-avatar {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: 0 0 3.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--account-soft);
+    color: var(--account-link);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-overview-name { display: grid; gap: .15rem; flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.account-overview-name strong { font-size: 1.1rem; }
+.account-overview-name span { color: var(--account-muted); font-size: .875rem; }
+.account-overview-links { display: flex; flex-wrap: wrap; gap: .35rem .6rem; }
+.account-overview-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.55rem;
+    padding: .35rem .65rem;
+    border-radius: .5rem;
+    color: var(--account-link);
+    font-weight: 650;
+    font-size: .875rem;
+}
+.account-overview-links a:hover { background: var(--account-soft); }
+
+.account-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.15rem;
+}
+.account-card {
+    min-width: 0;
+    padding: clamp(1rem, 2.3vw, 1.6rem);
+    border: 1px solid var(--account-line);
+    border-radius: 1.1rem;
+    background: var(--account-surface);
+    box-shadow: var(--seller-shadow, var(--admin-shadow, 0 5px 18px #3a1a6509));
+    scroll-margin-top: 6.5rem;
+}
+.account-card h2 {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0 0 1.15rem;
+    color: inherit;
+    font-size: clamp(1.12rem, 2vw, 1.35rem);
+    font-weight: 750;
+}
+.account-card h2 i { color: var(--account-link); font-size: 1.32rem; }
+.account-form, .account-extra { display: grid; gap: .9rem; min-width: 0; margin: 0; }
+.account-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.account-extra {
+    padding: .3rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--account-line);
+}
+.account-extra legend {
+    float: none;
+    width: auto;
+    padding-inline-end: .7rem;
+    margin: 0;
+    color: var(--account-text);
+    font-size: .9rem;
+    font-weight: 700;
+}
+.account-field, .account-field > div { min-width: 0; }
+.account-field label {
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--account-text);
+    font-size: .875rem;
+    font-weight: 650;
+}
+.account-field label span { color: var(--account-link); }
+.account-content .account-field .form-control, .account-content .account-field .form-select {
+    min-height: 2.8rem;
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid var(--account-input);
+    border-radius: .6rem;
+    background-color: var(--account-field);
+    color: var(--account-text);
+    font-size: .95rem;
+}
+.account-content .account-field [aria-invalid="true"] { border-color: var(--account-error-color); }
+.account-content :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--account-focus);
+    outline-offset: 2px;
+}
+.account-password-input { position: relative; }
+.account-password-input:has(button:not([hidden])) input { padding-inline-end: 3rem; }
+.account-password-toggle {
+    position: absolute;
+    inset: 1px 1px 1px auto;
+    display: grid;
+    place-items: center;
+    width: 2.7rem;
+    border: 0;
+    border-radius: .5rem;
+    background: transparent;
+    color: var(--account-link);
+    font-size: 1.2rem;
+}
+.account-password-toggle[hidden] { display: none; }
+.account-password-toggle:hover, .account-password-toggle[aria-pressed="true"] { background: var(--account-soft); }
+.account-hint, .account-error, .account-readonly {
+    margin: .35rem 0 0;
+    color: var(--account-muted);
+    font-size: .82rem;
+    overflow-wrap: anywhere;
+}
+.account-error { color: var(--account-error-color); }
+.account-readonly { display: flex; flex-wrap: wrap; gap: .25rem .55rem; margin: 0; }
+.account-readonly strong { color: var(--account-text); }
+.account-alert, .account-notice {
+    margin-bottom: 1rem;
+    padding: .7rem .85rem;
+    border: 1px solid currentColor;
+    border-radius: .55rem;
+    color: var(--account-error-color);
+    background: var(--account-surface);
+}
+.account-notice { color: var(--account-success-color); }
+.account-submit {
+    min-height: 2.8rem;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: .6rem;
+    background: var(--account-accent);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 700;
+}
+.account-submit:hover { background: var(--seller-accent-hover, var(--admin-accent-hover, #512290)); }
+
+@media (max-width: 1023px) {
+    .account-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 575px) {
+    .account-form-grid { grid-template-columns: minmax(0, 1fr); }
+    .account-overview-links { width: 100%; }
+    .account-submit { width: 100%; }
+}

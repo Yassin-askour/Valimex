@@ -1,0 +1,7 @@
+/* Shared shipment badge colors for both VALIMEX workspaces. */
+:is(.valimex-seller,.valimex-admin) [data-parcel-status="created"] { --parcel-slate-background: #eee4fb; --parcel-slate-foreground: #542884; }
+:is(.valimex-seller,.valimex-admin) [data-parcel-status="pickup_requested"] { --parcel-slate-background: #fff3cc; --parcel-slate-foreground: #73420a; }
+:is(.valimex-seller,.valimex-admin) [data-parcel-status="out_for_delivery"] { --parcel-orange-background: #eee1ff; --parcel-orange-foreground: #542884; }
+:is(.valimex-seller,.valimex-admin).dark-style [data-parcel-status="created"] { --parcel-slate-background: #433058; --parcel-slate-foreground: #e8cdfd; }
+:is(.valimex-seller,.valimex-admin).dark-style [data-parcel-status="pickup_requested"] { --parcel-slate-background: #453528; --parcel-slate-foreground: #ffd99a; }
+:is(.valimex-seller,.valimex-admin).dark-style [data-parcel-status="out_for_delivery"] { --parcel-orange-background: #472c69; --parcel-orange-foreground: #e7d1ff; }

@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteRule ^XXvendor(?:/|$) - [F,L,NC]
+RewriteRule ^(?:doc|Storage)/.*\.(?:php[0-9]*|phtml|phar|cgi|pl|shtml)(?:[./]|$) - [F,L,NC]
+RewriteRule ^doc/(cin|rib|contrat|reclamations)/([^/]+)$ Private_Document.php?kind=$1&name=$2 [B,END,NC]
+RewriteRule ^Storage/(historique|paiements)/([^/]+)$ Private_Document.php?kind=$1&name=$2 [B,END,NC]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
+

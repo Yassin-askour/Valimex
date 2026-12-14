@@ -1,0 +1,290 @@
+.tickets-container {
+    display: flex;
+    height: calc(100vh - 120px);
+}
+
+.tickets-sidebar {
+    width: 300px;
+    background: #fff;
+    border-right: 1px solid #eee;
+    padding: 15px;
+}
+
+.tickets-sidebar input,
+.tickets-sidebar select {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.tickets-list {
+    margin-top: 15px;
+}
+
+.tickets-list a {
+    display: block;
+    color: #00aaff;
+    margin-bottom: 10px;
+    text-decoration: none;
+}
+
+.tickets-main {
+    flex-grow: 1;
+    background: #e9ecf5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.new-ticket-btn {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: #555;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    flex-direction: column;
+}
+
+.new-ticket-btn span {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* ----------------- */
+/* Chat container / base */
+.chat-box {
+    width: 100%;
+    height: 100%;
+    background: #f4f7fb;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Messages area */
+.chat-messages {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding-right: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Single message row */
+.message {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    min-height: 40px;
+}
+
+/* Support (left) / vendeur (right) alignment */
+.message.support {
+    justify-content: flex-start;
+}
+
+.message.vendeur {
+    justify-content: flex-end;
+}
+
+/* Avatar */
+.message img.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(13, 110, 253, 0.08);
+    flex: 0 0 38px;
+}
+
+/* Bubble (the text container) */
+.bubble {
+    padding: 10px 12px;
+    border-radius: 12px;
+    max-width: 72%;
+    word-wrap: break-word;
+    box-shadow: 0 6px 18px rgba(99, 99, 120, 0.06);
+    line-height: 1.35;
+    position: relative;
+    display: inline-block;
+}
+
+/* Colors for support & vendeur */
+.message.support .bubble {
+    background: #ffffff;
+    /* light bubble for support */
+    color: #1f2d3d;
+    border: 1px solid rgba(16, 24, 40, 0.03);
+    border-top-left-radius: 6px;
+}
+
+.message.vendeur .bubble {
+    background: #fff6ea;
+    /* soft warm green/orange - adjust if you like */
+    color: #13323b;
+    border: 1px solid rgba(16, 24, 40, 0.03);
+    border-top-right-radius: 6px;
+}
+
+/* small meta line under bubble: timestamp / receipt / checks */
+.msg-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 6px;
+}
+
+/* seen ticks */
+.seen-status {
+    color: #0d6efd;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.none-seen-status {
+    color: #45474b4d;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* receipt/cherta badge */
+.badge-receipt {
+    background: linear-gradient(90deg, #e6f2ff, #dff0ff);
+    color: #054a91;
+    padding: 4px 8px;
+    border-radius: 14px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(5, 74, 145, 0.06);
+    border: 1px solid rgba(5, 74, 145, 0.06);
+}
+
+/* admin/support indicator (small circle or icon) */
+.meta-admin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #374151;
+    font-size: 12px;
+}
+
+/* example small circle for admin presence */
+.meta-admin .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0d6efd;
+    box-shadow: 0 1px 4px rgba(13, 110, 253, 0.18);
+}
+
+/* Attachments (images) inside bubble */
+.bubble img.attachment {
+    display: block;
+    margin-top: 8px;
+    max-width: 220px;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(16, 24, 40, 0.04);
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.03);
+}
+
+/* chat input area */
+.chat-input {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px solid rgba(16, 24, 40, 0.04);
+    background: transparent;
+}
+
+/* text input */
+.chat-input .form-control {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(16, 24, 40, 0.06);
+    box-shadow: none;
+    height: 42px;
+}
+
+/* buttons */
+.chat-input .btn {
+    height: 42px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* primary send */
+.chat-input .btn-primary {
+    background: #0d6efd;
+    border: 1px solid rgba(13, 110, 253, 0.12);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.12);
+}
+
+/* file attach button */
+.chat-input .btn-secondary {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid rgba(16, 24, 40, 0.06);
+}
+
+/* small responsive tweak for narrow screens */
+@media (max-width: 768px) {
+    .bubble {
+        max-width: 86%;
+        font-size: 14px;
+    }
+
+    .message img.avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .chat-input .form-control {
+        height: 40px;
+    }
+}
+
+/* custom scrollbar for chat messages (webkit) */
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(16, 24, 40, 0.06);
+    border-radius: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.statu-position {
+    position: absolute;
+    bottom: -25px;
+    right: 0;
+    width: 220px;
+    text-align: end;
+}

@@ -1,0 +1,659 @@
+"Source zone ID"	"Source zone"	"Source locality"	"Zone ID"	"City ID"	"Catalog name"	Reference	Result	"Tariff state"	"Tariff key"	"New tariff row"	"Review note"
+1	"MARRAKECH ZONE"	Marrakech	12	513	Marrakech	MRK	member	configured	forcelog:marrakech		
+1	"MARRAKECH ZONE"	Tamansourt	12	659	Tamansourt	TTS	member	configured	forcelog:tamansourt		
+1	"MARRAKECH ZONE"	Ourika	12	663	Ourika	ORK	member	configured	forcelog:ourika		
+1	"MARRAKECH ZONE"	Tahannaout	12	664	Tahannaout	TTH	member	configured	forcelog:tahannaout		
+1	"MARRAKECH ZONE"	"Ait Ourir"	12	665	"Ait Ourir"	TRR	member	configured	forcelog:ait-ourir		
+1	"MARRAKECH ZONE"	Touama	12	666	Touama	TOA	member	configured	forcelog:touama		
+1	"MARRAKECH ZONE"	Oudaya	12	667	Oudaya	ODY	member	configured	forcelog:oudaya		
+1	"MARRAKECH ZONE"	Chouiter	12	672	Chouiter	CHT	member	configured	forcelog:chouiter		
+1	"MARRAKECH ZONE"	Asni	12	740	Asni	ASN	member	configured	forcelog:asni		
+1	"MARRAKECH ZONE"	"Sidi Bou Othmane"	12	739	"Sidi Bou Othmane"	SBO	member	configured	forcelog:sidi-bou-othmane		
+1	"MARRAKECH ZONE"	"El Kelaa Des Sraghna"	12	644	"El Kelaa Des Sraghna"	EKD	member	configured	forcelog:el-kelaa-des-sraghna		
+1	"MARRAKECH ZONE"	Laattaouia	12	683	Laattaouia	LTT	member	configured	forcelog:laattaouia		
+1	"MARRAKECH ZONE"	Demnate	12	728	Demnate	DMN	member	configured	forcelog:demnate		
+1	"MARRAKECH ZONE"	"Skhour Rhamna"	12	768	"Skhour Rhamna"	SKN	member	configured	forcelog:skhour-rhamna		
+1	"MARRAKECH ZONE"	Rehamna	12	540	Rehamna	RHM	member	configured	forcelog:rehamna		
+1	"MARRAKECH ZONE"	Imintanoute	12	727	Imintanoute	MNT	member	configured	forcelog:imintanoute		
+1	"MARRAKECH ZONE"	Chichaoua	12	668	Chichaoua	CHC	member	configured	forcelog:chichaoua		
+1	"MARRAKECH ZONE"	"Ben Guerir"	12	619	Benguerir	BNG	member	configured	forcelog:benguerir		
+1	"MARRAKECH ZONE"	Tamelalt	12	856	Tamelalt	TMT	member	missing			
+1	"MARRAKECH ZONE"	"Douar Bouaazza"	12	857	"Douar Bouaazza"	DRZ	member	missing			
+1	"MARRAKECH ZONE"	"Douar Sultan"	12	858	"Douar Sultan"	DRS	member	missing			
+1	"MARRAKECH ZONE"	Amzmiz	12	859	Amzmiz	MZM	member	missing			
+1	"MARRAKECH ZONE"	"Oulad Yahya"	12	860	"Oulad Yahya"	OHY	member	missing			
+1	"MARRAKECH ZONE"	Lagouassem	12	861	Lagouassem	LGS	member	missing			
+1	"MARRAKECH ZONE"	"SIDI ABDELLAH GHIAT"	12	862	"Sidi Abdellah Ghiat"	SAG	member	missing			
+1	"MARRAKECH ZONE"	"SIDI MOUSSA"	12	863	"Sidi Moussa"	SDM	member	missing			
+1	"MARRAKECH ZONE"	AGHMAT	12	864	Aghmat	GHM	member	missing			
+1	"MARRAKECH ZONE"	"Ouahat Sidi Brahim"	12	865	"Ouahat Sidi Brahim"	HTS	member	missing			
+1	"MARRAKECH ZONE"	Belaaguid	12	866	Belaaguid	BLG	member	missing			
+1	"MARRAKECH ZONE"	Souihla	12	867	Souihla	SHL	member	missing			
+1	"MARRAKECH ZONE"	"SIDI ZOUIN"	12	868	"Sidi Zouin"	SDZ	member	missing			
+1	"MARRAKECH ZONE"	"Sidi Mokhtar"	12	869	"Sidi Mokhtar"	STR	member	missing			
+1	"MARRAKECH ZONE"	"Moulay Brahim"	12	870	"Moulay Brahim"	MLM	member	missing			
+1	"MARRAKECH ZONE"	Mzoudia	12	871	Mzoudia	MZD	member	missing			
+1	"MARRAKECH ZONE"	"Ouled Hassoune"	12	872	"Ouled Hassoune"	LDN	member	missing			
+1	"MARRAKECH ZONE"	Mejjat	12	873	Mejjat	MJT	member	missing			
+1	"MARRAKECH ZONE"	Tameslouht	12	874	Tameslouht	TTA	member	missing			
+1	"MARRAKECH ZONE"	Ouidane	12	875	Ouidane	ODN	member	missing			
+1	"MARRAKECH ZONE"	"Ras al ain"	12	876	"Ras Al Ain"	RAA	member	missing			
+1	"MARRAKECH ZONE"	Youssoufia	12	606	Youssoufia	YSS	member	configured	forcelog:youssoufia		
+2	"Tetouan Zone"	Martil	13	548	Martil	MRT	member	configured	forcelog:martil		
+2	"Tetouan Zone"	M'diq	13	549	M’diq	MDQ	member	configured	forcelog:m-diq		
+2	"Tetouan Zone"	Fnideq	13	550	Fnideq	FND	member	configured	forcelog:fnideq		
+2	"Tetouan Zone"	"Cabo Negro"	13	730	"Cabo Negro"	CBN	member	configured	forcelog:cabo-negro		
+2	"Tetouan Zone"	Azla	13	743	Azla	AZL	member	configured	forcelog:azla		
+2	"Tetouan Zone"	"Marina Smir"	13	877	"Marina Smir"	MRN	member	review			"Row 253 says only Marina. Casablanca - Marina is another supplied locality."
+2	"Tetouan Zone"	Chefchaouen	13	532	Chefchaouen	CHF	member	configured	forcelog:chefchaouen		
+2	"Tetouan Zone"	Tetouan	13	515	Tétouan	TTN	member	configured	forcelog:tetouan		
+2	"Tetouan Zone"	"Bab berred"	13	708	"Bab Berred"	BBB	member	configured	forcelog:bab-berred		
+2	"Tetouan Zone"	"Ouad Laou"	13	729	"Ouad Laou"	ODL	member	configured	forcelog:ouad-laou		
+2	"Tetouan Zone"	"Bab Taza"	13	706	"Bab Taza"	BBT	member	configured	forcelog:bab-taza		
+2	"Tetouan Zone"	Zoumi-Tanger	13	878	Zoumi-Tanger	ZMT	member	review			"Conflicting rows 35 and 311."
+2	"Tetouan Zone"	"ksar sghir"	13	782	"Ksar Sghir"	KSR	member	configured	forcelog:ksar-sghir		
+2	"Tetouan Zone"	Ouazzane	13	676	Ouazzane	ZZN	member	configured	forcelog:ouazzane		
+2	"Tetouan Zone"	Jebha	13	709	"El Jebeha"	LJB	member	configured	forcelog:el-jebeha		
+2	"Tetouan Zone"	"Ain dorij"	13	677	"Ain Dorij"	NDJ	"shared across zones"	configured	forcelog:ain-dorij		
+3	"Errachidia Zone"	Errachidia	14	551	Errachidia	RRD	member	configured	forcelog:errachidia		
+3	"Errachidia Zone"	Rissani	14	684	Rissani	RSS	member	configured	forcelog:rissani		
+3	"Errachidia Zone"	Midelt	14	710	Midelt	MDL	member	configured	forcelog:midelt		
+3	"Errachidia Zone"	Errich	14	721	Errich	RRC	member	configured	forcelog:errich		
+3	"Errachidia Zone"	Missour	14	722	Missour	MSS	member	configured	forcelog:missour		
+3	"Errachidia Zone"	Tinjdad	14	724	Tinjdad	TNJ	member	configured	forcelog:tinjdad		
+3	"Errachidia Zone"	Arfoud	14	685	Arfoud	RFD	member	configured	forcelog:arfoud		
+3	"Errachidia Zone"	Aoufous	14	736	Aoufous	AFS	member	configured	forcelog:aoufous		
+3	"Errachidia Zone"	Guelmima	14	725	Gulmima	GUA	member	configured	forcelog:gulmima		
+3	"Errachidia Zone"	"Outat El Haj"	14	879	"Outat El Haj"	OEH	member	missing			
+3	"Errachidia Zone"	Boudnib	14	737	Boudnib	BDN	member	configured	forcelog:boudnib		
+3	"Errachidia Zone"	ZAYDA	14	880	Zayda	ZYD	member	missing			
+3	"Errachidia Zone"	Merzouga	14	686	Merzouga	MRZ	member	configured	forcelog:merzouga		
+3	"Errachidia Zone"	Boumia	14	723	Boumia	BOA	member	configured	forcelog:boumia		
+4	"Oujda Zone"	Oujda	15	552	Oujda	OJD	member	configured	forcelog:oujda		
+4	"Oujda Zone"	"Bni Drar"	15	630	"Bni Drar"	BND	member	configured	forcelog:bni-drar		
+4	"Oujda Zone"	"Bni Oukil"	15	755	"Bni Oukil"	BNL	member	configured	forcelog:bni-oukil		
+4	"Oujda Zone"	laayoune-oujda	15	713	"El Aïoun Sidi Mellouk"	EAS	member	configured	forcelog:el-aioun-sidi-mellouk		
+4	"Oujda Zone"	Jerada	15	711	Jerada	JRD	member	configured	forcelog:jerada		
+4	"Oujda Zone"	Jerada	15	711	Jerada	JRD	"repeated membership"	configured	forcelog:jerada		
+4	"Oujda Zone"	Bouarfa	15	712	Bouarfa	BRF	member	configured	forcelog:bouarfa		
+4	"Oujda Zone"	Figuig	15	781	Figuig	FGG	member	configured	forcelog:figuig		
+4	"Oujda Zone"	Bouarfa	15	712	Bouarfa	BRF	"repeated membership"	configured	forcelog:bouarfa		
+4	"Oujda Zone"	Bouarfa	15	712	Bouarfa	BRF	"repeated membership"	configured	forcelog:bouarfa		
+4	"Oujda Zone"	Berkane	15	627	Berkane	BRK	member	configured	forcelog:berkane		
+4	"Oujda Zone"	Ahfir	15	631	Ahfir	HFR	member	configured	forcelog:ahfir		
+4	"Oujda Zone"	Aklim	15	632	Aklim	KLM	member	configured	forcelog:aklim		
+4	"Oujda Zone"	"Ras El Ma"	15	629	"Ras El Ma"	REM	member	configured	forcelog:ras-el-ma		
+4	"Oujda Zone"	Saidia	15	628	Saidia	SDA	member	configured	forcelog:saidia		
+4	"Oujda Zone"	Bouhlou	15	838	Bouhlou	BOU	member	configured	forcelog:bouhlou		
+4	"Oujda Zone"	"Ain Hamra"	15	842	"Ain Hamra"	NHM	member	configured	forcelog:ain-hamra		
+4	"Oujda Zone"	Kaldman	15	843	Kaldman	KLD	member	configured	forcelog:kaldman		
+4	"Oujda Zone"	"Tala youssef"	15	881	"Tala Youssef"	TLY	member	review			"Rows 282 and 374 say Talla and Tala without a qualifier."
+4	"Oujda Zone"	Souani	15	846	Souani	SOI	member	configured	forcelog:souani		
+4	"Oujda Zone"	"Hicham Azghar"	15	882	"Hicham Azghar"	HCH	member	review			"Rows 280 and 376 say Azghar without a qualifier."
+4	"Oujda Zone"	Debdou	15	847	Debdou	DBD	member	configured	forcelog:debdou		
+4	"Oujda Zone"	Tendrara	15	848	Tendrara	TND	member	configured	forcelog:tendrara		
+4	"Oujda Zone"	"Ain Beni Mathar"	15	849	"Aïn Beni Mathar"	ABM	member	configured	forcelog:ain-beni-mathar		
+4	"Oujda Zone"	Bergem	15	850	Bergem	BRG	member	configured	forcelog:bergem		
+4	"Oujda Zone"	"Cafe Maure"	15	883	"Cafe Maure"	CFM	member	configured	forcelog:cafe-maure	381	
+4	"Oujda Zone"	Lamris	15	851	Lamris	LMR	member	configured	forcelog:lamris		
+4	"Oujda Zone"	Madagh	15	822	Madagh	MDG	member	configured	forcelog:madagh		
+4	"Oujda Zone"	Regada	15	823	Regada	RGD	member	configured	forcelog:regada		
+4	"Oujda Zone"	Naima	15	884	Naima	NAA	member	missing			"Confirm whether the unqualified Naima member and the Naima Région tariff cover the same area."
+4	"Oujda Zone"	"Laayoun Cherqia"	15	713	"El Aïoun Sidi Mellouk"	EAS	"repeated membership"	configured	forcelog:el-aioun-sidi-mellouk		
+4	"Oujda Zone"	Tafoughalt	15	885	Tafoughalt	TFG	member	missing			
+4	"Oujda Zone"	"Aïn Sfa"	15	886	"Aïn Sfa"	NSF	member	missing			
+4	"Oujda Zone"	Talasint	15	887	Talasint	TLS	member	missing			
+4	"Oujda Zone"	Bouanane	15	888	Bouanane	BNN	member	missing			
+5	"Nador Zone"	Nador	16	553	Nador	NDR	member	configured	forcelog:nador		
+5	"Nador Zone"	Selouane	16	554	Selouane	SLN	member	configured	forcelog:selouane		
+5	"Nador Zone"	Farkhana	16	634	Farkhana	FRK	member	configured	forcelog:farkhana		
+5	"Nador Zone"	"Beni Ansar"	16	649	"Beni Ansar"	BNR	member	configured	forcelog:beni-ansar		
+5	"Nador Zone"	"Al Aaroui"	16	555	"Al Aaroui"	ALR	member	configured	forcelog:al-aaroui		
+5	"Nador Zone"	Driouch	16	557	Driouch	DRC	member	configured	forcelog:driouch		
+5	"Nador Zone"	Zaio	16	556	Zaio	ZAO	member	configured	forcelog:zaio		
+5	"Nador Zone"	Zeghanghane	16	633	Zeghanghane	ZGN	member	configured	forcelog:zeghanghane		
+5	"Nador Zone"	Bentayeb	16	753	Bentayab	BNT	member	configured	forcelog:bentayab		
+5	"Nador Zone"	Tafarist	16	752	Tafarist	TFT	member	configured	forcelog:tafarist		
+5	"Nador Zone"	Tamsaman	16	751	Tamsaman	TAN	member	configured	forcelog:tamsaman		
+5	"Nador Zone"	Midar	16	750	Midar	MDR	member	configured	forcelog:midar		
+5	"Nador Zone"	Jaadar	16	824	Jaadar	JAR	member	configured	forcelog:jaadar		
+5	"Nador Zone"	Bouarg	16	825	Bouarg	BOG	member	configured	forcelog:bouarg		
+5	"Nador Zone"	ARkman	16	826	Arkman	RKM	member	configured	forcelog:arkman		
+5	"Nador Zone"	Teztoutin	16	827	Teztoutin	TEN	member	configured	forcelog:teztoutin		
+5	"Nador Zone"	"Dar El kebdani"	16	828	"Dar El Kebdani"	DEK	member	configured	forcelog:dar-el-kebdani		
+5	"Nador Zone"	Taouima	16	829	Taouima	TMA	member	configured	forcelog:taouima		
+5	"Nador Zone"	Ihdaden	16	830	Ihdaden	HDN	member	configured	forcelog:ihdaden		
+5	"Nador Zone"	Kassita	16	831	Kassita	KSS	member	configured	forcelog:kassita		
+5	"Nador Zone"	Crona	16	832	Crona	CRN	member	configured	forcelog:crona		
+5	"Nador Zone"	Boudinar	16	834	Boudinar	BDR	member	configured	forcelog:boudinar		
+5	"Nador Zone"	"Ouled Settout"	16	833	"Ouled Settout"	OTT	member	configured	forcelog:ouled-settout		
+5	"Nador Zone"	Anwal	16	835	Anwal	NWL	member	configured	forcelog:anwal		
+5	"Nador Zone"	Amzarou	16	836	Amzarou	MZR	member	configured	forcelog:amzarou		
+5	"Nador Zone"	Mariouari	16	837	Mariouari	MAI	member	configured	forcelog:mariouari		
+5	"Nador Zone"	BYF	16	889	Byf	BYF	member	missing			"The source separately lists BYF and Bouyafer. Confirm whether the abbreviation denotes the same stop."
+5	"Nador Zone"	Tiztoutin	16	827	Teztoutin	TEN	"repeated membership"	configured	forcelog:teztoutin		
+5	"Nador Zone"	"Bni chiker"	16	890	"Bni Chiker"	BNC	member	missing			
+5	"Nador Zone"	Azlaf	16	891	Azlaf	ZLF	member	missing			
+5	"Nador Zone"	Bouyafer	16	892	Bouyafer	BYR	member	missing			
+6	"Khouribga Zone"	Khouribga	17	558	Khouribga	KHR	member	configured	forcelog:khouribga		
+6	"Khouribga Zone"	Boulanouar	17	560	Boulanouar	BLN	member	configured	forcelog:boulanouar		
+6	"Khouribga Zone"	Boujniba	17	561	Boujniba	BJN	member	configured	forcelog:boujniba		
+6	"Khouribga Zone"	"Bir Mezoui"	17	562	"Bir Mezoui"	BRM	member	configured	forcelog:bir-mezoui		
+6	"Khouribga Zone"	"Oued Zem"	17	559	"Oued Zem"	DZM	member	configured	forcelog:oued-zem		
+6	"Khouribga Zone"	Bejaad	17	691	Bejaad	BED	member	configured	forcelog:bejaad		
+6	"Khouribga Zone"	Hattane	17	893	Hattane	HTT	member	missing			
+6	"Khouribga Zone"	Lagfaf	17	894	Lagfaf	LGF	member	missing			
+6	"Khouribga Zone"	"tlat loulad"	17	895	"Tlat Loulad"	TLD	member	missing			
+11	"Kenitra Zone"	Kenitra	18	516	Kénitra	KNT	member	configured	forcelog:kenitra		
+11	"Kenitra Zone"	"Sidi Taibi"	18	566	"Sidi Taibi"	SDT	member	configured	forcelog:sidi-taibi		
+11	"Kenitra Zone"	Mehdya	18	572	Mehdya	MHD	member	configured	forcelog:mehdya		
+11	"Kenitra Zone"	"sidi allal tazi"	18	568	"Allal Tazi"	LLL	member	configured	forcelog:allal-tazi		
+11	"Kenitra Zone"	"Oulad jelloul"	18	896	"Oulad Jelloul"	LDJ	member	missing			
+14	"Rabat Zone"	Rabat	19	517	Rabat	RBT	member	configured	forcelog:rabat		
+14	"Rabat Zone"	RABAT	19	517	Rabat	RBT	"repeated membership"	configured	forcelog:rabat		
+15	"Ouarzazat Zone"	Ouarzazat	20	583	Ouarzazate	RZZ	member	configured	forcelog:ouarzazate		
+15	"Ouarzazat Zone"	"Ait Zineb"	20	584	"Ait Zineb"	TZB	member	configured	forcelog:ait-zineb		
+15	"Ouarzazat Zone"	Tabounte	20	585	Tabounte	TBN	member	configured	forcelog:tabounte		
+15	"Ouarzazat Zone"	Tajda	20	586	Tajda	TJD	member	configured	forcelog:tajda		
+15	"Ouarzazat Zone"	Timdline	20	587	Timdline	TMD	member	configured	forcelog:timdline		
+15	"Ouarzazat Zone"	Tifoultoute	20	588	Tifoultoute	TTT	member	configured	forcelog:tifoultoute		
+15	"Ouarzazat Zone"	Tinghir	20	692	Tinghir	TNR	member	configured	forcelog:tinghir		
+15	"Ouarzazat Zone"	"Boumalne Dades"	20	693	"Boumalne Dades"	BML	member	configured	forcelog:boumalne-dades		
+15	"Ouarzazat Zone"	"Kalaat MGouna"	20	694	"Kalaat Mgouna"	KLT	member	configured	forcelog:kalaat-mgouna		
+15	"Ouarzazat Zone"	Alnif	20	695	Alnif	LNF	member	configured	forcelog:alnif		
+15	"Ouarzazat Zone"	Taghbalte	20	720	Taghbalte	TGH	member	configured	forcelog:taghbalte		
+15	"Ouarzazat Zone"	Tazzarine	20	719	Tazzarine	TZZ	member	configured	forcelog:tazzarine		
+15	"Ouarzazat Zone"	Nkob	20	718	Nkob	NKB	member	configured	forcelog:nkob		
+15	"Ouarzazat Zone"	Agdz	20	897	Agdz	GDZ	member	review			"Conflicting rows 31 and 223."
+15	"Ouarzazat Zone"	"Mhamid El ghezlane"	20	717	"Mhamid Lghezlane"	MHN	member	configured	forcelog:mhamid-lghezlane		
+15	"Ouarzazat Zone"	Tagomite	20	716	Tagomite	TGM	member	configured	forcelog:tagomite		
+15	"Ouarzazat Zone"	Tamegroute	20	715	Tamegroute	TMG	member	configured	forcelog:tamegroute		
+15	"Ouarzazat Zone"	Zagora	20	714	Zagora	ZGR	member	configured	forcelog:zagora		
+15	"Ouarzazat Zone"	Skoura	20	898	Skoura	SKR	member	missing			
+15	"Ouarzazat Zone"	"Ait Addou"	20	528	"Ait Addou"	ADD	member	configured	forcelog:ait-addou		
+15	"Ouarzazat Zone"	Agouim	20	899	Agouim	AGM	member	missing			
+15	"Ouarzazat Zone"	Taznakht	20	900	Taznakht	TZT	member	missing			
+15	"Ouarzazat Zone"	"Ait ben hadou"	20	901	"Ait Ben Hadou"	ABH	member	missing			
+17	"Agadir Zone"	Agadir	21	521	Agadir	GDR	member	configured	forcelog:agadir		
+17	"Agadir Zone"	Inzegane	21	591	Inezgane	NZG	member	configured	forcelog:inezgane		
+17	"Agadir Zone"	Dcheira	21	592	Dcheira	DCH	member	configured	forcelog:dcheira		
+17	"Agadir Zone"	"Ait Meloul (Ait Melol)"	21	593	"Ait Meloul"	ALL	member	configured	forcelog:ait-meloul		
+17	"Agadir Zone"	Taghazoute	21	595	Taghazoute	TGT	member	configured	forcelog:taghazoute		
+17	"Agadir Zone"	"Awrir (Awerir)"	21	701	Awrir	WRR	member	configured	forcelog:awrir		
+17	"Agadir Zone"	Anza	21	704	Anza	ANZ	member	configured	forcelog:anza		
+17	"Agadir Zone"	Tikiwine	21	759	Tikiwine	TKW	member	configured	forcelog:tikiwine		
+17	"Agadir Zone"	"Azrou - Agadir"	21	760	Arzou-Agadir	RZG	member	configured	forcelog:arzou-agadir		
+17	"Agadir Zone"	Tamraght	21	904	Tamraght	TTM	member	missing			
+17	"Agadir Zone"	Drarga	21	905	Drarga	DRR	member	missing			
+17	"Agadir Zone"	"El Maader El Kabir"	21	906	"El Maader El Kabir"	EME	member	missing			
+17	"Agadir Zone"	Idaousmlal	21	907	Idaousmlal	DSM	member	missing			
+17	"Agadir Zone"	Tadouart	21	908	Tadouart	TDR	member	missing			
+17	"Agadir Zone"	Tagadirt	21	909	Tagadirt	TGD	member	missing			
+17	"Agadir Zone"	Temsia	21	910	Temsia	TMS	member	missing			
+17	"Agadir Zone"	Anza	21	704	Anza	ANZ	"repeated membership"	configured	forcelog:anza		
+17	"Agadir Zone"	Bensrguaw	21	911	Bensrguaw	BNS	member	missing			
+17	"Agadir Zone"	"Imi ouaddar"	21	912	"Imi Ouaddar"	MDD	member	missing			
+17	"Agadir Zone"	"Oulad berhili"	21	913	"Oulad Berhili"	OHL	member	review			"Rows 36 and 294 differ and do not distinguish the Agadir and Taroudant entries."
+18	"Fes Zone"	Fes	22	522	Fès	FES	member	configured	forcelog:fes		
+18	"Fes Zone"	"Ain Allah"	22	598	"Ain Allah"	NLL	member	configured	forcelog:ain-allah		
+18	"Fes Zone"	"Sidi Harazem"	22	599	"Sidi Harazem"	SZM	member	configured	forcelog:sidi-harazem		
+18	"Fes Zone"	"Ain Bida"	22	596	"Ain Bida"	NBD	member	configured	forcelog:ain-bida		
+18	"Fes Zone"	"Oulad Ettayeb"	22	597	"Oulad Ettayeb"	OYB	member	configured	forcelog:oulad-ettayeb		
+20	"berchid zone"	Berrchid	23	523	Berrechid	BRR	member	configured	forcelog:berrechid		
+20	"berchid zone"	"Ben Ahmed"	23	738	"Ben Ahmed"	BNH	member	configured	forcelog:ben-ahmed		
+20	"berchid zone"	"El Gara"	23	754	"El Gara"	LGR	member	configured	forcelog:el-gara		
+20	"berchid zone"	Settat	23	529	Settat	STT	member	configured	forcelog:settat		
+20	"berchid zone"	Guisser	23	914	Guisser	GSS	member	missing			
+20	"berchid zone"	Brouj	23	915	Brouj	BRJ	member	missing			
+20	"berchid zone"	"Sidi hejjaj (settat)"	23	916	"Sidi Hejjaj (Settat)"	SHS	member	missing			
+20	"berchid zone"	"oulad abou"	23	917	"Oulad Abou"	LDB	member	missing			
+20	"berchid zone"	"Oulad said"	23	918	"Oulad Said"	LDS	member	missing			
+20	"berchid zone"	"Ait Akzaz"	23	919	"Ait Akzaz"	TKZ	member	missing			
+20	"berchid zone"	"Sidi el aidi"	23	920	"Sidi El Aidi"	SEA	member	missing			
+21	"Al Hoceima Zone"	"Al Hoceima"	24	601	"Al Hoceima"	LHC	member	configured	forcelog:al-hoceima		
+21	"Al Hoceima Zone"	"Ajdir (Région Hociema)"	24	602	Ajdir	JDR	member	configured	forcelog:ajdir		
+21	"Al Hoceima Zone"	"Ait Kamra"	24	604	"Ait Kamra"	TKM	member	configured	forcelog:ait-kamra		
+21	"Al Hoceima Zone"	Imzouren	24	605	Imzouren	MZN	member	configured	forcelog:imzouren		
+21	"Al Hoceima Zone"	Boukidaren	24	603	Boukidan	BKD	member	configured	forcelog:boukidan		
+21	"Al Hoceima Zone"	Boukidan	24	603	Boukidan	BKD	"repeated membership"	configured	forcelog:boukidan		
+21	"Al Hoceima Zone"	"Bni Bouayach"	24	688	"Bni Bouayach"	BCH	member	configured	forcelog:bni-bouayach		
+21	"Al Hoceima Zone"	Targist	24	845	Targist	TRG	member	configured	forcelog:targist		
+21	"Al Hoceima Zone"	Issagen	24	844	Issagen	SSG	member	configured	forcelog:issagen		
+21	"Al Hoceima Zone"	"Bni Hdifa"	24	921	"Bni Hdifa"	BNF	member	missing			
+21	"Al Hoceima Zone"	"Bni Boufrah"	24	922	"Bni Boufrah"	BNB	member	missing			
+23	"Essaouira Zone"	Taftecht	25	609	Taftecht	THT	member	configured	forcelog:taftecht		
+23	"Essaouira Zone"	Mejji	25	610	Mejji	MJJ	member	configured	forcelog:mejji		
+23	"Essaouira Zone"	Talmest	25	611	Talmest	TLT	member	configured	forcelog:talmest		
+23	"Essaouira Zone"	Akermoud	25	612	Akermoud	KRM	member	configured	forcelog:akermoud		
+23	"Essaouira Zone"	"Zaouiet Bouzarktoune"	25	613	"Zaouiet Bouzarktoune"	ZTB	member	configured	forcelog:zaouiet-bouzarktoune		
+23	"Essaouira Zone"	Smimou	25	614	Smimou	SMM	member	configured	forcelog:smimou		
+23	"Essaouira Zone"	Tamanar	25	615	Tamanar	TMN	member	configured	forcelog:tamanar		
+23	"Essaouira Zone"	"Sidi Kaouki"	25	616	"Sidi Kaouki"	SKK	member	configured	forcelog:sidi-kaouki		
+23	"Essaouira Zone"	Essaouira	25	607	Essaouira	SSR	member	configured	forcelog:essaouira		
+23	"Essaouira Zone"	Ounagha	25	608	Ounagha	NGH	member	configured	forcelog:ounagha		
+23	"Essaouira Zone"	"EL Hanchane"	25	923	"El Hanchane"	LHN	member	missing			
+23	"Essaouira Zone"	Birkouate	25	924	Birkouate	BRT	member	missing			
+23	"Essaouira Zone"	Ghazoua	25	925	Ghazoua	GHZ	member	missing			
+24	"Tanger Zone"	Tanger	26	524	Tanger	TNG	member	configured	forcelog:tanger		
+24	"Tanger Zone"	"Houara - Tanger"	26	926	"Houara - Tanger"	HRT	member	review			"Row 313 says Houara and does not distinguish the three qualified zone entries."
+29	"Taza Zone"	Merzoka-Taza	27	927	Merzoka-Taza	MTZ	member	review			"Row 274 is unqualified. Confirm the locality before using its tariff."
+29	"Taza Zone"	Marija	27	928	Marija	MAA	member	missing			"Confirm whether the Mrija tariff refers to this Taza member."
+29	"Taza Zone"	"Hed Wlad Zbayr"	27	765	"Had Oulad Zbaïr"	HOZ	member	configured	forcelog:had-oulad-zbair		
+29	"Taza Zone"	"Ajdir (Région Taza)"	27	742	"Ajdir (Taza)"	JDZ	member	configured	forcelog:ajdir-taza		
+29	"Taza Zone"	Taza	27	635	Taza	TZA	member	configured	forcelog:taza		
+29	"Taza Zone"	"AJDIR (région taza)"	27	742	"Ajdir (Taza)"	JDZ	"repeated membership"	configured	forcelog:ajdir-taza		
+29	"Taza Zone"	Guercif	27	636	Guercif	GRC	member	configured	forcelog:guercif		
+29	"Taza Zone"	Taourirt	27	671	Taourirt	TTR	member	configured	forcelog:taourirt		
+29	"Taza Zone"	Tahla	27	763	Tahla	THL	member	configured	forcelog:tahla		
+29	"Taza Zone"	"Oued Amlil"	27	770	"Oued Amlil"	DML	member	configured	forcelog:oued-amlil		
+29	"Taza Zone"	Aknoul	27	839	Aknoul	KNL	member	configured	forcelog:aknoul		
+29	"Taza Zone"	"Tizi Ousli"	27	762	"Tizi Ousli"	TZS	member	configured	forcelog:tizi-ousli		
+29	"Taza Zone"	Bourd	27	840	Bourd	BRD	member	configured	forcelog:bourd		
+29	"Taza Zone"	"Sidi Ali Bourakba"	27	841	"Sidi Ali Bourakba"	SAB	member	configured	forcelog:sidi-ali-bourakba		
+29	"Taza Zone"	"Hed Ouled Zbir"	27	765	"Had Oulad Zbaïr"	HOZ	"repeated membership"	configured	forcelog:had-oulad-zbair		
+29	"Taza Zone"	Twaher	27	929	Twaher	TWH	member	missing			
+29	"Taza Zone"	Msoun	27	930	Msoun	MSN	member	missing			
+29	"Taza Zone"	Saka	27	931	Saka	SAA	member	missing			
+29	"Taza Zone"	Rannatt	27	932	Rannatt	RNN	member	missing			
+31	"Safi Zone"	Safi	28	525	Safi	SAI	member	configured	forcelog:safi		
+31	"Safi Zone"	"Had Hrara"	28	638	"Had Hrara"	HDH	member	configured	forcelog:had-hrara		
+31	"Safi Zone"	"Sebt Gzoula"	28	639	"Sebt Gzoula"	SBL	member	configured	forcelog:sebt-gzoula		
+31	"Safi Zone"	"Tleta Sidi Bouguedra"	28	640	"Tleta Sidi Bouguedra"	TSB	member	configured	forcelog:tleta-sidi-bouguedra		
+31	"Safi Zone"	Oualidia	28	647	Oualidia	OLD	member	configured	forcelog:oualidia		
+31	"Safi Zone"	"El cap"	28	933	"El Cap"	LCP	member	configured	forcelog:el-cap	278	
+31	"Safi Zone"	"Jemaat Shaim"	28	756	"Jemaat Shaim"	JMM	member	configured	forcelog:jemaat-shaim		
+31	"Safi Zone"	"Had Draa"	28	934	"Had Draa"	HDD	member	missing			
+31	"Safi Zone"	Laakarta	28	935	Laakarta	LKR	member	missing			
+31	"Safi Zone"	You	28	936	You	YOU	member	missing			
+31	"Safi Zone"	Chemmaia	28	662	Chemaia	CHM	member	configured	forcelog:chemaia		
+34	"Casablanca Zone"	"Autre Quartier - Casablanca"	11	937	"Autre Quartier - Casablanca"	AQC	member	missing			
+34	"Casablanca Zone"	Errahma	11	503	Errahma	RRH	member	configured	forcelog:errahma		
+34	"Casablanca Zone"	Bouskoura	11	505	Bouskoura	BSK	member	configured	forcelog:bouskoura		
+34	"Casablanca Zone"	"Dar Bouaza"	11	499	"Dar Bouazza"	DRB	member	configured	forcelog:dar-bouazza		
+34	"Casablanca Zone"	"Tite Mellil"	11	511	"Tit Mellil"	TTL	member	configured	forcelog:tit-mellil		
+34	"Casablanca Zone"	Mediouna	11	510	Médiouna	MDN	member	configured	forcelog:mediouna		
+34	"Casablanca Zone"	Nouaceur	11	506	Nouasser	NSS	member	configured	forcelog:nouasser		
+34	"Casablanca Zone"	Deroua	11	509	Deroua	DEA	member	configured	forcelog:deroua		
+34	"Casablanca Zone"	Tamaris	11	502	Tamaris	TRS	member	configured	forcelog:tamaris		
+34	"Casablanca Zone"	"Sidi Hajjaj"	11	938	"Sidi Hajjaj"	SDH	member	missing			
+34	"Casablanca Zone"	"Ain Harrouda"	11	508	"Ain Harrouda"	NHR	member	configured	forcelog:ain-harrouda		
+34	"Casablanca Zone"	ZENATA	11	939	Zenata	ZNT	member	missing			
+34	"Casablanca Zone"	"DAR 16"	11	940	"Dar 16"	DAR	member	missing			
+34	"Casablanca Zone"	"Casablanca Ville"	11	504	Casablanca	CAS	member	configured	forcelog:casablanca		
+34	"Casablanca Zone"	"Sidi Bernoussi"	11	941	"Sidi Bernoussi"	SSS	member	missing			
+34	"Casablanca Zone"	Lahraouyine	11	942	Lahraouyine	LHR	member	missing			
+34	"Casablanca Zone"	"Casablanca - 2 Mars"	11	943	"Casablanca - 2 Mars"	CSS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Abdelmoumen"	11	944	"Casablanca - Abdelmoumen"	CCD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Ain Borja"	11	945	"Casablanca - Ain Borja"	CSJ	member	missing			
+34	"Casablanca Zone"	"Casablanca - Ain Chock"	11	946	"Casablanca - Ain Chock"	CAC	member	missing			
+34	"Casablanca Zone"	"Casablanca - Ain Diab"	11	947	"Casablanca - Ain Diab"	CAD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Ain Sebaa"	11	948	"Casablanca - Ain Sebaa"	CAA	member	missing			
+34	"Casablanca Zone"	"Casablanca - Al Batha"	11	949	"Casablanca - Al Batha"	CAB	member	missing			
+34	"Casablanca Zone"	"Casablanca - Al Fida"	11	950	"Casablanca - Al Fida"	CAF	member	missing			
+34	"Casablanca Zone"	"Casablanca - Al Madina Al Jadida"	11	951	"Casablanca - Al Madina Al Jadida"	CSI	member	missing			
+34	"Casablanca Zone"	"Casablanca - Al Mostakbal"	11	952	"Casablanca - Al Mostakbal"	CAM	member	missing			
+34	"Casablanca Zone"	"Casablanca - Al Qods"	11	953	"Casablanca - Al Qods"	CAQ	member	missing			
+34	"Casablanca Zone"	"Casablanca - Almaz"	11	954	"Casablanca - Almaz"	CSZ	member	missing			
+34	"Casablanca Zone"	"Casablanca - Alsace Lorraine"	11	955	"Casablanca - Alsace Lorraine"	CAL	member	missing			
+34	"Casablanca Zone"	"Casablanca - Anassi"	11	956	"Casablanca - Anassi"	CAI	member	missing			
+34	"Casablanca Zone"	"Casablanca - Ancienne Medina"	11	957	"Casablanca - Ancienne Medina"	CDN	member	missing			
+34	"Casablanca Zone"	"Casablanca - Anfa"	11	958	"Casablanca - Anfa"	CSF	member	missing			
+34	"Casablanca Zone"	"Casablanca - Attacharok"	11	959	"Casablanca - Attacharok"	CAK	member	missing			
+34	"Casablanca Zone"	"Casablanca - Azhar"	11	960	"Casablanca - Azhar"	CSR	member	missing			
+34	"Casablanca Zone"	"Casablanca - Bachkou"	11	961	"Casablanca - Bachkou"	CHK	member	missing			
+34	"Casablanca Zone"	"Casablanca - Belvedere"	11	962	"Casablanca - Belvedere"	CDR	member	missing			
+34	"Casablanca Zone"	"Casablanca - Ben Ejdia"	11	963	"Casablanca - Ben Ejdia"	CBE	member	missing			
+34	"Casablanca Zone"	"Casablanca - Ben Msick"	11	964	"Casablanca - Ben Msick"	CBM	member	missing			
+34	"Casablanca Zone"	"Casablanca - Beausejour"	11	965	"Casablanca - Beausejour"	CJR	member	missing			
+34	"Casablanca Zone"	"Casablanca - Bourgogne"	11	966	"Casablanca - Bourgogne"	CGN	member	missing			
+34	"Casablanca Zone"	"Casablanca - Bournazel"	11	967	"Casablanca - Bournazel"	CZL	member	missing			
+34	"Casablanca Zone"	"Casablanca - Californie"	11	968	"Casablanca - Californie"	CAE	member	missing			
+34	"Casablanca Zone"	"Casablanca - Casablanca Finance City"	11	969	"Casablanca - Casablanca Finance City"	CTY	member	missing			
+34	"Casablanca Zone"	"Casablanca - Centre Ville"	11	970	"Casablanca - Centre Ville"	CCV	member	missing			
+34	"Casablanca Zone"	"Casablanca - CIL"	11	971	"Casablanca - Cil"	CSB	member	missing			
+34	"Casablanca Zone"	"Casablanca - Derb El Kabir"	11	972	"Casablanca - Derb El Kabir"	CDE	member	missing			
+34	"Casablanca Zone"	"Casablanca - Derb Ghallef"	11	973	"Casablanca - Derb Ghallef"	CDG	member	missing			
+34	"Casablanca Zone"	"Casablanca - Derb Milan"	11	974	"Casablanca - Derb Milan"	CDM	member	missing			
+34	"Casablanca Zone"	"Casablanca - Derb Omar"	11	975	"Casablanca - Derb Omar"	CDO	member	missing			
+34	"Casablanca Zone"	"Casablanca - Derb Sultan"	11	976	"Casablanca - Derb Sultan"	CDS	member	missing			
+34	"Casablanca Zone"	"Casablanca - El Hana"	11	977	"Casablanca - El Hana"	CEH	member	missing			
+34	"Casablanca Zone"	"Casablanca - El Hank"	11	978	"Casablanca - El Hank"	CSK	member	missing			
+34	"Casablanca Zone"	"Casablanca - Errahma"	11	503	Errahma	RRH	"repeated membership"	configured	forcelog:errahma		
+34	"Casablanca Zone"	"Casablanca - Ferme Bretonne"	11	979	"Casablanca - Ferme Bretonne"	CFB	member	missing			
+34	"Casablanca Zone"	"Casablanca - Florida"	11	980	"Casablanca - Florida"	CRD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Fonciere"	11	981	"Casablanca - Fonciere"	CCR	member	missing			
+34	"Casablanca Zone"	"Casablanca - Franceville"	11	982	"Casablanca - Franceville"	CLL	member	missing			
+34	"Casablanca Zone"	"Casablanca - Garage Allal"	11	983	"Casablanca - Garage Allal"	CGA	member	missing			
+34	"Casablanca Zone"	"Casablanca - Gauthier"	11	984	"Casablanca - Gauthier"	CAR	member	missing			
+34	"Casablanca Zone"	"Casablanca - Ghandi"	11	985	"Casablanca - Ghandi"	CSD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Habous"	11	986	"Casablanca - Habous"	CBS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Al Amal"	11	987	"Casablanca - Hay Al Amal"	CHA	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Al Baraka"	11	988	"Casablanca - Hay Al Baraka"	CCK	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Al Falah"	11	989	"Casablanca - Hay Al Falah"	CSH	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Al Inara"	11	990	"Casablanca - Hay Al Inara"	CNR	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Al Massira"	11	991	"Casablanca - Hay Al Massira"	CCI	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Assalama"	11	992	"Casablanca - Hay Assalama"	CSY	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Chrifa"	11	993	"Casablanca - Hay Chrifa"	CCC	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay El Farah"	11	994	"Casablanca - Hay El Farah"	CHE	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Hana"	11	995	"Casablanca - Hay Hana"	CHH	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Hassani"	11	996	"Casablanca - Hay Hassani"	CCY	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Laymouna"	11	997	"Casablanca - Hay Laymouna"	CHL	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Mbarka"	11	998	"Casablanca - Hay Mbarka"	CCL	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Mansour"	11	999	"Casablanca - Hay Mansour"	CCA	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Mohammadi"	11	1000	"Casablanca - Hay Mohammadi"	CMD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Moulay Abdellah"	11	1001	"Casablanca - Hay Moulay Abdellah"	CAH	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Moulay Rachid"	11	1002	"Casablanca - Hay Moulay Rachid"	CHD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Rajaa"	11	1003	"Casablanca - Hay Rajaa"	CRJ	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Sadri"	11	1004	"Casablanca - Hay Sadri"	CHS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Tarik"	11	1005	"Casablanca - Hay Tarik"	CRK	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hay Tissir"	11	1006	"Casablanca - Hay Tissir"	CCH	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hermitage"	11	1007	"Casablanca - Hermitage"	CTG	member	missing			
+34	"Casablanca Zone"	"Casablanca - Hippodrome"	11	1008	"Casablanca - Hippodrome"	CRM	member	missing			
+34	"Casablanca Zone"	"Casablanca - Horloge"	11	1009	"Casablanca - Horloge"	CSG	member	missing			
+34	"Casablanca Zone"	"Casablanca - Industriel Nord"	11	1010	"Casablanca - Industriel Nord"	CIN	member	missing			
+34	"Casablanca Zone"	"Casablanca - Jawhara"	11	1011	"Casablanca - Jawhara"	CHR	member	missing			
+34	"Casablanca Zone"	"Casablanca - La Gare"	11	1012	"Casablanca - La Gare"	CLG	member	missing			
+34	"Casablanca Zone"	"Casablanca - La Gironde"	11	1013	"Casablanca - La Gironde"	CND	member	missing			
+34	"Casablanca Zone"	"Casablanca - Laimoune"	11	1014	"Casablanca - Laimoune"	CMN	member	missing			
+34	"Casablanca Zone"	"Casablanca - Lamkansa"	11	1015	"Casablanca - Lamkansa"	CNS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Les Camps"	11	1016	"Casablanca - Les Camps"	CLC	member	missing			
+34	"Casablanca Zone"	"Casablanca - Les Cretes"	11	1017	"Casablanca - Les Cretes"	CTS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Les Hopitaux"	11	1018	"Casablanca - Les Hopitaux"	CLH	member	missing			
+34	"Casablanca Zone"	"Casablanca - Les Princesses"	11	1019	"Casablanca - Les Princesses"	CLP	member	missing			
+34	"Casablanca Zone"	"Casablanca - Lissasfa"	11	1020	"Casablanca - Lissasfa"	CCB	member	missing			
+34	"Casablanca Zone"	"Casablanca - Longchamps"	11	1021	"Casablanca - Longchamps"	CPS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Lusitania"	11	1022	"Casablanca - Lusitania"	CTN	member	missing			
+34	"Casablanca Zone"	"Casablanca - Maarif"	11	1023	"Casablanca - Maarif"	CRF	member	missing			
+34	"Casablanca Zone"	"Casablanca - Mandarona"	11	1024	"Casablanca - Mandarona"	CCM	member	missing			
+34	"Casablanca Zone"	"Casablanca - Marina"	11	1025	"Casablanca - Marina"	CSN	member	review			"Row 253 says only Marina. Marina Smir is another supplied locality."
+34	"Casablanca Zone"	"Casablanca - Mers Sultan"	11	1026	"Casablanca - Mers Sultan"	CMS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Moulay Youssef"	11	1027	"Casablanca - Moulay Youssef"	CMY	member	missing			
+34	"Casablanca Zone"	"Casablanca - Nassim"	11	1028	"Casablanca - Nassim"	CSM	member	missing			
+34	"Casablanca Zone"	"Casablanca - Oasis"	11	1029	"Casablanca - Oasis"	CCS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Oulfa"	11	1030	"Casablanca - Oulfa"	CLF	member	missing			
+34	"Casablanca Zone"	"Casablanca - Palmier"	11	1031	"Casablanca - Palmier"	CMR	member	missing			
+34	"Casablanca Zone"	"Casablanca - Parc"	11	1032	"Casablanca - Parc"	CSC	member	missing			
+34	"Casablanca Zone"	"Casablanca - Polo"	11	1033	"Casablanca - Polo"	CSL	member	missing			
+34	"Casablanca Zone"	"Casablanca - Racine"	11	1034	"Casablanca - Racine"	CCN	member	missing			
+34	"Casablanca Zone"	"Casablanca - Riviera"	11	1035	"Casablanca - Riviera"	CVR	member	missing			
+34	"Casablanca Zone"	"Casablanca - Roches Noires"	11	1036	"Casablanca - Roches Noires"	CRS	member	missing			
+34	"Casablanca Zone"	"Casablanca - Route d Azemmour"	11	1037	"Casablanca - Route D Azemmour"	CCZ	member	missing			
+34	"Casablanca Zone"	"Casablanca - Route d El Jadida"	11	1038	"Casablanca - Route D El Jadida"	CCJ	member	missing			
+34	"Casablanca Zone"	"Casablanca - Salmia"	11	1039	"Casablanca - Salmia"	CLM	member	missing			
+34	"Casablanca Zone"	"Casablanca - Sbata"	11	1040	"Casablanca - Sbata"	CST	member	missing			
+34	"Casablanca Zone"	"Casablanca - Sid Al Khadir"	11	1041	"Casablanca - Sid Al Khadir"	CSA	member	missing			
+34	"Casablanca Zone"	"Casablanca - Sidi Belyout"	11	1042	"Casablanca - Sidi Belyout"	CYT	member	missing			
+34	"Casablanca Zone"	"Casablanca - Sidi Bernoussi"	11	941	"Sidi Bernoussi"	SSS	"repeated membership"	missing			
+34	"Casablanca Zone"	"Casablanca - Sidi Maarouf"	11	1043	"Casablanca - Sidi Maarouf"	CCF	member	missing			
+34	"Casablanca Zone"	"Casablanca - Sidi Moumen"	11	1044	"Casablanca - Sidi Moumen"	CAN	member	missing			
+34	"Casablanca Zone"	"Casablanca - Sidi Othmane"	11	1045	"Casablanca - Sidi Othmane"	CSO	member	missing			
+34	"Casablanca Zone"	"Casablanca - Sour Jdid"	11	1046	"Casablanca - Sour Jdid"	CDD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Tantonville"	11	1047	"Casablanca - Tantonville"	CCT	member	missing			
+34	"Casablanca Zone"	"Casablanca - Triangle d Or"	11	1048	"Casablanca - Triangle D Or"	CTD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Val d Anfa"	11	1049	"Casablanca - Val D Anfa"	CVD	member	missing			
+34	"Casablanca Zone"	"Casablanca - Val Fleuri"	11	1050	"Casablanca - Val Fleuri"	CVF	member	missing			
+34	"Casablanca Zone"	"Casablanca - Zone Industrielle"	11	1051	"Casablanca - Zone Industrielle"	CZI	member	missing			
+34	"Casablanca Zone"	"Casablanca - Zone Industrielle Moulay Rachid"	11	1052	"Casablanca - Zone Industrielle Moulay Rachid"	CCO	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Oulfa El Haj Fateh"	11	1053	"Damane Cash Casablanca Oulfa El Haj Fateh"	DMH	member	missing			
+34	"Casablanca Zone"	"Damane Cash Oulfa Oued Sebou Casablanca"	11	1054	"Damane Cash Oulfa Oued Sebou Casablanca"	DCO	member	missing			
+34	"Casablanca Zone"	"P.R Damane Cash - 01 Alliance Riad Sidi Moumen"	11	1055	"P.r Damane Cash - 01 Alliance Riad Sidi Moumen"	PRD	member	missing			
+34	"Casablanca Zone"	"Damane Cash Alliance Riad Sidi Moumen"	11	1056	"Damane Cash Alliance Riad Sidi Moumen"	DCA	member	missing			
+34	"Casablanca Zone"	"Damane Cash Avenue Afghanistan Casablanca"	11	1057	"Damane Cash Avenue Afghanistan Casablanca"	DMC	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Ahl Loghlam 2"	11	1058	"Damane Cash Casablanca Ahl Loghlam 2"	DMM	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Ain Sebaa Al Wifak"	11	1059	"Damane Cash Casablanca Ain Sebaa Al Wifak"	DMK	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Anassi Principal"	11	1060	"Damane Cash Casablanca Anassi Principal"	DPL	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Bin Lamdoune"	11	1061	"Damane Cash Casablanca Bin Lamdoune"	DDN	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Hay Mohammadi Amal"	11	1062	"Damane Cash Casablanca Hay Mohammadi Amal"	DDM	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Lamkanssa 3"	11	1063	"Damane Cash Casablanca Lamkanssa 3"	DCC	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Madinat Errahma Centre"	11	1064	"Damane Cash Casablanca Madinat Errahma Centre"	DMR	member	missing			
+34	"Casablanca Zone"	"Damane Cash Casablanca Rahma El Amal"	11	1065	"Damane Cash Casablanca Rahma El Amal"	DAL	member	missing			
+34	"Casablanca Zone"	"Damane Cash Dar Bouazza Rahma Diar Annawre"	11	1066	"Damane Cash Dar Bouazza Rahma Diar Annawre"	DCD	member	missing			
+34	"Casablanca Zone"	"Damane Cash Hay My Abdellah Al Qods"	11	1067	"Damane Cash Hay My Abdellah Al Qods"	DMS	member	missing			
+34	"Casablanca Zone"	"Damane Cash Tit Mellil Al Alia"	11	1068	"Damane Cash Tit Mellil Al Alia"	DCT	member	missing			
+35	"Meknes Zone"	Meknes	29	514	Meknès	MKS	member	configured	forcelog:meknes		
+35	"Meknes Zone"	"El Hajeb"	29	545	"El Hajeb"	HJB	member	configured	forcelog:el-hajeb		
+35	"Meknes Zone"	"Sbaa Aiyoun"	29	543	"Sabaa Aiyoun"	SBY	member	configured	forcelog:sabaa-aiyoun		
+35	"Meknes Zone"	Boufakrane	29	544	Boufakrane	BFK	member	configured	forcelog:boufakrane		
+35	"Meknes Zone"	"Ain Taoujdate"	29	542	"Ain Taoujdate"	ATJ	member	configured	forcelog:ain-taoujdate		
+35	"Meknes Zone"	Mhaya	29	541	"Tnine Mhaya"	MHY	member	configured	forcelog:tnine-mhaya		
+35	"Meknes Zone"	Bouderbala	29	531	Bouderbala	BRL	member	configured	forcelog:bouderbala		
+35	"Meknes Zone"	Ifran	29	589	Ifrane	FRN	member	configured	forcelog:ifrane		
+35	"Meknes Zone"	Azrou	29	590	Azrou	AZR	member	configured	forcelog:azrou		
+35	"Meknes Zone"	"El Haj Kaddour"	29	1069	"El Haj Kaddour"	EHK	member	missing			
+35	"Meknes Zone"	"Oued Jdida"	29	1070	"Oued Jdida"	DJD	member	missing			
+35	"Meknes Zone"	Agourai	29	546	Agourai	AGR	member	configured	forcelog:agourai		
+35	"Meknes Zone"	Khemisset	29	563	Khemisset	KHM	member	configured	forcelog:khemisset		
+35	"Meknes Zone"	Tiflet	29	564	Tiflet	TFL	member	configured	forcelog:tiflet		
+35	"Meknes Zone"	"Sidi Allal el Bahraoui"	29	673	"Sidi Allal El Bahraoui"	SHR	member	configured	forcelog:sidi-allal-el-bahraoui		
+35	"Meknes Zone"	"Ain Johra"	29	1071	"Ain Johra"	NJH	member	missing			
+35	"Meknes Zone"	"Ain Karma"	29	1072	"Ain Karma"	NKR	member	missing			
+35	"Meknes Zone"	Tiddas	29	1073	Tiddas	TDD	member	missing			
+35	"Meknes Zone"	"Jemâa El Houdrane"	29	1074	"Jemâa El Houdrane"	JEH	member	missing			
+35	"Meknes Zone"	Maaziz	29	1075	Maaziz	MZZ	member	missing			
+35	"Meknes Zone"	Dkhissa	29	1076	Dkhissa	DKS	member	missing			
+35	"Meknes Zone"	Oulmas	29	675	Oualmas	OMS	member	configured	forcelog:oualmas		
+35	"Meknes Zone"	Oualmes	29	675	Oualmas	OMS	"repeated membership"	configured	forcelog:oualmas		
+35	"Meknes Zone"	Romani	29	674	Romani	RMN	member	configured	forcelog:romani		
+37	"El Jadida Zone"	"El Jadida"	30	526	"El Jadida"	LJD	member	configured	forcelog:el-jadida		
+37	"El Jadida Zone"	"Sidi Bouzid"	30	533	"Sidi Bouzid"	SDD	member	configured	forcelog:sidi-bouzid		
+37	"El Jadida Zone"	"Sidi Bennour"	30	648	"Sidi Bennour"	SNR	member	configured	forcelog:sidi-bennour		
+37	"El Jadida Zone"	"Khmiss Zemamera"	30	731	"Khmiss Zemamera"	KMR	member	configured	forcelog:khmiss-zemamera		
+37	"El Jadida Zone"	"Sidi Smail"	30	732	"Sidi Smaïl"	SDS	member	configured	forcelog:sidi-smail		
+37	"El Jadida Zone"	"Oulad Fraj"	30	733	"Oulad Fraj"	LDF	member	configured	forcelog:oulad-fraj		
+37	"El Jadida Zone"	"Moulay Abdellah"	30	646	"Moulay Abdellah"	MLH	member	configured	forcelog:moulay-abdellah		
+37	"El Jadida Zone"	"Jorf Sfer"	30	748	"Jorf Sfer"	JRF	member	configured	forcelog:jorf-sfer		
+37	"El Jadida Zone"	"Bir Jdid"	30	749	"Bir Jdid"	BDD	member	configured	forcelog:bir-jdid		
+37	"El Jadida Zone"	Azemmour	30	645	Azemmour	ZMM	member	configured	forcelog:azemmour		
+37	"El Jadida Zone"	"Molay Abdellah"	30	646	"Moulay Abdellah"	MLH	"repeated membership"	configured	forcelog:moulay-abdellah		
+37	"El Jadida Zone"	"Douar Tikni"	30	1077	"Douar Tikni"	DRT	member	missing			
+37	"El Jadida Zone"	"El Haouzia"	30	1078	"El Haouzia"	LHZ	member	missing			
+37	"El Jadida Zone"	"Mazagan beach"	30	1079	"Mazagan Beach"	MZG	member	missing			
+37	"El Jadida Zone"	"Sidi Ali"	30	1080	"Sidi Ali"	SDL	member	missing			
+37	"El Jadida Zone"	"Sidi Abed"	30	1081	"Sidi Abed"	SDB	member	missing			
+37	"El Jadida Zone"	"Msawer Rasso"	30	1082	"Msawer Rasso"	MSW	member	missing			
+37	"El Jadida Zone"	"Tnin Chtouka"	30	1083	"Tnin Chtouka"	TNN	member	missing			
+37	"El Jadida Zone"	"Tnin EL gherbia"	30	1084	"Tnin El Gherbia"	TEG	member	missing			
+37	"El Jadida Zone"	"Tnine El Ghiate"	30	1085	"Tnine El Ghiate"	TNE	member	missing			
+37	"El Jadida Zone"	"Oulad Amrane"	30	1086	"Oulad Amrane"	LDM	member	missing			
+37	"El Jadida Zone"	"Oulad Si Bouhya"	30	1087	"Oulad Si Bouhya"	OSB	member	missing			
+37	"El Jadida Zone"	"Ouled Ghanem"	30	1088	"Ouled Ghanem"	LDG	member	missing			
+37	"El Jadida Zone"	Riouni	30	1089	Riouni	RII	member	missing			
+37	"El Jadida Zone"	"Larbaat Laaounate"	30	1090	"Larbaat Laaounate"	LRB	member	missing			
+37	"El Jadida Zone"	"Hed laaounate"	30	1091	"Hed Laaounate"	HDL	member	missing			
+37	"El Jadida Zone"	"Beni Hilal"	30	1092	"Beni Hilal"	BLL	member	missing			
+37	"El Jadida Zone"	"Jemaat Metal"	30	1093	"Jemaat Metal"	JMT	member	missing			
+37	"El Jadida Zone"	"Sebt El Maarif"	30	1094	"Sebt El Maarif"	SEM	member	missing			
+37	"El Jadida Zone"	Touilaate	30	1095	Touilaate	TOE	member	missing			
+37	"El Jadida Zone"	"Dar Si Aissa"	30	1096	"Dar Si Aissa"	DSA	member	missing			
+37	"El Jadida Zone"	"Moul El Bergui"	30	1097	"Moul El Bergui"	MEB	member	missing			
+37	"El Jadida Zone"	"El Beddouza"	30	1098	"El Beddouza"	LBD	member	missing			
+37	"El Jadida Zone"	Souiria	30	1099	Souiria	SOA	member	missing			
+37	"El Jadida Zone"	"Had Soualem"	30	500	"Had Soualem"	HDS	member	configured	forcelog:had-soualem		
+37	"El Jadida Zone"	"Sidi Rehal"	30	501	"Sidi Rahal"	SDR	member	configured	forcelog:sidi-rahal		
+37	"El Jadida Zone"	LAKHYAYTA	30	1100	Lakhyayta	LKT	member	missing			
+39	"Guelmim Zone"	"Tan Tan"	31	573	"Tan Tan"	TNT	member	configured	forcelog:tan-tan		
+39	"Guelmim Zone"	Guelmim	31	574	Guelmim	GMM	member	configured	forcelog:guelmim		
+39	"Guelmim Zone"	Bouizakarne	31	575	Bouizakarne	BZK	member	configured	forcelog:bouizakarne		
+39	"Guelmim Zone"	"Sidi Ifni"	31	580	"Sidi Ifni"	SDF	member	configured	forcelog:sidi-ifni		
+39	"Guelmim Zone"	Essmara	31	600	Essmara	SSM	member	configured	forcelog:essmara		
+39	"Guelmim Zone"	Assa	31	735	Assa	ASS	member	configured	forcelog:assa		
+39	"Guelmim Zone"	"El Outia"	31	761	"El Outia"	ELT	member	configured	forcelog:el-outia		
+39	"Guelmim Zone"	"Assa 2"	31	1101	"Assa 2"	ASA	member	missing			
+39	"Guelmim Zone"	Tarfaya	31	1102	Tarfaya	TRF	member	missing			
+39	"Guelmim Zone"	Lakhssas	31	576	Lakhsas	LKH	member	configured	forcelog:lakhsas		
+40	"Beni Mellal Zone"	"Beni Mellal"	32	530	"Beni Mellal"	BNM	member	configured	forcelog:beni-mellal		
+40	"Beni Mellal Zone"	"Fquih Ben Salah"	32	653	"Fquih Ben Salah"	FBS	member	configured	forcelog:fquih-ben-salah		
+40	"Beni Mellal Zone"	Afourer	32	655	Afourer	FRR	member	configured	forcelog:afourer		
+40	"Beni Mellal Zone"	"Ouled Yaiche"	32	656	"Ouled Yaiche"	OCH	member	configured	forcelog:ouled-yaiche		
+40	"Beni Mellal Zone"	"El Ksiba"	32	657	"El Ksiba"	LKS	member	configured	forcelog:el-ksiba		
+40	"Beni Mellal Zone"	"Kasbah Tadla"	32	661	"Kasbah Tadla"	KSB	member	configured	forcelog:kasbah-tadla		
+40	"Beni Mellal Zone"	Ouaouizeght	32	690	Ouaouizeght	ZGH	member	configured	forcelog:ouaouizeght		
+40	"Beni Mellal Zone"	Khenifra	32	618	Khenifra	KHN	member	configured	forcelog:khenifra		
+40	"Beni Mellal Zone"	Mrirt	32	617	Mrirt	MRR	member	configured	forcelog:mrirt		
+40	"Beni Mellal Zone"	Azilal	32	689	Azilal	ZLL	member	configured	forcelog:azilal		
+40	"Beni Mellal Zone"	"Sebt Oulad Nemma"	32	654	"Sebt Oulad Nemma"	SON	member	configured	forcelog:sebt-oulad-nemma		
+40	"Beni Mellal Zone"	Tighsalin	32	773	Tighsalin	TGN	member	configured	forcelog:tighsalin		
+40	"Beni Mellal Zone"	kKerrouchen	32	774	Kkerrouchen	KKR	member	configured	forcelog:kkerrouchen		
+40	"Beni Mellal Zone"	"Ighrem laalam"	32	779	"Ighrem Laalam"	GHR	member	configured	forcelog:ighrem-laalam		
+40	"Beni Mellal Zone"	"Sidi Jaber"	32	780	"Sidi Jaber"	SDJ	member	configured	forcelog:sidi-jaber		
+40	"Beni Mellal Zone"	"Sidi Jaber"	32	780	"Sidi Jaber"	SDJ	"repeated membership"	configured	forcelog:sidi-jaber		
+40	"Beni Mellal Zone"	Aitishak	32	778	"Ait Ishak"	TSH	member	configured	forcelog:ait-ishak		
+40	"Beni Mellal Zone"	"oulad ayad"	32	783	"Oulad Ayad"	LDY	member	configured	forcelog:oulad-ayad		
+40	"Beni Mellal Zone"	"dar ould zidouh"	32	784	"Dar Oulad Zidoune"	DRL	member	configured	forcelog:dar-oulad-zidoune		
+40	"Beni Mellal Zone"	"Zaouiat cheikh"	32	785	"Zaouiat Cheikh"	ZTC	member	configured	forcelog:zaouiat-cheikh		
+40	"Beni Mellal Zone"	"moulay bouaza"	32	786	"Moulay Bouaza"	MLY	member	configured	forcelog:moulay-bouaza		
+40	"Beni Mellal Zone"	Aglmous	32	788	Aglmous	GLM	member	configured	forcelog:aglmous		
+40	"Beni Mellal Zone"	"El Bazzaza"	32	1104	"El Bazzaza"	LBZ	member	missing			
+40	"Beni Mellal Zone"	"Oulad Smail"	32	1105	"Oulad Smail"	OML	member	missing			
+40	"Beni Mellal Zone"	"Oulad Mbarek"	32	1106	"Oulad Mbarek"	LDK	member	missing			
+40	"Beni Mellal Zone"	"Oulad Moussa"	32	1107	"Oulad Moussa"	OUA	member	missing			
+40	"Beni Mellal Zone"	"Oulad Ali"	32	1108	"Oulad Ali"	LDL	member	missing			
+40	"Beni Mellal Zone"	"Oulad Driss"	32	1109	"Oulad Driss"	LDD	member	missing			
+40	"Beni Mellal Zone"	"Oulad Youssef"	32	1110	"Oulad Youssef"	OSF	member	missing			
+40	"Beni Mellal Zone"	"Kef en Nsour"	32	1111	"Kef En Nsour"	KEN	member	missing			
+40	"Beni Mellal Zone"	Ouaoumana	32	1112	Ouaoumana	OMN	member	missing			
+40	"Beni Mellal Zone"	"El Kebab"	32	1113	"El Kebab"	LKB	member	missing			
+40	"Beni Mellal Zone"	"Beni Ayat"	32	1114	"Beni Ayat"	BNY	member	missing			
+40	"Beni Mellal Zone"	"Foum Oudi"	32	1115	"Foum Oudi"	FMD	member	missing			
+40	"Beni Mellal Zone"	Timoulilte	32	1116	Timoulilte	TIE	member	missing			
+40	"Beni Mellal Zone"	"Had Boumoussa"	32	1117	"Had Boumoussa"	HAA	member	missing			
+40	"Beni Mellal Zone"	"El Khelfia"	32	1118	"El Khelfia"	LKF	member	missing			
+40	"Beni Mellal Zone"	"Hed Bradia"	32	1119	"Hed Bradia"	HDB	member	missing			
+40	"Beni Mellal Zone"	"Laayayta - Ouled Gnaou"	32	1120	"Laayayta - Ouled Gnaou"	LOG	member	missing			
+40	"Beni Mellal Zone"	Tanougha	32	1121	Tanougha	TNH	member	missing			
+40	"Beni Mellal Zone"	"Foum El-Ansar"	32	1122	"Foum El-Ansar"	FEA	member	missing			
+40	"Beni Mellal Zone"	Tagzert	32	1123	Tagzert	TGZ	member	missing			
+40	"Beni Mellal Zone"	Adouz	32	1124	Adouz	ADZ	member	missing			
+40	"Beni Mellal Zone"	"Ait Ali"	32	1125	"Ait Ali"	ATL	member	missing			
+40	"Beni Mellal Zone"	"Ait Rbaa"	32	1126	"Ait Rbaa"	TRB	member	missing			
+40	"Beni Mellal Zone"	"Ouled Said El Oued"	32	1127	"Ouled Said El Oued"	OSE	member	missing			
+40	"Beni Mellal Zone"	Tachrafat	32	1128	Tachrafat	TCH	member	missing			
+40	"Beni Mellal Zone"	"Ouled Gouaouch"	32	1129	"Ouled Gouaouch"	OUH	member	missing			
+45	"Ouazzane Zone"	"Ain Dorij"	33	677	"Ain Dorij"	NDJ	"shared across zones"	configured	forcelog:ain-dorij		
+45	"Ouazzane Zone"	Masmouda	33	678	Masmouda	MSM	member	configured	forcelog:masmouda		
+45	"Ouazzane Zone"	"Sidi Redouane"	33	679	"Sidi Redouane"	SIE	member	configured	forcelog:sidi-redouane		
+45	"Ouazzane Zone"	Asjen	33	680	Asjen	SJN	member	configured	forcelog:asjen		
+45	"Ouazzane Zone"	Moqrisset	33	681	Moqrisset	MQR	member	configured	forcelog:moqrisset		
+54	"ZONE - MOHAMEDIA"	Mohammedia	34	512	Mohammedia	MHM	member	configured	forcelog:mohammedia		
+54	"ZONE - MOHAMEDIA"	Benslimane	34	660	Benslimane	BMN	member	configured	forcelog:benslimane		
+54	"ZONE - MOHAMEDIA"	Bouznika	34	527	Bouznika	BZN	member	configured	forcelog:bouznika		
+54	"ZONE - MOHAMEDIA"	Mensouria	34	772	Mensouria	MNS	member	configured	forcelog:mensouria		
+60	"ZONE - AFDAS"	Tilmia	36	791	Tilmia	TLM	member	configured	forcelog:tilmia		
+60	"ZONE - AFDAS"	Bouljami	36	792	Bouljami	BLJ	member	configured	forcelog:bouljami		
+60	"ZONE - AFDAS"	"Ait Marghade"	36	793	"Ait Marghade"	AHD	member	configured	forcelog:ait-marghade		
+60	"ZONE - AFDAS"	Msemriro	36	794	Msemriro	MSR	member	configured	forcelog:msemriro		
+60	"ZONE - AFDAS"	Taadadati	36	795	Taadadati	TAI	member	configured	forcelog:taadadati		
+60	"ZONE - AFDAS"	"Ait Balouna"	36	534	"Ait Balouna"	TBL	member	configured	forcelog:ait-balouna		
+60	"ZONE - AFDAS"	"Ait Karmas"	36	1130	"Ait Karmas"	TKR	member	configured	forcelog:ait-karmas	320	
+60	"ZONE - AFDAS"	"Bab Attoutchy"	36	796	"Bab Attoutchy"	BBY	member	configured	forcelog:bab-attoutchy		
+60	"ZONE - AFDAS"	Toumliwana	36	535	Toumliwana	TWN	member	configured	forcelog:toumliwana		
+60	"ZONE - AFDAS"	Tiidrinas	36	797	Tiidrinas	TDS	member	configured	forcelog:tiidrinas		
+60	"ZONE - AFDAS"	"Ait Hanik"	36	798	"Ait Hanik"	THN	member	configured	forcelog:ait-hanik		
+60	"ZONE - AFDAS"	Tamtetouchte	36	799	Tamtetouchte	TTC	member	configured	forcelog:tamtetouchte		
+60	"ZONE - AFDAS"	Igoudmanet	36	536	Igoudmanet	GDM	member	configured	forcelog:igoudmanet		
+60	"ZONE - AFDAS"	Timkitek	36	800	Timkitek	TMK	member	configured	forcelog:timkitek		
+60	"ZONE - AFDAS"	Akouras	36	801	Akouras	KRS	member	configured	forcelog:akouras		
+60	"ZONE - AFDAS"	"Ait Oulghouma"	36	802	"Ait Oulghouma"	TLG	member	configured	forcelog:ait-oulghouma		
+60	"ZONE - AFDAS"	Illigha	36	803	Illigha	LLG	member	configured	forcelog:illigha		
+60	"ZONE - AFDAS"	Mrimina	36	537	Mrimina	MRM	member	configured	forcelog:mrimina		
+60	"ZONE - AFDAS"	"El Merja"	36	805	"El Merja"	LMJ	member	configured	forcelog:el-merja		
+60	"ZONE - AFDAS"	Hassilabied	36	806	Hassilabied	HSS	member	configured	forcelog:hassilabied		
+60	"ZONE - AFDAS"	"Ait Chaib Rass"	36	807	"Ait Chaib Rass"	ACR	member	configured	forcelog:ait-chaib-rass		
+60	"ZONE - AFDAS"	Tadaout	36	808	Tadaout	TDT	member	configured	forcelog:tadaout		
+60	"ZONE - AFDAS"	Alnifa	36	1131	Alnifa	ANF	member	configured	forcelog:alnifa	334	
+60	"ZONE - AFDAS"	Tanout	36	809	Tanout	TAT	member	configured	forcelog:tanout		
+60	"ZONE - AFDAS"	Battou	36	538	Battou	BTT	member	configured	forcelog:battou		
+60	"ZONE - AFDAS"	"Ait Kherdi"	36	810	"Ait Kherdi"	TKH	member	configured	forcelog:ait-kherdi		
+60	"ZONE - AFDAS"	Tifirit	36	811	Tifirit	TFR	member	configured	forcelog:tifirit		
+60	"ZONE - AFDAS"	Oumjrane	36	812	Oumjrane	MJR	member	configured	forcelog:oumjrane		
+60	"ZONE - AFDAS"	Takchawa	36	813	Takchawa	TKC	member	configured	forcelog:takchawa		
+60	"ZONE - AFDAS"	Tarnawa	36	814	Tarnawa	TRN	member	configured	forcelog:tarnawa		
+60	"ZONE - AFDAS"	Tifariti	36	818	Tifariti	TII	member	configured	forcelog:tifariti		
+60	"ZONE - AFDAS"	"Bir Lehlou"	36	819	"Bir Lehlou"	BIU	member	configured	forcelog:bir-lehlou		
+60	"ZONE - AFDAS"	"Guelta Zemmur"	36	539	"Guelta Zemmur"	GLT	member	configured	forcelog:guelta-zemmur		
+61	"AGADIR ZONE 2"	"Ain Mediour - Mechraa Al Ain"	37	1132	"Ain Mediour - Mechraa Al Ain"	AMM	member	missing			
+61	"AGADIR ZONE 2"	"Beni Kla"	37	757	"Beni Kla"	BNK	member	configured	forcelog:beni-kla		
+64	"SIDI KACEM"	"Sidi Kacem"	38	571	"Sidi Kacem"	SDK	member	configured	forcelog:sidi-kacem		
+64	"SIDI KACEM"	"Sidi Yahya El Gharb"	38	567	"Sidi Yahya El Gharb"	SYE	member	configured	forcelog:sidi-yahya-el-gharb		
+64	"SIDI KACEM"	"Sidi Sliman"	38	570	"Sidi Sliman"	SDN	member	configured	forcelog:sidi-sliman		
+64	"SIDI KACEM"	"Moulay Bousselham"	38	853	"Moulay Bousselham"	MOM	member	configured	forcelog:moulay-bousselham		
+64	"SIDI KACEM"	"Jorf el Melha"	38	758	"Jorf El Melha"	JEM	member	configured	forcelog:jorf-el-melha		
+64	"SIDI KACEM"	"Lalla Mimouna"	38	855	"Lalla Mimouna"	LLN	member	configured	forcelog:lalla-mimouna		
+64	"SIDI KACEM"	"Mechraa belksiri"	38	569	"Mechra Bel Ksiri"	MBK	member	configured	forcelog:mechra-bel-ksiri		
+64	"SIDI KACEM"	Khenichet	38	854	Khenichet	KHT	member	configured	forcelog:khenichet		
+64	"SIDI KACEM"	"Souk Elarbaa Du Gharb"	38	741	"Souk Elarbaa Du Gharb"	SED	member	configured	forcelog:souk-elarbaa-du-gharb		
+64	"SIDI KACEM"	Dlalha	38	1133	Dlalha	DLL	member	missing			
+64	"SIDI KACEM"	Dlalha	38	1133	Dlalha	DLL	"repeated membership"	missing			
+64	"SIDI KACEM"	"Dar el guedari"	38	1134	"Dar El Guedari"	DEG	member	missing			
+66	"SALE ZONE"	Sale	39	518	Salé	SAE	member	configured	forcelog:sale		
+66	"SALE ZONE"	"Sale El Jadida"	39	519	"Salé El Jadida"	SEJ	member	configured	forcelog:sale-el-jadida		
+66	"SALE ZONE"	"Sidi Bouknadel"	39	726	"Sidi Bouknadel"	SIL	member	configured	forcelog:sidi-bouknadel		
+67	"TEMARA ZONE"	Skhirat	40	582	Skhirat	SKH	member	configured	forcelog:skhirat		
+67	"TEMARA ZONE"	"Ain Atig (Ain Attiq)"	40	744	"Ain Atig"	NTG	member	configured	forcelog:ain-atig		
+67	"TEMARA ZONE"	"Mers Lkhir"	40	745	"Mers Lkhir"	MRS	member	configured	forcelog:mers-lkhir		
+67	"TEMARA ZONE"	"EL MENZEH"	40	1136	"El Menzeh"	EZH	member	missing			
+67	"TEMARA ZONE"	"Sidi Yahya Zair"	40	746	"Sidi Yahya Zair"	SYZ	member	configured	forcelog:sidi-yahya-zair		
+67	"TEMARA ZONE"	Harhoura	40	682	Harhoura	HRH	member	configured	forcelog:harhoura		
+67	"TEMARA ZONE"	Tamesna	40	581	Tamesna	TSN	member	configured	forcelog:tamesna		
+67	"TEMARA ZONE"	Temara	40	520	Témara	TMR	member	configured	forcelog:temara		
+67	"TEMARA ZONE"	"Ain Aouda"	40	658	"Ain Aouda"	AND	member	configured	forcelog:ain-aouda		
+71	"TAROUDANT ZONE"	AKKA	41	1137	Akka	AKK	member	missing			
+71	"TAROUDANT ZONE"	"OULAD BRAHIM"	41	1138	"Oulad Brahim"	OHM	member	missing			
+71	"TAROUDANT ZONE"	"OULAD AISSA"	41	1139	"Oulad Aissa"	OSS	member	missing			
+71	"TAROUDANT ZONE"	"Oulad berhil (Ouled Berhil)"	41	1140	"Oulad Berhil (Ouled Berhil)"	OBO	member	review			"Rows 36 and 294 differ and do not distinguish the Agadir and Taroudant entries."
+71	"TAROUDANT ZONE"	Taroudant	41	620	Taroudannt	TRD	member	configured	forcelog:taroudannt		
+71	"TAROUDANT ZONE"	"Ait Laaza"	41	622	"Ait Laaza"	TLZ	member	configured	forcelog:ait-laaza		
+71	"TAROUDANT ZONE"	"Sebt El Guerdane"	41	626	"Sebt El Guerdane"	SEG	member	configured	forcelog:sebt-el-guerdane		
+71	"TAROUDANT ZONE"	"EIN MEDIWR"	41	1141	"Ein Mediwr"	NMD	member	missing			
+71	"TAROUDANT ZONE"	"Oulad Teima"	41	621	"Oulad Teima"	LDT	member	configured	forcelog:oulad-teima		
+71	"TAROUDANT ZONE"	GFIFAT	41	1142	Gfifat	GFF	member	missing			
+71	"TAROUDANT ZONE"	"OULED DAHOU"	41	1143	"Ouled Dahou"	LDH	member	missing			
+71	"TAROUDANT ZONE"	"SIDI MOUSSA HEMRI"	41	1144	"Sidi Moussa Hemri"	SMH	member	missing			
+71	"TAROUDANT ZONE"	HOUMER	41	1145	Houmer	HMR	member	missing			
+71	"TAROUDANT ZONE"	TAZMOURT	41	1146	Tazmourt	TZM	member	missing			
+71	"TAROUDANT ZONE"	Taliouine	41	625	Taliouine	TLN	member	configured	forcelog:taliouine		
+71	"TAROUDANT ZONE"	ASSAKI	41	1147	Assaki	SSK	member	missing			
+71	"TAROUDANT ZONE"	Aoulouz	41	623	Aoulouz	ALZ	member	configured	forcelog:aoulouz		
+71	"TAROUDANT ZONE"	Tata	41	776	Tata	TAA	member	configured	forcelog:tata		
+71	"TAROUDANT ZONE"	"Houara - (Agadir)"	41	1148	"Houara - (Agadir)"	HRG	member	review			"Row 313 says Houara and does not distinguish the three qualified zone entries."
+71	"TAROUDANT ZONE"	"Houara - Taroudant"	41	1149	"Houara - Taroudant"	HNT	member	review			"Row 313 says Houara and does not distinguish the three qualified zone entries."
+71	"TAROUDANT ZONE"	"Foum Zguid"	41	804	"Foum Zguid"	FMZ	member	configured	forcelog:foum-zguid		
+72	"LARACHE ZONE"	Larache	42	641	Larache	LRC	member	configured	forcelog:larache		
+72	"LARACHE ZONE"	laouamra	42	787	Laouamra	LAA	member	configured	forcelog:laouamra		
+72	"LARACHE ZONE"	"Ksar El Kebir"	42	642	"Ksar El Kebir"	KEK	member	configured	forcelog:ksar-el-kebir		
+72	"LARACHE ZONE"	"Khmis sahel"	42	1150	"Khmis Sahel"	KHH	member	missing			
+72	"LARACHE ZONE"	"Had gharbiya"	42	1151	"Had Gharbiya"	HDG	member	missing			
+72	"LARACHE ZONE"	Assilah	42	669	Assilah	SSL	member	configured	forcelog:assilah		
+73	"LAAYOUNE ZONE"	Laayoune	43	651	Laayoune	LYN	member	configured	forcelog:laayoune		
+74	"DAKHLA ZONE"	Boujdour	44	547	Boujdour	BJD	member	configured	forcelog:boujdour		
+74	"DAKHLA ZONE"	Dakhla	44	565	Dakhla	DKH	member	configured	forcelog:dakhla		
+75	"CHTOUKA AIT BAHA ZONE"	"Ait baha"	45	1152	"Ait Baha"	TBH	member	missing			
+75	"CHTOUKA AIT BAHA ZONE"	"Biougra (Biogra)"	45	771	Biougra	BIA	member	configured	forcelog:biougra		
+75	"CHTOUKA AIT BAHA ZONE"	"Ait amira"	45	702	"Ait Amira"	AMR	member	configured	forcelog:ait-amira		
+75	"CHTOUKA AIT BAHA ZONE"	Belfaa	45	703	Belfaa	BLF	member	configured	forcelog:belfaa		
+75	"CHTOUKA AIT BAHA ZONE"	"Massa (Masa) - Belfaa"	45	1154	"Massa (Masa) - Belfaa"	MMB	member	missing			
+75	"CHTOUKA AIT BAHA ZONE"	Lqliaa	45	821	Lqliaa	LQL	member	configured	forcelog:lqliaa		
+75	"CHTOUKA AIT BAHA ZONE"	Lqliaa	45	821	Lqliaa	LQL	"repeated membership"	configured	forcelog:lqliaa		
+75	"CHTOUKA AIT BAHA ZONE"	Taddart	45	687	Taddart	TRT	member	configured	forcelog:taddart		
+75	"CHTOUKA AIT BAHA ZONE"	"Sidi Bibi"	45	594	"Sidi Bibi"	SBB	member	configured	forcelog:sidi-bibi		
+76	"TIZNIT ZONE"	Tiznit	46	637	Tiznit	TZN	member	configured	forcelog:tiznit		
+76	"TIZNIT ZONE"	Anzi	46	1155	Anzi	ANI	member	missing			
+76	"TIZNIT ZONE"	Aglou	46	1156	Aglou	AGL	member	missing			
+76	"TIZNIT ZONE"	Tafraoute	46	1157	Tafraoute	TTF	member	missing			
+76	"TIZNIT ZONE"	Mireleft	46	790	Mireleft	MRL	member	configured	forcelog:mireleft		
+76	"TIZNIT ZONE"	Irherm	46	624	Irherm	RHR	member	configured	forcelog:irherm		
+76	"TIZNIT ZONE"	"Arbaa Sahel"	46	1158	"Arbaa Sahel"	RBS	member	missing			
+76	"TIZNIT ZONE"	"Oulad Jerrar (Aoulad Jerar)"	46	1159	"Oulad Jerrar (Aoulad Jerar)"	OJA	member	missing			
+76	"TIZNIT ZONE"	"Sidi Boulfdail"	46	1160	"Sidi Boulfdail"	SDI	member	missing			
+77	"Region fes"	"Karia Ba Mohammed"	47	1161	"Karia Ba Mohammed"	KRB	member	missing			
+77	"Region fes"	Bhalil	47	1162	Bhalil	BHL	member	missing			
+77	"Region fes"	Elmnzel	47	1163	Elmnzel	LMN	member	missing			
+77	"Region fes"	Ghafsai	47	775	Ghafsai	GHF	member	configured	forcelog:ghafsai		
+77	"Region fes"	"Moulay driss zerhoun"	47	1164	"Moulay Driss Zerhoun"	MDZ	member	missing			
+77	"Region fes"	Sefrou	47	670	Sefrou	SFR	member	configured	forcelog:sefrou		
+77	"Region fes"	"Ain Chgeg"	47	747	"Ain Chgeg"	NCG	member	configured	forcelog:ain-chgeg		
+77	"Region fes"	"Moulay yacoub"	47	777	"Moulay Yacoub"	MLB	member	configured	forcelog:moulay-yacoub		
+77	"Region fes"	Taounate	47	700	Taounate	TAE	member	configured	forcelog:taounate		
+77	"Region fes"	"Imouzar Kandar"	47	769	"Imouzar Kandar"	IDR	member	configured	forcelog:imouzar-kandar		
+77	"Region fes"	KBM	47	1165	Kbm	KBM	member	missing			"The source separately lists KBM and Karia Ba Mohammed. Confirm whether the abbreviation denotes the same stop."
+77	"Region fes"	Boulemane	47	1166	Boulemane	BLM	member	missing			

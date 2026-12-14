@@ -1,0 +1,686 @@
+/* Authenticated VALIMEX admin workspace. */
+.valimex-admin {
+    color-scheme: light;
+    --admin-bg: #ece6fc;
+    --admin-sidebar: #ddd9fc;
+    --admin-navbar: #ede5fc;
+    --admin-panel: #f3eafd;
+    --admin-panel-cool: #e5e6fa;
+    --admin-panel-blush: #f7edf9;
+    --admin-tint: #e7ddf9;
+    --admin-stripe: #e7e8fa;
+    --admin-field: #eeeafb;
+    --admin-table-head: #d8caf7;
+    --admin-ink: #181433;
+    --admin-muted: #514970;
+    --admin-line: #d7cbef;
+    --admin-input: #bdb2e1;
+    --admin-accent: #6943c3;
+    --admin-accent-hover: #5734ae;
+    --admin-accent-gradient: linear-gradient(115deg, #7659ce, #6e50c7);
+    --admin-link: #4d259b;
+    --admin-accent-soft: #d9cdf8;
+    --admin-focus: #623db7;
+    --admin-green: #215d39;
+    --admin-green-bg: #d7e6dc;
+    --admin-red: #872448;
+    --admin-red-bg: #f2cfe3;
+    --admin-amber: #78541f;
+    --admin-amber-bg: #f8efd9;
+    --admin-menu-width: 275px;
+    --admin-rail-width: 68px;
+    --admin-radius: 1.25rem;
+    --admin-control-height: 42px;
+    --admin-gutter: clamp(.9rem, 1.65vw, 1.625rem);
+    --admin-end-gutter: clamp(.9rem, 1vw, 1rem);
+    --admin-shadow: 0 2px 5px #4b358312, 0 10px 24px #4b358311;
+    --admin-brand-image: url("../img/valimex-wordmark-transparent.png");
+    --admin-chart-green: #487c64;
+    --admin-chart-red: #ab6275;
+    --parcel-slate-background: #eff1f4;
+    --parcel-slate-foreground: #485264;
+    --parcel-blue-background: #d3dcfa;
+    --parcel-blue-foreground: #254e98;
+    --parcel-green-background: var(--admin-green-bg);
+    --parcel-green-foreground: var(--admin-green);
+    --parcel-dark-green-background: var(--admin-green-bg);
+    --parcel-dark-green-foreground: var(--admin-green);
+    --parcel-red-background: var(--admin-red-bg);
+    --parcel-red-foreground: var(--admin-red);
+    --parcel-amber-background: var(--admin-amber-bg);
+    --parcel-amber-foreground: var(--admin-amber);
+    --parcel-teal-background: #e9f3f1;
+    --parcel-teal-foreground: #365e58;
+    --parcel-rose-background: #f6edf1;
+    --parcel-rose-foreground: #7c4560;
+    --admin-delivery-bg: #f1edf8;
+    --admin-delivery-ink: #594481;
+    --bs-body-font-family: Inter, "Segoe UI", sans-serif;
+    --bs-primary: var(--admin-accent);
+    --bs-primary-rgb: 105, 67, 195;
+    --bs-link-color: var(--admin-link);
+    --bs-link-hover-color: var(--admin-accent-hover);
+    --bs-border-color: var(--admin-line);
+    --bs-body-color: var(--admin-ink);
+    --bs-body-bg: var(--admin-bg);
+    --bs-secondary-color: var(--admin-muted);
+}
+
+.valimex-admin.dark-style {
+    color-scheme: dark;
+    --admin-bg: #191b20;
+    --admin-navbar: #23252f;
+    --admin-panel: #23262d;
+    --admin-panel-cool: #252a34;
+    --admin-panel-blush: #302730;
+    --admin-tint: #2d3038;
+    --admin-stripe: #272a31;
+    --admin-field: #1e2127;
+    --admin-ink: #f0f1f5;
+    --admin-muted: #b4bbc8;
+    --admin-line: #383d47;
+    --admin-input: #626a78;
+    --admin-table-head: #2f2c3b;
+    --admin-accent: #754bb8;
+    --admin-accent-hover: #6741a7;
+    --admin-accent-gradient: linear-gradient(155deg, #7955bd, #633fa6);
+    --admin-link: #d6c0f6;
+    --admin-accent-soft: #352d46;
+    --admin-focus: #bf9cef;
+    --admin-green: #b5dec5;
+    --admin-green-bg: #283b32;
+    --admin-red: #efb7bf;
+    --admin-red-bg: #442e35;
+    --admin-amber: #ead2a3;
+    --admin-amber-bg: #403725;
+    --admin-sidebar: #21232a;
+    --admin-shadow: 0 1px 2px #0003;
+    --admin-chart-green: #8ac3a1;
+    --admin-chart-red: #dc95a0;
+    --parcel-slate-background: #333944;
+    --parcel-slate-foreground: #d6deea;
+    --parcel-blue-background: #293949;
+    --parcel-blue-foreground: #c5dcf3;
+    --parcel-teal-background: #293a39;
+    --parcel-teal-foreground: #b9d8d3;
+    --parcel-rose-background: #3c3039;
+    --parcel-rose-foreground: #e6b9d0;
+    --admin-delivery-bg: #3b314c;
+    --admin-delivery-ink: #ddcef3;
+}
+
+.valimex-admin:is(.light-style, .dark-style) [data-parcel-status="created"] {
+    --parcel-slate-background: var(--admin-tint);
+    --parcel-slate-foreground: var(--admin-muted);
+}
+.valimex-admin.light-style [data-parcel-status="created"] {
+    --parcel-slate-background: #e4d5fa;
+    --parcel-slate-foreground: var(--admin-link);
+}
+.valimex-admin:is(.light-style, .dark-style) [data-parcel-status="pickup_requested"] {
+    --parcel-slate-background: var(--admin-amber-bg);
+    --parcel-slate-foreground: var(--admin-amber);
+}
+.valimex-admin:is(.light-style, .dark-style) [data-parcel-status="out_for_delivery"] {
+    --parcel-orange-background: var(--admin-delivery-bg);
+    --parcel-orange-foreground: var(--admin-delivery-ink);
+}
+
+.valimex-admin :is(body, .layout-container, .layout-page, .content-wrapper) { color: var(--admin-ink); min-inline-size: 0; }
+.valimex-admin body { background: var(--admin-bg); font: .9rem/1.5 Inter, "Segoe UI", sans-serif; }
+.valimex-admin.light-style body {
+    background:
+        radial-gradient(ellipse 21% 18% at 88% 104%, #b9cce9b0 52%, transparent 53%),
+        radial-gradient(ellipse 20% 27% at 69% 108%, #bab9f1a8 52%, transparent 53%),
+        radial-gradient(ellipse 21% 21% at 30% 106%, #efd0efa8 53%, transparent 54%),
+        radial-gradient(ellipse at 25% 50%, #f0e6ff 0, transparent 68%),
+        linear-gradient(108deg, #eee7fc 15%, #dfdffc 100%);
+    background-attachment: fixed;
+}
+.valimex-admin :is(.layout-container, .layout-page, .content-wrapper) { background: transparent; }
+.valimex-admin .layout-page { max-inline-size: 100%; }
+.valimex-admin :is(.content-wrapper > .container-p-y, .layout-page > .account-directory) {
+    max-inline-size: 105rem;
+    width: 100%;
+    margin-inline: auto;
+    padding: .1rem var(--admin-end-gutter) 1.35rem var(--admin-gutter) !important;
+}
+.valimex-admin :focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 3px; }
+.valimex-admin .admin-skip {
+    position: fixed;
+    inset: .65rem auto auto .8rem;
+    z-index: 1300;
+    padding: .65rem 1rem;
+    background: var(--admin-panel);
+    color: var(--admin-link);
+    border-radius: .55rem;
+    transform: translateY(-200%);
+}
+.valimex-admin .admin-skip:focus { transform: none; }
+
+.valimex-admin #layout-menu.admin-menu {
+    width: var(--admin-menu-width);
+    background: var(--admin-sidebar) !important;
+    color: var(--admin-ink);
+    border-inline-end: 1px solid var(--admin-line);
+    box-shadow: none !important;
+    border-start-end-radius: 1.45rem;
+}
+.valimex-admin.light-style #layout-menu.admin-menu {
+    background:
+        radial-gradient(ellipse 124% 30% at 1% 109%, #c5b4f2bd 60%, transparent 61%),
+        radial-gradient(ellipse 96% 34% at -6% 101%, #c6c2f8ba 61%, transparent 62%),
+        linear-gradient(160deg, #e0dcfc, #d9d8fb 62%, #dad2fa) !important;
+}
+.valimex-admin #layout-menu .admin-menu-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem;
+    min-height: 6rem;
+    padding: .65rem .55rem .65rem 1.55rem;
+    margin: 0;
+}
+.valimex-admin .admin-menu .app-brand-link { display: flex; min-inline-size: 0; margin: 0; gap: 0; }
+.valimex-admin .admin-wordmark {
+    display: block;
+    position: relative;
+    width: min(10.5rem, calc(100vw - 6rem));
+    aspect-ratio: 1028 / 297;
+    overflow: hidden;
+    border-radius: .18rem;
+}
+.valimex-admin .admin-wordmark img {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 122%;
+    height: auto;
+    max-width: none;
+    transform: translate(-8.5%, -39.5%);
+}
+.valimex-admin .admin-brand-symbol { display: none; }
+.valimex-admin .admin-brand-symbol img { display: none; }
+.valimex-admin .admin-menu .menu-inner { padding: .35rem 0 1rem; gap: .22rem; }
+.valimex-admin #layout-menu .menu-inner > .menu-item { width: 100%; }
+.valimex-admin .admin-menu .menu-header { margin: 1rem .7rem .25rem; padding: 0 .72rem; }
+.valimex-admin .admin-menu .menu-header span { color: var(--admin-muted) !important; font-size: .68rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.valimex-admin .admin-menu .menu-item > .menu-link {
+    color: var(--admin-ink) !important;
+    min-block-size: 49px;
+    margin-inline: .85rem .58rem;
+    padding: .52rem 1.1rem;
+    gap: 1rem;
+    border-radius: .95rem;
+    font-size: .99rem;
+    font-weight: 520;
+    line-height: 1.3;
+    white-space: normal;
+    text-decoration: none;
+}
+.valimex-admin #layout-menu .menu-inner > .menu-item > .menu-link { width: auto; }
+.valimex-admin .admin-menu .menu-toggle::after { display: none !important; }
+.valimex-admin .admin-menu .admin-menu-chevron { flex: none; margin-inline-start: auto; color: var(--admin-muted); font-size: .88rem; }
+.valimex-admin .admin-menu .menu-item.open > .menu-link > .admin-menu-chevron { transform: rotate(180deg); }
+.valimex-admin #layout-menu .menu-item > .menu-link:hover { background: color-mix(in srgb, var(--admin-panel) 70%, var(--admin-tint)); }
+.valimex-admin .admin-menu .menu-link:focus-visible { outline-offset: -2px; }
+.valimex-admin .admin-menu .menu-icon { flex: none; margin: 0; inline-size: 1.5rem; font-size: 1.48rem; line-height: 1; text-align: center; color: var(--admin-ink); }
+.valimex-admin #layout-menu .admin-menu-current > .menu-link {
+    color: var(--admin-link) !important;
+    background: var(--admin-accent-soft) !important;
+    box-shadow: none !important;
+    font-weight: 650;
+}
+.valimex-admin #layout-menu .menu-item.active > .menu-link,
+.valimex-admin.layout-menu-collapsed #layout-menu .menu-inner > .admin-menu-current > .menu-link {
+    color: #fff !important;
+    background: var(--admin-accent-gradient) !important;
+    box-shadow: none !important;
+    font-weight: 650;
+}
+.valimex-admin .admin-menu :is(.active, .admin-menu-current) > .menu-link .menu-icon { color: currentColor; }
+.valimex-admin .admin-menu .menu-sub { margin: 0 .58rem .35rem .85rem; padding: .2rem .36rem .46rem 1rem; border-radius: 0 0 1rem 1rem; }
+.valimex-admin #layout-menu .admin-menu-current > .menu-toggle { border-radius: 1rem 1rem 0 0; }
+.valimex-admin #layout-menu .admin-menu-current > .menu-sub { background: var(--admin-accent-soft); }
+.valimex-admin .admin-menu .menu-sub .menu-link { min-block-size: 39px; margin-inline: 0; font-size: .91rem; padding: .45rem .75rem; gap: .72rem; border-radius: .75rem; }
+.valimex-admin .admin-menu .menu-sub .ti { font-size: 1.16rem; color: currentColor; }
+.valimex-admin .admin-menu .menu-sub .menu-link::before { display: none; }
+.valimex-admin .admin-menu .admin-unavailable { opacity: .6; cursor: default; }
+.valimex-admin .layout-overlay { background: #1e222b75; }
+.valimex-admin :is(.admin-rail-tooltip, .admin-control-tooltip) { --bs-tooltip-bg: var(--admin-ink); --bs-tooltip-color: var(--admin-bg); }
+.valimex-admin .admin-vendor-tooltip {
+    position: fixed;
+    z-index: 1080;
+    pointer-events: none;
+    padding: .35rem .55rem;
+    border-radius: .375rem;
+    background: var(--admin-ink);
+    color: var(--admin-bg);
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+.valimex-admin .layout-page > .admin-navbar {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    min-height: 81px;
+    margin: 0 0 .65rem;
+    padding: .62rem var(--admin-end-gutter) .62rem var(--admin-gutter);
+    border: 0;
+    border-radius: 0 0 2rem 0;
+    color: var(--admin-ink);
+    background: var(--admin-navbar) !important;
+    box-shadow: var(--admin-shadow);
+}
+.valimex-admin.light-style .layout-page > .admin-navbar { background: linear-gradient(105deg, #f1e7fc, #e3e0fa) !important; }
+.valimex-admin .admin-navbar-row { display: flex; align-items: center; flex-wrap: wrap; width: 100%; min-width: 0; gap: .5rem 1rem; }
+.valimex-admin .admin-breadcrumb { display: flex; align-items: center; gap: .5rem; min-width: 0; min-height: 45px; margin-inline-end: auto; padding: .36rem .9rem; border-radius: .95rem; background: var(--admin-tint); font-size: .91rem; }
+.valimex-admin .admin-breadcrumb :is(a, span, i) { color: var(--admin-muted); }
+.valimex-admin .admin-breadcrumb a { white-space: nowrap; }
+.valimex-admin .admin-breadcrumb strong { min-inline-size: 0; color: var(--admin-link); overflow-wrap: anywhere; }
+.valimex-admin .admin-breadcrumb .ti { font-size: .9rem; }
+.valimex-admin .admin-breadcrumb a { display: inline-flex; gap: .7rem; align-items: center; }
+.valimex-admin .admin-breadcrumb a .ti { font-size: 1.25rem; }
+.valimex-admin .admin-navbar-actions { display: flex; align-items: center; gap: .35rem; flex: none; }
+.valimex-admin .admin-navbar-actions .admin-icon-button[aria-expanded="true"] {
+    background: var(--admin-accent-soft);
+    color: var(--admin-link);
+}
+.valimex-admin .admin-notifications { width: min(18rem, calc(100vw - 2rem)); }
+.valimex-admin .admin-notifications .dropdown-header { color: var(--admin-ink); font-size: .87rem; font-weight: 750; }
+.valimex-admin .admin-notifications .dropdown-item { white-space: normal; }
+.valimex-admin .admin-notice-count { margin-inline-start: auto; }
+.valimex-admin .admin-icon-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: .7rem;
+    background: transparent;
+    color: var(--admin-muted);
+    font-size: 1.18rem;
+    transition: background-color .16s, border-color .16s;
+}
+.valimex-admin .admin-icon-button[hidden] { display: none; }
+.valimex-admin .admin-icon-button:hover { background: var(--admin-tint); color: var(--admin-ink); }
+.valimex-admin .admin-menu-brand .admin-menu-toggle { border-color: var(--admin-line); background: var(--admin-navbar); }
+.valimex-admin .admin-search {
+    display: flex;
+    align-items: center;
+    flex: 0 1 26.25rem;
+    min-inline-size: 0;
+    border: 1px solid var(--admin-input);
+    border-radius: .75rem;
+    background: var(--admin-tint);
+}
+.valimex-admin .admin-search input {
+    min-inline-size: 0;
+    flex: 1;
+    width: 100%;
+    padding: .57rem .75rem .57rem .1rem;
+    border: 0;
+    background: transparent;
+    color: var(--admin-ink);
+}
+.valimex-admin .admin-search input::placeholder { color: var(--admin-muted); }
+.valimex-admin .admin-search input:focus-visible { outline: 0; }
+.valimex-admin .admin-search:focus-within { outline: 2px solid var(--admin-focus); outline-offset: 1px; }
+.valimex-admin .admin-search .admin-icon-button { order: -1; border: 0; width: 49px; height: 43px; background: transparent; }
+.valimex-admin .admin-search .admin-icon-button:hover { background: var(--admin-tint); }
+.valimex-admin .admin-profile {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .18rem .3rem;
+    background: transparent;
+    border: 0;
+    border-radius: .6rem;
+    color: var(--admin-ink);
+    font-weight: 650;
+    font-size: .85rem;
+}
+.valimex-admin .admin-profile:hover { background: var(--admin-tint); }
+.valimex-admin .admin-profile::after { display: none; }
+.valimex-admin .admin-profile-avatar { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; color: var(--admin-link); background: var(--admin-accent-soft); }
+.valimex-admin #admin-notifications-toggle { background: var(--admin-tint); border-radius: 50%; }
+.valimex-admin .admin-profile-name { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.valimex-admin .admin-profile-details { display: grid; gap: .2rem; padding: .6rem .95rem .3rem; }
+.valimex-admin .admin-profile-details span { color: var(--admin-muted); font-size: .75rem; }
+.valimex-admin .admin-flash { margin: 0 var(--admin-gutter) .8rem; }
+.valimex-admin .admin-footer { background: transparent; color: var(--admin-muted); }
+.valimex-admin .admin-footer-inner { padding: .75rem var(--admin-gutter) 1.3rem; font-size: .76rem; }
+.valimex-admin .admin-page-heading,
+.valimex-admin .admin-heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.valimex-admin .admin-page-heading { justify-content: space-between; }
+
+@media (min-width: 1200px) {
+    .valimex-admin .admin-drawer-toggle { display: none; }
+    .valimex-admin.layout-menu-fixed .layout-container > .layout-page { padding-inline-start: var(--admin-menu-width); }
+    .valimex-admin.layout-menu-collapsed #layout-menu.admin-menu { width: var(--admin-rail-width); }
+    .valimex-admin.layout-menu-fixed.layout-menu-collapsed .layout-container > .layout-page { padding-inline-start: var(--admin-rail-width); }
+    .valimex-admin.layout-menu-collapsed #layout-menu .admin-menu-brand { flex-direction: column; justify-content: center; min-height: 0; width: 100%; padding: .5rem 0; }
+    .valimex-admin.layout-menu-collapsed #layout-menu .app-brand-link { display: grid; place-items: center; width: 44px; height: 44px; }
+    .valimex-admin.layout-menu-collapsed .admin-wordmark { display: none; }
+    .valimex-admin.layout-menu-collapsed .admin-brand-symbol {
+        display: block;
+        width: 44px;
+        height: 33px;
+        background: var(--admin-brand-image) -20px -93px / 226px auto no-repeat;
+        clip-path: polygon(0 16%, 22% 16%, 43% 58%, 73% 0, 100% 0, 49% 100%, 37% 100%);
+    }
+    .valimex-admin.layout-menu-collapsed #layout-menu .menu-inner { gap: .3rem; padding: .55rem 0 .75rem; }
+    .valimex-admin.layout-menu-collapsed #layout-menu .menu-inner > .menu-item { width: 100%; flex: 0 0 auto; margin: 0; }
+    .valimex-admin.layout-menu-collapsed #layout-menu .menu-inner > .menu-item > .menu-link { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto; padding: 0; }
+    .valimex-admin.layout-menu-collapsed #layout-menu .menu-icon { width: auto; line-height: 1; }
+    .valimex-admin.layout-menu-collapsed #layout-menu .admin-menu-current > .menu-toggle { border-radius: .8rem; }
+    .valimex-admin.layout-menu-collapsed #layout-menu :is(.menu-header, .menu-link > span, .admin-menu-chevron, .menu-sub),
+    .valimex-admin.layout-menu-collapsed #layout-menu .menu-toggle::after { display: none !important; }
+}
+@media (max-width: 1199.98px) {
+    .valimex-admin .layout-page > .admin-navbar { padding-inline: var(--admin-gutter); }
+    .valimex-admin .admin-breadcrumb { flex: 1; }
+    .valimex-admin .admin-search { order: 1; flex: 1 0 100%; }
+    .valimex-admin #layout-menu.admin-menu { max-width: calc(100vw - 2.5rem); }
+    .valimex-admin #layout-menu.admin-menu .menu-inner > .menu-item.active::before { display: none !important; }
+}
+@media (max-width: 580px) {
+    .valimex-admin .layout-page > .admin-navbar { padding-inline: .55rem; border-radius: 0 0 1rem 1rem; }
+    .valimex-admin .admin-navbar-row { gap: .4rem; }
+    .valimex-admin .admin-navbar-actions { gap: .25rem; }
+    .valimex-admin .admin-breadcrumb { padding-inline: .55rem; font-size: .83rem; }
+    .valimex-admin .admin-breadcrumb :is(a, span, i) { display: none; }
+    .valimex-admin .admin-profile-name, .valimex-admin .admin-profile > .ti { display: none; }
+    .valimex-admin .admin-profile { justify-content: center; min-width: 44px; }
+    .valimex-admin .admin-profile-avatar { width: 36px; height: 36px; }
+}
+
+/* Shared workspace components, including the existing Bootstrap and Select2 views. */
+.valimex-admin :is(h1,h2,h3,h4,h5,h6,.card-title,.text-heading) { color: var(--admin-ink); font-family: inherit; }
+.valimex-admin .card-title { font-weight: 700; letter-spacing: -.015em; }
+.valimex-admin :is(.text-muted,.text-secondary,.form-text,.form-label,.form-check-label) { color: var(--admin-muted) !important; }
+.valimex-admin a:not(.btn, .menu-link, .dropdown-item) { color: var(--admin-link); }
+.valimex-admin .text-primary { color: var(--admin-link) !important; }
+.valimex-admin .text-success { color: var(--admin-green) !important; }
+.valimex-admin .text-danger { color: var(--admin-red) !important; }
+.valimex-admin .text-warning { color: var(--admin-amber) !important; }
+.valimex-admin :is(.card,.modal-content,.offcanvas,.dropdown-menu,.list-group-item,.swal2-popup,.popover,.flatpickr-calendar,.select2-dropdown) {
+    color: var(--admin-ink);
+    background-color: var(--admin-panel);
+    border-color: var(--admin-line);
+}
+.valimex-admin .card { border: 1px solid var(--admin-line); border-radius: var(--admin-radius); box-shadow: var(--admin-shadow); min-inline-size: 0; }
+.valimex-admin .card > .card-header { gap: .65rem; }
+.valimex-admin :is(.card-header,.card-footer,.modal-header,.modal-footer,.dropdown-divider,.list-group-item) { border-color: var(--admin-line); }
+.valimex-admin :is(.card-header,.card-footer) { background-color: transparent; }
+.valimex-admin :is(.dropdown-menu,.offcanvas,.modal-content,.popover,.swal2-popup) { border-radius: .85rem; box-shadow: var(--admin-shadow); }
+.valimex-admin .dropdown-menu { max-inline-size: calc(100vw - 1.5rem); }
+.valimex-admin .dropdown-item { border-radius: .4rem; }
+.valimex-admin .modal-dialog { max-inline-size: min(var(--bs-modal-width), calc(100% - var(--bs-modal-margin) * 2)); }
+.valimex-admin .modal-footer { gap: .35rem; }
+.valimex-admin .modal-footer > * { margin: 0; }
+.valimex-admin .modal-body { min-inline-size: 0; }
+.valimex-admin :is(.dropdown-item,.flatpickr-day,.flatpickr-weekday,.select2-results__option,.swal2-title,.swal2-html-container) { color: var(--admin-ink); }
+.valimex-admin :is(.dropdown-item:hover,.dropdown-item:focus,.list-group-item-action:hover) { background: var(--admin-tint); color: var(--admin-link); }
+.valimex-admin :is(.bg-white,.bg-body) { background-color: var(--admin-panel) !important; }
+.valimex-admin :is(.bg-light,.table-light,.list-group-item-secondary) { background-color: var(--admin-tint) !important; color: var(--admin-ink) !important; }
+.valimex-admin :is(.form-control,.form-select,.input-group-text,.select2-container--default .select2-selection--single,.select2-container--default .select2-selection--multiple,.bootstrap-select > .dropdown-toggle) {
+    background-color: var(--admin-field);
+    border-color: var(--admin-input);
+    color: var(--admin-ink);
+}
+.valimex-admin :is(.form-control, .form-select, .input-group-text, .bootstrap-select > .dropdown-toggle) {
+    min-inline-size: 0;
+    border-radius: .55rem;
+}
+.valimex-admin :is(input.form-control, select.form-select):not(.form-control-sm, .form-select-sm) { min-height: var(--admin-control-height); }
+.valimex-admin fieldset { min-inline-size: 0; }
+.valimex-admin label.form-label { font-weight: 600; }
+.valimex-admin .select2-container { max-inline-size: 100%; }
+.valimex-admin .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--admin-ink); }
+.valimex-admin .select2-container--default .select2-selection__placeholder { color: var(--admin-muted); }
+.valimex-admin .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    color: var(--admin-ink);
+    background: var(--admin-accent-soft);
+}
+.valimex-admin .select2-container--default .select2-search__field {
+    color: var(--admin-ink);
+    background-color: var(--admin-field);
+    border-color: var(--admin-input);
+}
+.valimex-admin :is(.form-control,.form-select)::placeholder { color: var(--admin-muted); opacity: 1; }
+.valimex-admin :is(.form-control,.form-select,.form-check-input):focus { border-color: var(--admin-focus); box-shadow: 0 0 0 .18rem color-mix(in srgb, var(--admin-focus) 24%, transparent); }
+.valimex-admin .form-check-input:checked { background-color: var(--admin-accent); border-color: var(--admin-accent); }
+.valimex-admin .btn { border-radius: .55rem; }
+.valimex-admin .btn-primary { color: white; background: var(--admin-accent-gradient); border-color: transparent; box-shadow: none !important; }
+.valimex-admin .btn-primary:is(:hover,:focus,:active) { color: white; background: var(--admin-accent-hover); border-color: transparent; }
+.valimex-admin .btn-outline-primary { color: var(--admin-link); border-color: var(--admin-input); background: var(--admin-field); }
+.valimex-admin .btn-outline-primary:is(:hover,:focus,:active) { background: var(--admin-accent-soft); color: var(--admin-link); border-color: var(--admin-focus); }
+.valimex-admin :is(.bg-label-primary,.btn-label-primary,.alert-primary) { color: var(--admin-link) !important; background: var(--admin-accent-soft) !important; }
+.valimex-admin :is(.bg-label-info,.alert-info,.badge.bg-info,.btn-label-info) {
+    color: var(--parcel-blue-foreground) !important;
+    background: var(--parcel-blue-background) !important;
+}
+.valimex-admin :is(.bg-label-success,.alert-success,.badge.bg-success,.btn-label-success) { color: var(--admin-green) !important; background: var(--admin-green-bg) !important; }
+.valimex-admin :is(.bg-label-danger,.alert-danger,.badge.bg-danger,.btn-label-danger) { color: var(--admin-red) !important; background: var(--admin-red-bg) !important; }
+.valimex-admin :is(.bg-label-warning,.alert-warning,.badge.bg-warning,.btn-label-warning) { color: var(--admin-amber) !important; background: var(--admin-amber-bg) !important; }
+.valimex-admin :is(.bg-label-secondary,.alert-secondary,.badge.bg-secondary) { color: var(--admin-muted) !important; background: var(--admin-tint) !important; }
+.valimex-admin .badge { font-weight: 650; border-radius: .5rem; }
+.valimex-admin .alert { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: .7rem; }
+.valimex-admin :is(.invalid-feedback, .directory-field-error, .is-invalid ~ .form-text) { color: var(--admin-red); }
+.valimex-admin .valid-feedback { color: var(--admin-green); }
+.valimex-admin .nav-tabs { border-color: var(--admin-line); }
+.valimex-admin .nav-tabs .nav-link.active { color: var(--admin-link); background: var(--admin-tint); }
+.valimex-admin .nav-pills .nav-link.active { background: var(--admin-accent); color: white; }
+.valimex-admin .pagination { flex-wrap: wrap; gap: .2rem; }
+.valimex-admin .page-link {
+    min-width: 2rem;
+    min-height: 2rem;
+    color: var(--admin-link);
+    background: var(--admin-tint);
+    border-color: var(--admin-line);
+    border-radius: .55rem;
+}
+.valimex-admin :is(.page-item.active .page-link, .page-link[aria-current="page"]) {
+    color: var(--admin-link) !important;
+    background: var(--admin-accent-soft) !important;
+    border-color: var(--admin-input) !important;
+    box-shadow: none !important;
+}
+.valimex-admin .page-item.disabled .page-link { color: var(--admin-muted); background: var(--admin-tint); opacity: .7; }
+.valimex-admin.light-style :is(.page-item.active .page-link, .page-link[aria-current="page"]) {
+    color: #fff !important;
+    background: var(--admin-accent-gradient) !important;
+    border-color: transparent !important;
+}
+.valimex-admin .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--admin-ink);
+    --bs-table-border-color: var(--admin-line);
+    --bs-table-striped-color: var(--admin-ink);
+    --bs-table-striped-bg: var(--admin-stripe);
+    --bs-table-hover-color: var(--admin-ink);
+    --bs-table-hover-bg: var(--admin-tint);
+}
+.valimex-admin .table thead th {
+    background: var(--admin-table-head);
+    color: var(--admin-ink);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.valimex-admin .table > :is(thead, tbody) > tr > :is(th, td) { border-color: var(--admin-line); }
+.valimex-admin .table > tbody > tr > * { color: var(--admin-ink); box-shadow: none; }
+.valimex-admin .table > tbody > tr:nth-child(even):not([class*="table-"]) > :not([class*="table-"]) { background: var(--admin-stripe); }
+.valimex-admin .table > tbody > tr:hover > :not([class*="table-"]) { background-color: var(--admin-tint); }
+.valimex-admin :is(.table-responsive,.admin-table-scroll,.dataTables_scrollBody,.dt-scroll-body) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-color: var(--admin-input) transparent;
+}
+.valimex-admin :is(.table-responsive,.admin-table-scroll,.dataTables_scrollBody,.dt-scroll-body):focus-visible { outline-offset: -2px; }
+.valimex-admin :is(.card-datatable,.admin-table-scroll) table { margin-bottom: 0; }
+.valimex-admin :is(.dataTables_wrapper,.dt-container,.modal-dialog,.row > *) { min-width: 0; }
+.valimex-admin :is(.dataTables_wrapper,.dt-container) :is(.dataTables_empty,.dt-empty,.dataTables_info,.dt-info) { color: var(--admin-muted); }
+.valimex-admin :is(.dataTables_processing,.dt-processing,.dataTables_empty,.dt-empty) { background: var(--admin-panel); }
+.valimex-admin :is(.dataTables_processing,.dt-processing) { color: var(--admin-ink); border-radius: .65rem; box-shadow: var(--admin-shadow); }
+.valimex-admin .directory-grant-group { background: var(--admin-panel-cool); }
+.valimex-admin .detail-label { color: var(--admin-muted); }
+.valimex-admin .detail-value { color: var(--admin-ink); }
+.valimex-admin :is(.timeline-img,.product-img) { max-inline-size: min(100%, 250px); border-color: var(--admin-line); }
+.valimex-admin .admin-import-seller { display: grid; gap: .2rem; max-width: 28rem; margin-bottom: .9rem; }
+.valimex-admin .dropzone-style .dz-message {
+    display: grid;
+    justify-items: center;
+    gap: .6rem;
+    padding: clamp(1.4rem, 6vw, 3.25rem) .85rem;
+    background: var(--admin-panel-cool);
+    color: var(--admin-ink);
+    border: 2px dashed var(--admin-input);
+    border-radius: .85rem;
+    margin: 0;
+    text-align: center;
+    font-size: .94rem;
+    cursor: pointer;
+}
+.valimex-admin .dropzone-style .dz-message::before { display: none; }
+.valimex-admin .dropzone-style .dz-message > .ti { font-size: 1.6rem; color: var(--admin-link); }
+.valimex-admin .dropzone-style .dz-message p { margin: 0; overflow-wrap: anywhere; }
+.valimex-admin .dropzone-style .dz-message:is(:hover, .dragover) { background: var(--admin-tint); border-color: var(--admin-focus); }
+.valimex-admin .dropzone-style .dz-message.uploaded { background: var(--admin-green-bg); border-color: var(--admin-green); }
+.valimex-admin .admin-import-filename { font-weight: 650; color: var(--admin-green); }
+.valimex-admin .admin-import-filename:empty { display: none; }
+.valimex-admin .account-directory .directory-filters {
+    padding: .85rem;
+    background: var(--admin-panel-cool);
+    border: 1px solid var(--admin-line);
+    border-radius: .75rem;
+}
+.valimex-admin .account-directory .directory-shortcuts { gap: .65rem; }
+.valimex-admin #change__statu.parcel-picker {
+    --picker-bg: var(--admin-bg);
+    --picker-panel: var(--admin-panel);
+    --picker-tint: var(--admin-tint);
+    --picker-text: var(--admin-ink);
+    --picker-muted: var(--admin-muted);
+    --picker-border: var(--admin-line);
+    --picker-purple: var(--admin-accent);
+    --picker-purple-text: var(--admin-link);
+    --picker-focus: var(--admin-focus);
+    --picker-highlight: var(--admin-accent-soft);
+    --picker-success: var(--admin-green);
+    --picker-success-bg: var(--admin-green-bg);
+    --picker-error: var(--admin-red);
+    --picker-error-bg: var(--admin-red-bg);
+}
+.valimex-admin #change__statu .modal-content { box-shadow: 0 14px 35px #25223a26; }
+@media (max-width: 575px) {
+    .valimex-admin { --admin-control-height: 44px; }
+    .valimex-admin .card > .card-header { flex-wrap: wrap; }
+    .valimex-admin :is(.card-header,.card-body,.card-footer):not(.p-0) { --bs-card-spacer-x: .85rem; --bs-card-cap-padding-x: .85rem; }
+    .valimex-admin .modal-footer :is(.btn, .page-link) { min-height: 40px; }
+}
+
+.valimex-admin .admin-dashboard { display: grid; gap: .95rem; }
+.valimex-admin .admin-dash-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: .3rem 0 .35rem; }
+.valimex-admin .admin-dash-heading h1 { margin: 0 0 .25rem; font-size: clamp(1.65rem, 2.65vw, 2.35rem); line-height: 1.18; font-weight: 800; letter-spacing: -.04em; }
+.valimex-admin .admin-dash-heading p { margin: 0; color: var(--admin-muted); }
+.valimex-admin .admin-quick-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.valimex-admin .admin-quick-actions .btn { border-radius: .75rem; font-weight: 650; min-height: 44px; }
+.valimex-admin .admin-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .78rem; }
+.valimex-admin .admin-kpi {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .72rem;
+    align-items: center;
+    padding: .95rem;
+}
+.valimex-admin .admin-kpi:nth-child(4n+2), .valimex-admin .admin-status-card { background: var(--admin-panel-cool); }
+.valimex-admin .admin-kpi:nth-child(4n), .valimex-admin .admin-ticket-card { background: var(--admin-panel-blush); }
+.valimex-admin .admin-kpi-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: .76rem; font-size: 1.28rem; }
+.valimex-admin .admin-kpi h2 { margin: 0 0 .34rem; font-size: .785rem; line-height: 1.25; font-weight: 675; }
+.valimex-admin .admin-kpi-value { margin: 0; color: var(--admin-ink); font-size: clamp(1.15rem, 1.75vw, 1.68rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.valimex-admin .admin-kpi-value small { font-size: .65rem; color: var(--admin-muted); letter-spacing: 0; }
+.valimex-admin .admin-dash-charts { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: .85rem; }
+.valimex-admin .admin-dash-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.valimex-admin .admin-section-title { display: flex; align-items: flex-start; gap: .62rem; min-width: 0; }
+.valimex-admin .admin-section-title > .ti { flex: none; font-size: 1.28rem; color: var(--admin-link); line-height: 1.08; }
+.valimex-admin .admin-workflow-placeholder { max-width: 42rem; }
+.valimex-admin .admin-workflow-placeholder h1 { font-size: clamp(1.2rem, 3vw, 1.55rem); font-weight: 750; }
+.valimex-admin .admin-workflow-placeholder .admin-section-title > .ti { font-size: 1.55rem; }
+.valimex-admin .admin-dashboard .card-header { padding: 1rem 1rem .7rem; }
+.valimex-admin .admin-dashboard .card-footer { padding: .65rem 1rem .85rem; }
+.valimex-admin .admin-dashboard h2.card-title { margin: 0; font-size: 1rem; line-height: 1.32; font-weight: 750; }
+.valimex-admin .admin-dashboard .card-subtitle { margin: .2rem 0 0; color: var(--admin-muted); font-size: .78rem; }
+.valimex-admin #admin-evolution .admin-section-title { flex: 1 1 13rem; }
+.valimex-admin .admin-chart-frame { position: relative; width: 100%; height: 208px; }
+.valimex-admin .admin-chart-status { position: relative; min-width: 0; aspect-ratio: 1; }
+.valimex-admin .admin-chart-status canvas { position: absolute; inset: 0; }
+.valimex-admin .admin-chart-total { display: grid; position: absolute; inset: 0; place-content: center; text-align: center; pointer-events: none; color: var(--admin-ink); font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.08; }
+.valimex-admin .admin-chart-total small { color: var(--admin-muted); font-size: .7rem; font-weight: 500; }
+.valimex-admin .admin-status-content { display: grid; grid-template-columns: minmax(5rem, 1fr) minmax(0, 1.18fr); align-items: center; gap: .65rem; padding-inline: .9rem; }
+.valimex-admin .admin-status-legend { display: grid; gap: .42rem; max-height: 225px; overflow: auto; scrollbar-color: var(--admin-input) transparent; list-style: none; padding: .15rem .3rem .15rem .1rem; margin: 0; font-size: .76rem; }
+.valimex-admin .admin-status-legend li { display: grid; grid-template-columns: .55rem 1fr auto; gap: .45rem; align-items: baseline; }
+.valimex-admin .admin-status-legend .admin-dot { width: .53rem; height: .53rem; border-radius: 50%; background: var(--status-color); }
+.valimex-admin .admin-empty { color: var(--admin-muted); padding: .85rem 1rem 1.15rem; margin: 0; }
+.valimex-admin .admin-dashboard time { white-space: nowrap; }
+.valimex-admin .admin-dashboard .table tbody :is(td, th) { padding: .63rem .9rem; font-size: .83rem; }
+.valimex-admin .admin-dashboard .table thead th { padding: .63rem .9rem; }
+.valimex-admin .admin-dashboard .admin-period { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.valimex-admin .admin-dashboard .admin-period select { width: auto; min-height: 38px; font-size: .77rem; }
+.valimex-admin .admin-dashboard .admin-period a { font-size: .77rem; }
+.valimex-admin .admin-dashboard .page-link { min-height: 40px; min-width: 40px; }
+.valimex-admin .admin-chart-detail { color: var(--admin-link); font-size: .75rem; margin-top: .3rem; }
+.valimex-admin .admin-ticket-card { grid-column: 1 / -1; }
+.valimex-admin .admin-ticket-card .card-footer { margin-top: auto; border-top: 1px solid var(--admin-line); }
+.valimex-admin .admin-ticket-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.25rem), 1fr));
+    gap: .45rem;
+    max-height: 14rem;
+    overflow: auto;
+    padding: .12rem .82rem .7rem;
+}
+.valimex-admin .admin-ticket-list .list-group-item {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: .15rem;
+    padding: .45rem .62rem;
+    background: color-mix(in srgb, var(--admin-panel-blush) 56%, var(--admin-tint));
+    border: 1px solid var(--admin-line);
+    border-radius: .55rem;
+    font-size: .77rem;
+    overflow-wrap: anywhere;
+}
+.valimex-admin .admin-ticket-list .badge { margin-top: .15rem; white-space: normal; text-align: start; }
+@media (min-width: 1420px) {
+    .valimex-admin .admin-dash-charts { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.18fr) minmax(0, .88fr); }
+    .valimex-admin .admin-ticket-card { grid-column: auto; }
+    .valimex-admin .admin-ticket-list { grid-template-columns: minmax(0, 1fr); max-height: 12.75rem; }
+}
+@media (max-width: 830px) {
+    .valimex-admin .admin-dash-charts { grid-template-columns: minmax(0, 1fr); }
+    .valimex-admin .admin-status-content { grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); }
+    .valimex-admin .admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+    .valimex-admin .admin-dash-secondary { grid-template-columns: minmax(0, 1fr); }
+    .valimex-admin .admin-kpi { grid-template-columns: minmax(0, 1fr); padding: .7rem .75rem; gap: .4rem; }
+    .valimex-admin .admin-kpi-icon { width: 32px; height: 32px; }
+    .valimex-admin .admin-status-content { grid-template-columns: minmax(7rem, .9fr) minmax(0, 1.1fr); }
+    .valimex-admin .admin-chart-status { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .valimex-admin *, .valimex-admin *::before, .valimex-admin *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,11 @@
+Options -Indexes
+<IfModule php_module>
+    php_flag display_errors Off
+    php_flag display_startup_errors Off
+</IfModule>
+RewriteEngine On
+RewriteRule ^favicon\.ico$ Cdn/assets/img/favicon/valimex-v.ico [END]
+RewriteRule ^Storage/historique/([^/]+)$ Cdn/Private_Document.php?kind=historique&name=$1 [B,END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^\.]+)$ $1.php [NC,L]

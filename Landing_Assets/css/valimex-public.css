@@ -1,0 +1,74 @@
+/* Identity shared by the public VALIMEX pages. */
+.valimex-public {
+    color-scheme: light;
+    --background: #fffcff;
+    --surface: #fff;
+    --surface-soft: #f6effc;
+    --surface-tint: #ede2fa;
+    --brand-paper: #f2e7fc;
+    --ink: #231832;
+    --muted: #625970;
+    --line: #e0d4ed;
+    --field-line: #cdbbdf;
+    --brand: #682bb4;
+    --brand-deep: #4c1d86;
+    --brand-vivid: #863fde;
+    --brand-glow: #a065f3;
+    --brand-gradient: linear-gradient(135deg, #7640c2, #5d24a8 66%, #4f1b92);
+    --focus: #6d30bc;
+    --danger: #992946;
+    --coverage-ink: #fffaff;
+    --coverage-muted: #e6dced;
+    --coverage-shade: #1d132e;
+    --shadow-light: 0 .4rem 1.4rem #3917610a, 0 1px 2px #3917610a;
+    --shadow-lifted: 0 .75rem 2.25rem #441a7518;
+    --shadow-primary: 0 .35rem .85rem #6024a535, inset 0 1px #ffffff38;
+}
+
+.valimex-public :focus-visible { outline-color: var(--focus); outline-offset: 4px; }
+.valimex-public ::selection { color: var(--brand-deep); background: #e6d4fb; }
+.valimex-public .landing-wordmark {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1054 / 298;
+    overflow: hidden;
+}
+
+.valimex-public .landing-wordmark img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 118.98%;
+    max-width: none;
+    height: auto;
+    transform: translate(-7.97%, -39.23%);
+}
+
+/* Crop around the entire supplied wordmark, including its tagline. */
+.valimex-public .brand .landing-wordmark {
+    mix-blend-mode: darken;
+    mask-image: linear-gradient(90deg, transparent, #000 1%, #000 99%, transparent),
+        linear-gradient(0deg, transparent, #000 4%, #000 96%, transparent);
+    mask-composite: intersect;
+}
+
+
+.public-rates .site-header { background: var(--surface-soft); border-block-end: 1px solid var(--line); }
+.public-rates .language-switch { border-color: var(--field-line); background: var(--surface); }
+.public-rates .language-switch a { color: var(--muted); }
+.public-rates .language-switch a:hover { color: var(--brand); }
+.public-rates .language-switch a[aria-current] { background: var(--brand-gradient); color: #fff; }
+.public-rates .language-switch a[aria-current]:focus-visible { outline-color: #fff; }
+.public-rates .pricing-page { background: radial-gradient(ellipse at 90% 0%, var(--surface-tint), transparent 47%); }
+.public-rates .rates-table { box-shadow: var(--shadow-light); }
+.public-rates .rates-table table { min-width: 51rem; }
+.public-rates .rates-table thead { background: var(--surface-tint); }
+.public-rates .rates-table th { font-size: .88rem; font-weight: 750; line-height: 1.35; }
+.public-rates .rates-table td { color: var(--ink); font-size: .88rem; }
+.public-rates .rates-table tbody tr:nth-child(even) { background: var(--surface-soft); }
+.public-rates .rates-table tbody tr:hover { background: var(--surface-tint); }
+.public-rates .rates-table :is(tbody th, thead th:first-child) { position: sticky; inset-inline-start: 0; z-index: 1; background: inherit; }
+.public-rates .rates-table tbody tr { background: var(--surface); }
+.public-rates .site-footer { background: var(--surface-soft); }
+.public-rates .footer-links a:hover { color: var(--brand); }

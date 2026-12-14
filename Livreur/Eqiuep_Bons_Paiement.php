@@ -1,0 +1,187 @@
+<?php
+require "Config/config.php";
+require 'operations/verify.php';
+
+$sql = "SELECT id, bon_payment, livreur, bon_payment_statu, num_colis_bon_payment, date_creation, date_validation FROM bon_sous_livreur  WHERE responsable_id = :livreur_id  ORDER BY id DESC";
+$stmt = $pdo->prepare($sql);
+$stmt->execute(['livreur_id' => $user_id]);
+$Bons = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!doctype html>
+<html lang="en" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>VitLiv | Bons de Paiement</title>
+    <meta name="description" content="" />
+    <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&ampdisplay=swap" rel="stylesheet" />
+    <!-- Icons -->
+    <!-- Fonts -->
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/fontawesome.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/flag-icons.css" />
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.css" />
+
+
+    <!-- Page CSS -->
+    <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+
+</head>
+
+<body>
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <?php include 'includes/Menu.php'; ?>
+            <div class="layout-page">
+                <?php include 'includes/Navbar.php'; ?>
+                <div class="content-wrapper">
+                    <div class="flex-grow-1 container-p-y container-fluid">
+                        <div class="card">
+                            <h5 class="card-header">Bons de Paiement</h5>
+                            <div class="card-datatable text-nowrap">
+                                <table class="datatables-ajax table">
+                                    <thead>
+                                        <tr>
+                                            <th>REF</th>
+                                            <th>livreur</th>
+                                            <th>statu</th>
+                                            <th>Colis</th>
+                                            <th>Creation Date</th>
+                                            <th>En Cour Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php foreach ($Bons as $Bon) : ?>
+                                            <tr id="row-<?= $Bon['bon_payment'] ?>">
+                                                <td><?= $Bon['bon_payment']; ?></td>
+                                                <td><?= $Bon['livreur']; ?></td>
+                                                <td>
+                                                    <span
+                                                        class="badge bg-label-<?= $classList[$Bon["bon_payment_statu"]] ?>"><?= $Bon["bon_payment_statu"] ?>
+                                                    </span>
+                                                </td>
+                                                <td><?= $Bon['num_colis_bon_payment']; ?> Colis</td>
+                                                <td><?= $Bon['date_creation']; ?></td>
+                                                <td><?= $Bon['date_validation']; ?></td>
+                                                <td>
+                                                    <a class="btn btn-icon btn-text-secondary waves-effect rounded-pill"
+                                                        href="<?= $website ?>PDF/Bon_Paiement?S-id=<?= $Bon["id"] ?>" target="_blank">
+                                                        <i class="ti ti-printer"></i>
+                                                    </a>
+                                                    <?php if ($Bon['bon_payment_statu'] === "Non Payé") : ?>
+                                                        <a class="btn btn-icon btn-text-secondary waves-effect rounded-pill"
+                                                            data-id=""
+                                                            href="Modifier_bon_payment?id=<?= $Bon['bon_payment'] ?>"
+                                                            title="Modifier">
+                                                            <i class="ti ti-pencil"></i>
+                                                        </a>
+                                                        <a class="btn btn-icon btn-text-secondary waves-effect rounded-pill text-success"
+                                                            data-id="<?= $Bon['bon_payment'] ?>"
+                                                            href="javascript:void(0)"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#ValidBonModal"
+                                                            title="Détails">
+                                                            <i class="ti ti-copy-check"></i>
+                                                        </a>
+                                                    <?php endif; ?>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal fade" id="ValidBonModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog" role="Bon">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="ValidBonModalLabel">Confirmer le Bon de Livraison</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>
+                                        <strong>En cliquant sur « Valider », je confirme avoir payé le livreur pour tous les colis figurant sur ce bon de Paiement.</strong>
+                                    </p>
+                                    <p style="direction: rtl; text-align: right; margin-top: 10px;">
+                                        <strong>بالنقر على "Valide"، أؤكد أنني دفعت لشخص التوصيل مقابل جميع الطرود المدرجة في ورقة الدفع هذه.</strong>
+                                    </p>
+                                    <form action="operations/Modifier/Valid_bon_payment" method="POST" id="ValidBonForm">
+                                        <input type="hidden" name="bon_payment" id="Valid_Bon_Id">
+                                        <div class="modal-footer px-0 py-4">
+                                            <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Annuler</button>
+                                            <button type="submit" class="btn btn-success" id="confirmValid">Valide</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Footer -->
+                    <?php include 'includes/Footer.php'; ?>
+                    <div class="content-backdrop fade"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Overlay -->
+        <div class="layout-overlay layout-menu-toggle"></div>
+        <div class="drag-target"></div>
+    </div>
+    <!-- Core JS -->
+    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/popper/popper.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/js/bootstrap.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/hammer/hammer.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/js/menu.js"></script>
+    <!-- Main JS -->
+    <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
+    <!-- Page JS -->
+    <script>
+        var dt_ajax_table = $('.datatables-ajax');
+        if (dt_ajax_table.length) {
+            var dt_ajax = dt_ajax_table.dataTable({
+                processing: true,
+                order: [],
+                dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6 d-flex justify-content-center justify-content-md-end mt-n6 mt-md-0"f>><"table-responsive"t><"row"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
+                language: {
+                    paginate: {
+                        next: '<i class="ti ti-chevron-right ti-sm"></i>',
+                        previous: '<i class="ti ti-chevron-left ti-sm"></i>'
+                    }
+                }
+            });
+        }
+        $(document).ready(function() {
+            $(document).on("click", "[data-bs-target='#ValidBonModal']", function() {
+                let BonId = $(this).data("id");
+                $("#Valid_Bon_Id").val(BonId);
+            });
+        });
+        // $(document).ready(function() {
+        //     $(document).on("click", "[data-bs-target='#EnregistrerBonModal']", function() {
+        //         let BonId = $(this).data("id");
+        //         $("#Enregistrer_Bon_Id").val(BonId);
+        //     });
+        // });
+    </script>
+</body>
+
+</html>

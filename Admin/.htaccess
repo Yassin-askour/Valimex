@@ -1,0 +1,6 @@
+RewriteEngine On
+RewriteRule ^(?:includes|Config)(?:/|$) - [F,END,NC]
+RewriteRule ^(?:uploads|doc|Storage)/.*\.(?:php[0-9]*|phtml|phar|cgi|pl|shtml)(?:[./]|$) - [F,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^\.]+)$ $1.php [NC,L]

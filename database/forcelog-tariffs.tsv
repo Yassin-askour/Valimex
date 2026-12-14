@@ -1,0 +1,388 @@
+row	location	delivery_mad	return_mad	estimate
+1	Casablanca	18	0	12H
+12	Sidi rehal	29	0	12H
+7	Ain harrouda	33	0	12H
+8	Deroua	33	0	12H
+9	Nouaceur	33	0	12H
+10	Mediouna	33	0	12H
+11	Tit melil	33	0	12H
+13	Tit mellil	33	0	12H
+2	Mohammedia	35	0	12H
+3	Bouskoura	35	0	12H
+4	Dar bouaza	35	0	12H
+5	Al rahma	35	0	12H
+6	Tamaris	35	0	12H
+14	Marrakech	35	0	24H
+15	Meknes	35	0	24H
+16	Tetouan	35	0	24H
+17	Kenitra	35	0	24H
+18	Rabat	35	0	24H
+19	Sale	35	0	24H
+20	Sale el jadida	35	0	24H
+21	Temara	35	0	24H
+22	Agadir	35	0	24H
+23	Fes	35	0	24H
+24	Berrchid	35	0	24H
+25	Had soualem	35	0	24H
+26	Tanger	35	0	24H
+27	Safi	35	0	24H
+28	El jadida	35	0	24H
+29	Bouznika	35	0	24H
+30	Ait addou	35	0	24H
+31	Agdez	35	0	24H
+43	Settat	35	0	24H
+44	Beni mellal	35	0	24H
+32	Bouderbala	37	0	24H
+33	Chefchaouen	37	0	24H
+34	Sidi bouzid	37	0	24H
+35	Zoumi	37	0	24H
+36	Oulad berhili	37	0	24H
+37	Ait balouna	39	0	24H
+38	Toumliwana	39	0	24H
+39	Igoudmanet	39	0	24H
+40	Mrimina	39	0	24H
+41	Battou	39	0	24H
+42	Guelta zemmur	39	0	24H
+45	Rehamna	40	0	24H
+46	Tnine mhaya	45	0	24H - 72H
+47	Ain taoujdate	45	0	24H - 72H
+48	Sabaa aiyoun	45	0	24H - 72H
+49	Boufakrane	45	0	24H - 72H
+50	El hajeb	45	0	24H - 72H
+51	Agourai	45	0	24H - 72H
+52	Boujdour	45	0	24H - 72H
+53	Martil	45	0	24H - 72H
+54	M diq	45	0	24H - 72H
+55	Fnideq	45	0	24H - 72H
+56	Errachidia	45	0	24H - 72H
+57	Oujda	45	0	24H - 72H
+58	Nador	45	0	24H - 72H
+59	Selouane	45	0	24H - 72H
+60	Al aaroui	45	0	24H - 72H
+61	Zaio	45	0	24H - 72H
+62	Driouch	45	0	24H - 72H
+63	Khouribga	45	0	24H - 72H
+64	Oued zem	45	0	24H - 72H
+65	Boulanouar	45	0	24H - 72H
+66	Boujniba	45	0	24H - 72H
+67	Bir mezoui	45	0	24H - 72H
+68	Khemisset	45	0	24H - 72H
+69	Tiflet	45	0	24H - 72H
+70	Dakhla	45	0	24H - 72H
+71	Sidi taibi	45	0	24H - 72H
+72	Sidi yahya el gharb	45	0	24H - 72H
+73	Allal tazi	45	0	24H - 72H
+74	Mechra bel ksiri	45	0	24H - 72H
+75	Sidi sliman	45	0	24H - 72H
+76	Sidi kacem	45	0	24H - 72H
+77	Mehdya	45	0	24H - 72H
+78	Tan tan	45	0	24H - 72H
+79	Guelmim	45	0	24H - 72H
+80	Bouizakarne	45	0	24H - 72H
+81	Tleta el akhsass	45	0	24H - 72H
+82	Tarhjijt	45	0	24H - 72H
+83	Ifrane atlas saghir	45	0	24H - 72H
+84	Timoulay	45	0	24H - 72H
+85	Sidi ifni	45	0	24H - 72H
+86	Tamesna	45	0	24H - 72H
+87	Skhirat	45	0	24H - 72H
+88	Ouarzazat	45	0	24H - 72H
+89	Ait zineb	45	0	24H - 72H
+90	Tabounte	45	0	24H - 72H
+91	Tajda	45	0	24H - 72H
+92	Timdline	45	0	24H - 72H
+93	Tifoultoute	45	0	24H - 72H
+94	Ifran	45	0	24H - 72H
+95	Azrou	45	0	24H - 72H
+96	Inzegane	45	0	24H - 72H
+97	Dcheira	45	0	24H - 72H
+98	Ait meloul	45	0	24H - 72H
+99	Sidi bibi	45	0	24H - 72H
+100	Taghazoute	45	0	24H - 72H
+101	Ain bida	45	0	24H - 72H
+102	Oulad ettayeb	45	0	24H - 72H
+103	Ain allah	45	0	24H - 72H
+104	Sidi harazem	45	0	24H - 72H
+105	Essmara	45	0	24H - 72H
+106	Al hoceima	45	0	24H - 72H
+107	Ajdir	45	0	24H - 72H
+108	Boukidaren	45	0	24H - 72H
+109	Ait kamra	45	0	24H - 72H
+110	Imzouren	45	0	24H - 72H
+111	Youssoufia	45	0	24H - 72H
+112	Essaouira	45	0	24H - 72H
+113	Ounagha	45	0	24H - 72H
+114	Taftecht	45	0	24H - 72H
+115	Mejji	45	0	24H - 72H
+116	Talmest	45	0	24H - 72H
+117	Akermoud	45	0	24H - 72H
+118	Zaouiet bouzarktoune	45	0	24H - 72H
+119	Smimou	45	0	24H - 72H
+120	Tamanar	45	0	24H - 72H
+121	Sidi kaouki	45	0	24H - 72H
+122	Mrirt	45	0	24H - 72H
+123	Khenifra	45	0	24H - 72H
+124	Ben guerir	45	0	24H - 72H
+125	Taroudannt	45	0	24H - 72H
+126	Oulad teima	45	0	24H - 72H
+127	Ait laaza	45	0	24H - 72H
+128	Aoulouz	45	0	24H - 72H
+129	Irherm	45	0	24H - 72H
+130	Taliouine	45	0	24H - 72H
+131	Sebt el guerdane	45	0	24H - 72H
+132	Berkane	45	0	24H - 72H
+133	Saidia	45	0	24H - 72H
+134	Ras el ma	45	0	24H - 72H
+135	Bni drar	45	0	24H - 72H
+136	Ahfir	45	0	24H - 72H
+137	Aklim	45	0	24H - 72H
+138	Zeghanghane	45	0	24H - 72H
+139	Farkhana	45	0	24H - 72H
+140	Taza	45	0	24H - 72H
+141	Guercif	45	0	24H - 72H
+142	Tiznit	45	0	24H - 72H
+143	Had hrara	45	0	24H - 72H
+144	Sebt gzoula	45	0	24H - 72H
+145	Tleta sidi bouguedra	45	0	24H - 72H
+146	Larache	45	0	24H - 72H
+147	Ksar el kebir	45	0	24H - 72H
+148	Sidi messaoud	45	0	24H - 72H
+149	El kelaa des sraghna	45	0	24H - 72H
+150	Azemmour	45	0	24H - 72H
+151	Moulay abdellah	45	0	24H - 72H
+152	Oualidia	45	0	24H - 72H
+153	Sidi bennour	45	0	24H - 72H
+154	Beni ansar	45	0	24H - 72H
+155	Izemmouren	45	0	24H - 72H
+156	Laayoune	45	0	24H - 72H
+157	El marsa	45	0	24H - 72H
+158	Fquih ben salah	45	0	24H - 72H
+159	Sebt oulad nemma	45	0	24H - 72H
+160	Afourer	45	0	24H - 72H
+161	Ouled yaiche	45	0	24H - 72H
+162	El ksiba	45	0	24H - 72H
+163	Ain aouda	45	0	24H - 72H
+164	Tamansourt	45	0	24H - 72H
+165	Benslimane	45	0	24H - 72H
+166	Kasbah tadla	45	0	24H - 72H
+167	Chemaia	45	0	24H - 72H
+168	Ourika	45	0	24H - 72H
+169	Tahannaout	45	0	24H - 72H
+170	Ait ourir	45	0	24H - 72H
+171	Touama	45	0	24H - 72H
+172	Oudaya	45	0	24H - 72H
+173	Chichaoua	45	0	24H - 72H
+174	Assilah	45	0	24H - 72H
+175	Sefrou	45	0	24H - 72H
+176	Taourirt	45	0	24H - 72H
+177	Chouiter	45	0	24H - 72H
+178	Sidi allal el bahraoui	45	0	24H - 72H
+179	Romani	45	0	24H - 72H
+180	Oualmas	45	0	24H - 72H
+181	Ouazzane	45	0	24H - 72H
+182	Ain dorij	45	0	24H - 72H
+183	Masmouda	45	0	24H - 72H
+184	Sidi redouane	45	0	24H - 72H
+185	Asjen	45	0	24H - 72H
+186	Moqrisset	45	0	24H - 72H
+187	Harhoura	45	0	24H - 72H
+188	Laattaouia	45	0	24H - 72H
+189	Rissani	45	0	24H - 72H
+190	Arfoud	45	0	24H - 72H
+191	Merzouga	45	0	24H - 72H
+192	Taddart	45	0	24H - 72H
+193	Bni bouayach	45	0	24H - 72H
+194	Azilal	45	0	24H - 72H
+195	Ouaouizeght	45	0	24H - 72H
+196	Bejaad	45	0	24H - 72H
+197	Tinghir	45	0	24H - 72H
+198	Boumalne dades	45	0	24H - 72H
+199	Kalaat mgouna	45	0	24H - 72H
+200	Alnif	45	0	24H - 72H
+201	Bou adel	45	0	24H - 72H
+202	Khlalfa	45	0	24H - 72H
+203	Ain mediouna	45	0	24H - 72H
+204	Ain aicha	45	0	24H - 72H
+205	Taounate	45	0	24H - 72H
+206	Awrir	45	0	24H - 72H
+207	Ait amira	45	0	24H - 72H
+208	Belfaa	45	0	24H - 72H
+209	Anza	45	0	24H - 72H
+210	Derdara	45	0	24H - 72H
+211	Bab taza	45	0	24H - 72H
+212	Akchour	45	0	24H - 72H
+213	Bab berred	45	0	24H - 72H
+214	El jebeha	45	0	24H - 72H
+215	Midelt	45	0	24H - 72H
+216	Jerada	45	0	24H - 72H
+217	Bouarfa	45	0	24H - 72H
+218	Laayoun cherqia	45	0	24H - 72H
+219	Zagora	45	0	24H - 72H
+220	Tamegroute	45	0	24H - 72H
+221	Tagomite	45	0	24H - 72H
+222	Mhamid lghezlane	45	0	24H - 72H
+223	Agdz	45	0	24H - 72H
+224	Nkob	45	0	24H - 72H
+225	Tazzarine	45	0	24H - 72H
+226	Taghbalte	45	0	24H - 72H
+227	Errich	45	0	24H - 72H
+228	Missour	45	0	24H - 72H
+229	Boumia	45	0	24H - 72H
+230	Tinjdad	45	0	24H - 72H
+231	Gulmima	45	0	24H - 72H
+232	Sidi bouknadel	45	0	24H - 72H
+233	Imintanoute	45	0	24H - 72H
+234	Demnate	45	0	24H - 72H
+235	Ouad laou	45	0	24H - 72H
+236	Cabo negro	45	0	24H - 72H
+237	Khmiss zemamera	45	0	24H - 72H
+238	Moulay abdellah	45	0	24H - 72H
+239	Sidi smail	45	0	24H - 72H
+240	Oulad fraj	45	0	24H - 72H
+241	Mellalyã¨ne	45	0	24H - 72H
+242	Assa	45	0	24H - 72H
+243	Assa	45	0	24H - 72H
+244	Lakhssas	45	0	24H - 72H
+245	Aoufous	45	0	24H - 72H
+246	Boudnib	45	0	24H - 72H
+247	Ben ahmed	45	0	24H - 72H
+248	Sidi bou othmane	45	0	24H - 72H
+249	Asni	45	0	24H - 72H
+250	Souk elarbaa du gharb	45	0	24H - 72H
+251	Ajdir (rã©gion taza)	45	0	24H - 72H
+252	Azla	45	0	24H - 72H
+253	Marina	45	0	24H - 72H
+254	Ain atig	45	0	24H - 72H
+255	Mers lkhir	45	0	24H - 72H
+256	Sidi yahya zair	45	0	24H - 72H
+257	Ain chgeg	45	0	24H - 72H
+258	Jorf sfer	45	0	24H - 72H
+259	Bir jdid	45	0	24H - 72H
+260	Midar	45	0	24H - 72H
+261	Tamsaman	45	0	24H - 72H
+262	Tafarist	45	0	24H - 72H
+263	Bentayab	45	0	24H - 72H
+264	Sidi ismail	45	0	24H - 72H
+265	El gara	45	0	24H - 72H
+266	Bni oukil	45	0	24H - 72H
+267	Jemaat shaim	45	0	24H - 72H
+268	Beni kla	45	0	24H - 72H
+269	Jorf el melha	45	0	24H - 72H
+270	Tikiwine	45	0	24H - 72H
+271	Arzou-agadir	45	0	24H - 72H
+272	El outia	45	0	24H - 72H
+273	Tizi ousli	45	0	24H - 72H
+274	Merzoqa	45	0	24H - 72H
+275	Tahla	45	0	24H - 72H
+276	Mrija	45	0	24H - 72H
+277	Hed wlad zbayr	45	0	24H - 72H
+278	El cap	45	0	24H - 72H
+279	Missour	45	0	24H - 72H
+280	Azghar	45	0	24H - 72H
+281	Ait hicham	45	0	24H - 72H
+282	Talla	45	0	24H - 72H
+283	Boukidan	45	0	24H - 72H
+284	Swani	45	0	24H - 72H
+285	Skhour rhamna	45	0	24H - 72H
+286	Imouzar kandar	45	0	24H - 72H
+287	Oued amlil	45	0	24H - 72H
+288	Biougra	45	0	24H - 72H
+289	Mensouria	45	0	24H - 72H
+290	Tighsalin	45	0	24H - 72H
+291	Jerada	45	0	24H - 72H
+292	Laayoune-oujda	45	0	24H - 72H
+293	Kkerrouchen	45	0	24H - 72H
+294	Oulad berhili	45	0	24H - 72H
+295	Ghafsai	45	0	24H - 72H
+296	Tata	45	0	24H - 72H
+297	Moulay yacoub	45	0	24H - 72H
+298	Ait ishak	45	0	24H - 72H
+299	Ighrem laalam	45	0	24H - 72H
+300	Sidi jaber	45	0	24H - 72H
+301	Sidi jaber	45	0	24H - 72H
+302	Bouarfa	45	0	24H - 72H
+303	Bouarfa	45	0	24H - 72H
+304	Figuig	45	0	24H - 72H
+305	Ksar sghir	45	0	24H - 72H
+306	Oulad ayad	45	0	24H - 72H
+307	Dar oulad zidoune	45	0	24H - 72H
+308	Zaouiat cheikh	45	0	24H - 72H
+309	Moulay bouaza	45	0	24H - 72H
+310	Laouamra	45	0	24H - 72H
+311	Zoumi	45	0	24H - 72H
+312	Aglmous	45	0	24H - 72H
+313	Houara	45	0	24H - 72H
+314	Mireleft	45	0	24H - 72H
+315	Tilmia	45	0	24H - 72H
+316	Bouljami	45	0	24H - 72H
+317	Ait marghade	45	0	24H - 72H
+318	Msemriro	45	0	24H - 72H
+319	Taadadati	45	0	24H - 72H
+320	Ait karmas	45	0	24H - 72H
+321	Bab attoutchy	45	0	24H - 72H
+322	Tiidrinas	45	0	24H - 72H
+323	Ait hanik	45	0	24H - 72H
+324	Tamtetouchte	45	0	24H - 72H
+325	Timkitek	45	0	24H - 72H
+326	Akouras	45	0	24H - 72H
+327	Ait oulghouma	45	0	24H - 72H
+328	Illigha	45	0	24H - 72H
+329	Foum zguid	45	0	24H - 72H
+330	El merja	45	0	24H - 72H
+331	Hassilabied	45	0	24H - 72H
+332	Ait chaib rass	45	0	24H - 72H
+333	Tadaout	45	0	24H - 72H
+334	Alnifa	45	0	24H - 72H
+335	Tanout	45	0	24H - 72H
+336	Ait kherdi	45	0	24H - 72H
+337	Tifirit	45	0	24H - 72H
+338	Oumjrane	45	0	24H - 72H
+339	Takchawa	45	0	24H - 72H
+340	Tarnawa	45	0	24H - 72H
+341	Aghallal	45	0	24H - 72H
+342	Al mahbes	45	0	24H - 72H
+343	Al farssia	45	0	24H - 72H
+344	Tifariti	45	0	24H - 72H
+345	Bir lehlou	45	0	24H - 72H
+346	Oum dreyga	45	0	24H - 72H
+347	Lqliaa	45	0	24H - 72H
+348	Madagh	45	0	24H - 72H
+349	Regada	45	0	24H - 72H
+350	Jaadar	45	0	24H - 72H
+351	Bouarg	45	0	24H - 72H
+352	Arkman	45	0	24H - 72H
+353	Teztoutin	45	0	24H - 72H
+354	Dar el kebdani	45	0	24H - 72H
+355	Taouima	45	0	24H - 72H
+356	Ihdaden	45	0	24H - 72H
+357	Kassita	45	0	24H - 72H
+358	Crona	45	0	24H - 72H
+359	Ouled settout	45	0	24H - 72H
+360	Boudinar	45	0	24H - 72H
+361	Anwal	45	0	24H - 72H
+362	Amzarou	45	0	24H - 72H
+363	Mariouari	45	0	24H - 72H
+364	Bouhlou	45	0	24H - 72H
+365	Oued amlil	45	0	24H - 72H
+366	Aknoul	45	0	24H - 72H
+367	Bourd	45	0	24H - 72H
+368	Sidi ali bourakba	45	0	24H - 72H
+369	Ain hamra	45	0	24H - 72H
+370	Hed ouled zbir	45	0	24H - 72H
+371	Kaldman	45	0	24H - 72H
+372	Issagen	45	0	24H - 72H
+373	Targist	45	0	24H - 72H
+374	Tala	45	0	24H - 72H
+375	Souani	45	0	24H - 72H
+376	Azghar	45	0	24H - 72H
+377	Debdou	45	0	24H - 72H
+378	Tendrara	45	0	24H - 72H
+379	Ain-beni-mathar	45	0	24H - 72H
+380	Bergem	45	0	24H - 72H
+381	Cafe maure	45	0	24H - 72H
+382	Lamris	45	0	24H - 72H
+383	Naima Région	45	0	24H - 72H
+384	Moulay bousselham	45	0	24H - 72H
+385	Khenichet	45	0	24H - 72H
+386	Lalla mimouna	45	0	24H - 72H
+387	Ain beni mathar	45	0	24H - 72H

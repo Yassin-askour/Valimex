@@ -1,0 +1,21 @@
+{
+    "emptyTable": "Aucune donnée disponible",
+    "info": "_START_ à _END_ sur _TOTAL_ résultats",
+    "infoEmpty": "Aucun résultat à afficher",
+    "infoFiltered": "(sur _MAX_ au total)",
+    "lengthMenu": "Afficher _MENU_ résultats",
+    "loadingRecords": "Chargement…",
+    "processing": "Chargement…",
+    "search": "Rechercher :",
+    "zeroRecords": "Aucun résultat ne correspond à votre recherche",
+    "paginate": {
+        "first": "Première",
+        "last": "Dernière",
+        "next": "Suivante",
+        "previous": "Précédente"
+    },
+    "aria": {
+        "sortAscending": " : trier par ordre croissant",
+        "sortDescending": " : trier par ordre décroissant"
+    }
+}

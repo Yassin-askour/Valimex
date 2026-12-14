@@ -1,0 +1,27 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+**/sftp.json
+**/.ftpconfig
+
+# User documents and runtime uploads (keep folder protections/placeholders)
+/CdnStorage/**
+!/CdnStorage/.htaccess
+!/CdnStorage/historique/.gitkeep
+/Cdn/Storage/**
+!/Cdn/Storage/historique/.gitkeep
+!/Cdn/Storage/Reclamation/.gitkeep
+/Admin/Storage/**
+!/Admin/Storage/.htaccess
+!/Admin/Storage/paiements/.gitkeep
+
+# Obsolete duplicate dependency bundle and archive
+/Cdn/XXvendor/
+
+# Local/editor and generated files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.phpunit.cache/

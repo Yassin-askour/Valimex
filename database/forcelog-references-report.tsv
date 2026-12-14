@@ -1,0 +1,664 @@
+"City ID"	City	Reference	"Operational zone"	"Delivery zones"	"Tariff state"	"Tariff key"
+1124	Adouz	ADZ		"Beni Mellal Zone"	missing	
+655	Afourer	FRR		"Beni Mellal Zone"	configured	forcelog:afourer
+521	Agadir	GDR		"Agadir Zone"	configured	forcelog:agadir
+897	Agdz	GDZ		"Ouarzazat Zone"	review	
+815	Aghallal	GHL			configured	forcelog:aghallal
+864	Aghmat	GHM		"MARRAKECH ZONE"	missing	
+788	Aglmous	GLM		"Beni Mellal Zone"	configured	forcelog:aglmous
+1156	Aglou	AGL		"TIZNIT ZONE"	missing	
+899	Agouim	AGM		"Ouarzazat Zone"	missing	
+546	Agourai	AGR		"Meknes Zone"	configured	forcelog:agourai
+631	Ahfir	HFR		"Oujda Zone"	configured	forcelog:ahfir
+699	"Ain Aicha"	NCH			configured	forcelog:ain-aicha
+598	"Ain Allah"	NLL		"Fes Zone"	configured	forcelog:ain-allah
+658	"Ain Aouda"	AND		"TEMARA ZONE"	configured	forcelog:ain-aouda
+744	"Ain Atig"	NTG		"TEMARA ZONE"	configured	forcelog:ain-atig
+849	"Aïn Beni Mathar"	ABM		"Oujda Zone"	configured	forcelog:ain-beni-mathar
+596	"Ain Bida"	NBD		"Fes Zone"	configured	forcelog:ain-bida
+747	"Ain Chgeg"	NCG		"Region fes"	configured	forcelog:ain-chgeg
+677	"Ain Dorij"	NDJ		"Tetouan Zone | Ouazzane Zone"	configured	forcelog:ain-dorij
+842	"Ain Hamra"	NHM		"Oujda Zone"	configured	forcelog:ain-hamra
+508	"Ain Harrouda"	NHR		"Casablanca Zone"	configured	forcelog:ain-harrouda
+1071	"Ain Johra"	NJH		"Meknes Zone"	missing	
+1072	"Ain Karma"	NKR		"Meknes Zone"	missing	
+698	"Ain Mediouna"	NMN			configured	forcelog:ain-mediouna
+1132	"Ain Mediour - Mechraa Al Ain"	AMM		"AGADIR ZONE 2"	missing	
+886	"Aïn Sfa"	NSF		"Oujda Zone"	missing	
+542	"Ain Taoujdate"	ATJ		"Meknes Zone"	configured	forcelog:ain-taoujdate
+528	"Ait Addou"	ADD		"Ouarzazat Zone"	configured	forcelog:ait-addou
+919	"Ait Akzaz"	TKZ		"berchid zone"	missing	
+1125	"Ait Ali"	ATL		"Beni Mellal Zone"	missing	
+702	"Ait Amira"	AMR		"CHTOUKA AIT BAHA ZONE"	configured	forcelog:ait-amira
+1152	"Ait Baha"	TBH		"CHTOUKA AIT BAHA ZONE"	missing	
+534	"Ait Balouna"	TBL		"ZONE - AFDAS"	configured	forcelog:ait-balouna
+901	"Ait Ben Hadou"	ABH		"Ouarzazat Zone"	missing	
+807	"Ait Chaib Rass"	ACR		"ZONE - AFDAS"	configured	forcelog:ait-chaib-rass
+798	"Ait Hanik"	THN		"ZONE - AFDAS"	configured	forcelog:ait-hanik
+766	"Ait Hicham"	THC			configured	forcelog:ait-hicham
+778	"Ait Ishak"	TSH		"Beni Mellal Zone"	configured	forcelog:ait-ishak
+604	"Ait Kamra"	TKM		"Al Hoceima Zone"	configured	forcelog:ait-kamra
+1130	"Ait Karmas"	TKR		"ZONE - AFDAS"	configured	forcelog:ait-karmas
+810	"Ait Kherdi"	TKH		"ZONE - AFDAS"	configured	forcelog:ait-kherdi
+622	"Ait Laaza"	TLZ		"TAROUDANT ZONE"	configured	forcelog:ait-laaza
+793	"Ait Marghade"	AHD		"ZONE - AFDAS"	configured	forcelog:ait-marghade
+593	"Ait Meloul"	ALL		"Agadir Zone"	configured	forcelog:ait-meloul
+802	"Ait Oulghouma"	TLG		"ZONE - AFDAS"	configured	forcelog:ait-oulghouma
+665	"Ait Ourir"	TRR		"MARRAKECH ZONE"	configured	forcelog:ait-ourir
+1126	"Ait Rbaa"	TRB		"Beni Mellal Zone"	missing	
+584	"Ait Zineb"	TZB		"Ouarzazat Zone"	configured	forcelog:ait-zineb
+602	Ajdir	JDR		"Al Hoceima Zone"	configured	forcelog:ajdir
+742	"Ajdir (Taza)"	JDZ		"Taza Zone"	configured	forcelog:ajdir-taza
+707	Akchour	KCH			configured	forcelog:akchour
+612	Akermoud	KRM		"Essaouira Zone"	configured	forcelog:akermoud
+1137	Akka	AKK		"TAROUDANT ZONE"	missing	
+632	Aklim	KLM		"Oujda Zone"	configured	forcelog:aklim
+839	Aknoul	KNL		"Taza Zone"	configured	forcelog:aknoul
+801	Akouras	KRS		"ZONE - AFDAS"	configured	forcelog:akouras
+555	"Al Aaroui"	ALR		"Nador Zone"	configured	forcelog:al-aaroui
+817	"Al Farssia"	LFR			configured	forcelog:al-farssia
+601	"Al Hoceima"	LHC		"Al Hoceima Zone"	configured	forcelog:al-hoceima
+816	"Al Mahbes"	LMH			configured	forcelog:al-mahbes
+568	"Allal Tazi"	LLL		"Kenitra Zone"	configured	forcelog:allal-tazi
+695	Alnif	LNF		"Ouarzazat Zone"	configured	forcelog:alnif
+1131	Alnifa	ANF		"ZONE - AFDAS"	configured	forcelog:alnifa
+836	Amzarou	MZR		"Nador Zone"	configured	forcelog:amzarou
+859	Amzmiz	MZM		"MARRAKECH ZONE"	missing	
+835	Anwal	NWL		"Nador Zone"	configured	forcelog:anwal
+704	Anza	ANZ		"Agadir Zone"	configured	forcelog:anza
+1155	Anzi	ANI		"TIZNIT ZONE"	missing	
+736	Aoufous	AFS		"Errachidia Zone"	configured	forcelog:aoufous
+623	Aoulouz	ALZ		"TAROUDANT ZONE"	configured	forcelog:aoulouz
+1158	"Arbaa Sahel"	RBS		"TIZNIT ZONE"	missing	
+685	Arfoud	RFD		"Errachidia Zone"	configured	forcelog:arfoud
+826	Arkman	RKM		"Nador Zone"	configured	forcelog:arkman
+760	Arzou-Agadir	RZG		"Agadir Zone"	configured	forcelog:arzou-agadir
+680	Asjen	SJN		"Ouazzane Zone"	configured	forcelog:asjen
+740	Asni	ASN		"MARRAKECH ZONE"	configured	forcelog:asni
+735	Assa	ASS		"Guelmim Zone"	configured	forcelog:assa
+1101	"Assa 2"	ASA		"Guelmim Zone"	missing	
+1147	Assaki	SSK		"TAROUDANT ZONE"	missing	
+669	Assilah	SSL		"LARACHE ZONE"	configured	forcelog:assilah
+937	"Autre Quartier - Casablanca"	AQC		"Casablanca Zone"	missing	
+701	Awrir	WRR		"Agadir Zone"	configured	forcelog:awrir
+645	Azemmour	ZMM		"El Jadida Zone"	configured	forcelog:azemmour
+689	Azilal	ZLL		"Beni Mellal Zone"	configured	forcelog:azilal
+743	Azla	AZL		"Tetouan Zone"	configured	forcelog:azla
+891	Azlaf	ZLF		"Nador Zone"	missing	
+590	Azrou	AZR		"Meknes Zone"	configured	forcelog:azrou
+796	"Bab Attoutchy"	BBY		"ZONE - AFDAS"	configured	forcelog:bab-attoutchy
+708	"Bab Berred"	BBB		"Tetouan Zone"	configured	forcelog:bab-berred
+706	"Bab Taza"	BBT		"Tetouan Zone"	configured	forcelog:bab-taza
+538	Battou	BTT		"ZONE - AFDAS"	configured	forcelog:battou
+691	Bejaad	BED		"Khouribga Zone"	configured	forcelog:bejaad
+866	Belaaguid	BLG		"MARRAKECH ZONE"	missing	
+703	Belfaa	BLF		"CHTOUKA AIT BAHA ZONE"	configured	forcelog:belfaa
+738	"Ben Ahmed"	BNH		"berchid zone"	configured	forcelog:ben-ahmed
+619	Benguerir	BNG		"MARRAKECH ZONE"	configured	forcelog:benguerir
+649	"Beni Ansar"	BNR		"Nador Zone"	configured	forcelog:beni-ansar
+1114	"Beni Ayat"	BNY		"Beni Mellal Zone"	missing	
+1092	"Beni Hilal"	BLL		"El Jadida Zone"	missing	
+757	"Beni Kla"	BNK		"AGADIR ZONE 2"	configured	forcelog:beni-kla
+530	"Beni Mellal"	BNM		"Beni Mellal Zone"	configured	forcelog:beni-mellal
+660	Benslimane	BMN		"ZONE - MOHAMEDIA"	configured	forcelog:benslimane
+911	Bensrguaw	BNS		"Agadir Zone"	missing	
+753	Bentayab	BNT		"Nador Zone"	configured	forcelog:bentayab
+850	Bergem	BRG		"Oujda Zone"	configured	forcelog:bergem
+627	Berkane	BRK		"Oujda Zone"	configured	forcelog:berkane
+523	Berrechid	BRR		"berchid zone"	configured	forcelog:berrechid
+1162	Bhalil	BHL		"Region fes"	missing	
+771	Biougra	BIA		"CHTOUKA AIT BAHA ZONE"	configured	forcelog:biougra
+749	"Bir Jdid"	BDD		"El Jadida Zone"	configured	forcelog:bir-jdid
+819	"Bir Lehlou"	BIU		"ZONE - AFDAS"	configured	forcelog:bir-lehlou
+562	"Bir Mezoui"	BRM		"Khouribga Zone"	configured	forcelog:bir-mezoui
+924	Birkouate	BRT		"Essaouira Zone"	missing	
+688	"Bni Bouayach"	BCH		"Al Hoceima Zone"	configured	forcelog:bni-bouayach
+922	"Bni Boufrah"	BNB		"Al Hoceima Zone"	missing	
+890	"Bni Chiker"	BNC		"Nador Zone"	missing	
+630	"Bni Drar"	BND		"Oujda Zone"	configured	forcelog:bni-drar
+921	"Bni Hdifa"	BNF		"Al Hoceima Zone"	missing	
+755	"Bni Oukil"	BNL		"Oujda Zone"	configured	forcelog:bni-oukil
+696	"Bou Adel"	BDL			configured	forcelog:bou-adel
+888	Bouanane	BNN		"Oujda Zone"	missing	
+712	Bouarfa	BRF		"Oujda Zone"	configured	forcelog:bouarfa
+825	Bouarg	BOG		"Nador Zone"	configured	forcelog:bouarg
+531	Bouderbala	BRL		"Meknes Zone"	configured	forcelog:bouderbala
+834	Boudinar	BDR		"Nador Zone"	configured	forcelog:boudinar
+737	Boudnib	BDN		"Errachidia Zone"	configured	forcelog:boudnib
+544	Boufakrane	BFK		"Meknes Zone"	configured	forcelog:boufakrane
+838	Bouhlou	BOU		"Oujda Zone"	configured	forcelog:bouhlou
+575	Bouizakarne	BZK		"Guelmim Zone"	configured	forcelog:bouizakarne
+547	Boujdour	BJD		"DAKHLA ZONE"	configured	forcelog:boujdour
+561	Boujniba	BJN		"Khouribga Zone"	configured	forcelog:boujniba
+603	Boukidan	BKD		"Al Hoceima Zone"	configured	forcelog:boukidan
+560	Boulanouar	BLN		"Khouribga Zone"	configured	forcelog:boulanouar
+1166	Boulemane	BLM		"Region fes"	missing	
+792	Bouljami	BLJ		"ZONE - AFDAS"	configured	forcelog:bouljami
+693	"Boumalne Dades"	BML		"Ouarzazat Zone"	configured	forcelog:boumalne-dades
+723	Boumia	BOA		"Errachidia Zone"	configured	forcelog:boumia
+840	Bourd	BRD		"Taza Zone"	configured	forcelog:bourd
+505	Bouskoura	BSK	Casablanca	"Casablanca Zone"	configured	forcelog:bouskoura
+892	Bouyafer	BYR		"Nador Zone"	missing	
+527	Bouznika	BZN		"ZONE - MOHAMEDIA"	configured	forcelog:bouznika
+915	Brouj	BRJ		"berchid zone"	missing	
+889	Byf	BYF		"Nador Zone"	missing	
+730	"Cabo Negro"	CBN		"Tetouan Zone"	configured	forcelog:cabo-negro
+883	"Cafe Maure"	CFM		"Oujda Zone"	configured	forcelog:cafe-maure
+504	Casablanca	CAS	Casablanca	"Casablanca Zone"	configured	forcelog:casablanca
+943	"Casablanca - 2 Mars"	CSS		"Casablanca Zone"	missing	
+944	"Casablanca - Abdelmoumen"	CCD		"Casablanca Zone"	missing	
+945	"Casablanca - Ain Borja"	CSJ		"Casablanca Zone"	missing	
+946	"Casablanca - Ain Chock"	CAC		"Casablanca Zone"	missing	
+947	"Casablanca - Ain Diab"	CAD		"Casablanca Zone"	missing	
+948	"Casablanca - Ain Sebaa"	CAA		"Casablanca Zone"	missing	
+949	"Casablanca - Al Batha"	CAB		"Casablanca Zone"	missing	
+950	"Casablanca - Al Fida"	CAF		"Casablanca Zone"	missing	
+951	"Casablanca - Al Madina Al Jadida"	CSI		"Casablanca Zone"	missing	
+952	"Casablanca - Al Mostakbal"	CAM		"Casablanca Zone"	missing	
+953	"Casablanca - Al Qods"	CAQ		"Casablanca Zone"	missing	
+954	"Casablanca - Almaz"	CSZ		"Casablanca Zone"	missing	
+955	"Casablanca - Alsace Lorraine"	CAL		"Casablanca Zone"	missing	
+956	"Casablanca - Anassi"	CAI		"Casablanca Zone"	missing	
+957	"Casablanca - Ancienne Medina"	CDN		"Casablanca Zone"	missing	
+958	"Casablanca - Anfa"	CSF		"Casablanca Zone"	missing	
+959	"Casablanca - Attacharok"	CAK		"Casablanca Zone"	missing	
+960	"Casablanca - Azhar"	CSR		"Casablanca Zone"	missing	
+961	"Casablanca - Bachkou"	CHK		"Casablanca Zone"	missing	
+965	"Casablanca - Beausejour"	CJR		"Casablanca Zone"	missing	
+962	"Casablanca - Belvedere"	CDR		"Casablanca Zone"	missing	
+963	"Casablanca - Ben Ejdia"	CBE		"Casablanca Zone"	missing	
+964	"Casablanca - Ben Msick"	CBM		"Casablanca Zone"	missing	
+966	"Casablanca - Bourgogne"	CGN		"Casablanca Zone"	missing	
+967	"Casablanca - Bournazel"	CZL		"Casablanca Zone"	missing	
+968	"Casablanca - Californie"	CAE		"Casablanca Zone"	missing	
+969	"Casablanca - Casablanca Finance City"	CTY		"Casablanca Zone"	missing	
+970	"Casablanca - Centre Ville"	CCV		"Casablanca Zone"	missing	
+971	"Casablanca - Cil"	CSB		"Casablanca Zone"	missing	
+972	"Casablanca - Derb El Kabir"	CDE		"Casablanca Zone"	missing	
+973	"Casablanca - Derb Ghallef"	CDG		"Casablanca Zone"	missing	
+974	"Casablanca - Derb Milan"	CDM		"Casablanca Zone"	missing	
+975	"Casablanca - Derb Omar"	CDO		"Casablanca Zone"	missing	
+976	"Casablanca - Derb Sultan"	CDS		"Casablanca Zone"	missing	
+977	"Casablanca - El Hana"	CEH		"Casablanca Zone"	missing	
+978	"Casablanca - El Hank"	CSK		"Casablanca Zone"	missing	
+979	"Casablanca - Ferme Bretonne"	CFB		"Casablanca Zone"	missing	
+980	"Casablanca - Florida"	CRD		"Casablanca Zone"	missing	
+981	"Casablanca - Fonciere"	CCR		"Casablanca Zone"	missing	
+982	"Casablanca - Franceville"	CLL		"Casablanca Zone"	missing	
+983	"Casablanca - Garage Allal"	CGA		"Casablanca Zone"	missing	
+984	"Casablanca - Gauthier"	CAR		"Casablanca Zone"	missing	
+985	"Casablanca - Ghandi"	CSD		"Casablanca Zone"	missing	
+986	"Casablanca - Habous"	CBS		"Casablanca Zone"	missing	
+987	"Casablanca - Hay Al Amal"	CHA		"Casablanca Zone"	missing	
+988	"Casablanca - Hay Al Baraka"	CCK		"Casablanca Zone"	missing	
+989	"Casablanca - Hay Al Falah"	CSH		"Casablanca Zone"	missing	
+990	"Casablanca - Hay Al Inara"	CNR		"Casablanca Zone"	missing	
+991	"Casablanca - Hay Al Massira"	CCI		"Casablanca Zone"	missing	
+992	"Casablanca - Hay Assalama"	CSY		"Casablanca Zone"	missing	
+993	"Casablanca - Hay Chrifa"	CCC		"Casablanca Zone"	missing	
+994	"Casablanca - Hay El Farah"	CHE		"Casablanca Zone"	missing	
+995	"Casablanca - Hay Hana"	CHH		"Casablanca Zone"	missing	
+996	"Casablanca - Hay Hassani"	CCY		"Casablanca Zone"	missing	
+997	"Casablanca - Hay Laymouna"	CHL		"Casablanca Zone"	missing	
+999	"Casablanca - Hay Mansour"	CCA		"Casablanca Zone"	missing	
+998	"Casablanca - Hay Mbarka"	CCL		"Casablanca Zone"	missing	
+1000	"Casablanca - Hay Mohammadi"	CMD		"Casablanca Zone"	missing	
+1001	"Casablanca - Hay Moulay Abdellah"	CAH		"Casablanca Zone"	missing	
+1002	"Casablanca - Hay Moulay Rachid"	CHD		"Casablanca Zone"	missing	
+1003	"Casablanca - Hay Rajaa"	CRJ		"Casablanca Zone"	missing	
+1004	"Casablanca - Hay Sadri"	CHS		"Casablanca Zone"	missing	
+1005	"Casablanca - Hay Tarik"	CRK		"Casablanca Zone"	missing	
+1006	"Casablanca - Hay Tissir"	CCH		"Casablanca Zone"	missing	
+1007	"Casablanca - Hermitage"	CTG		"Casablanca Zone"	missing	
+1008	"Casablanca - Hippodrome"	CRM		"Casablanca Zone"	missing	
+1009	"Casablanca - Horloge"	CSG		"Casablanca Zone"	missing	
+1010	"Casablanca - Industriel Nord"	CIN		"Casablanca Zone"	missing	
+1011	"Casablanca - Jawhara"	CHR		"Casablanca Zone"	missing	
+1012	"Casablanca - La Gare"	CLG		"Casablanca Zone"	missing	
+1013	"Casablanca - La Gironde"	CND		"Casablanca Zone"	missing	
+1014	"Casablanca - Laimoune"	CMN		"Casablanca Zone"	missing	
+1015	"Casablanca - Lamkansa"	CNS		"Casablanca Zone"	missing	
+1016	"Casablanca - Les Camps"	CLC		"Casablanca Zone"	missing	
+1017	"Casablanca - Les Cretes"	CTS		"Casablanca Zone"	missing	
+1018	"Casablanca - Les Hopitaux"	CLH		"Casablanca Zone"	missing	
+1019	"Casablanca - Les Princesses"	CLP		"Casablanca Zone"	missing	
+1020	"Casablanca - Lissasfa"	CCB		"Casablanca Zone"	missing	
+1021	"Casablanca - Longchamps"	CPS		"Casablanca Zone"	missing	
+1022	"Casablanca - Lusitania"	CTN		"Casablanca Zone"	missing	
+1023	"Casablanca - Maarif"	CRF		"Casablanca Zone"	missing	
+1024	"Casablanca - Mandarona"	CCM		"Casablanca Zone"	missing	
+1025	"Casablanca - Marina"	CSN		"Casablanca Zone"	review	
+1026	"Casablanca - Mers Sultan"	CMS		"Casablanca Zone"	missing	
+1027	"Casablanca - Moulay Youssef"	CMY		"Casablanca Zone"	missing	
+1028	"Casablanca - Nassim"	CSM		"Casablanca Zone"	missing	
+1029	"Casablanca - Oasis"	CCS		"Casablanca Zone"	missing	
+1030	"Casablanca - Oulfa"	CLF		"Casablanca Zone"	missing	
+1031	"Casablanca - Palmier"	CMR		"Casablanca Zone"	missing	
+1032	"Casablanca - Parc"	CSC		"Casablanca Zone"	missing	
+1033	"Casablanca - Polo"	CSL		"Casablanca Zone"	missing	
+1034	"Casablanca - Racine"	CCN		"Casablanca Zone"	missing	
+1035	"Casablanca - Riviera"	CVR		"Casablanca Zone"	missing	
+1036	"Casablanca - Roches Noires"	CRS		"Casablanca Zone"	missing	
+1037	"Casablanca - Route D Azemmour"	CCZ		"Casablanca Zone"	missing	
+1038	"Casablanca - Route D El Jadida"	CCJ		"Casablanca Zone"	missing	
+1039	"Casablanca - Salmia"	CLM		"Casablanca Zone"	missing	
+1040	"Casablanca - Sbata"	CST		"Casablanca Zone"	missing	
+1041	"Casablanca - Sid Al Khadir"	CSA		"Casablanca Zone"	missing	
+1042	"Casablanca - Sidi Belyout"	CYT		"Casablanca Zone"	missing	
+1043	"Casablanca - Sidi Maarouf"	CCF		"Casablanca Zone"	missing	
+1044	"Casablanca - Sidi Moumen"	CAN		"Casablanca Zone"	missing	
+1045	"Casablanca - Sidi Othmane"	CSO		"Casablanca Zone"	missing	
+1046	"Casablanca - Sour Jdid"	CDD		"Casablanca Zone"	missing	
+1047	"Casablanca - Tantonville"	CCT		"Casablanca Zone"	missing	
+1048	"Casablanca - Triangle D Or"	CTD		"Casablanca Zone"	missing	
+1049	"Casablanca - Val D Anfa"	CVD		"Casablanca Zone"	missing	
+1050	"Casablanca - Val Fleuri"	CVF		"Casablanca Zone"	missing	
+1051	"Casablanca - Zone Industrielle"	CZI		"Casablanca Zone"	missing	
+1052	"Casablanca - Zone Industrielle Moulay Rachid"	CCO		"Casablanca Zone"	missing	
+532	Chefchaouen	CHF		"Tetouan Zone"	configured	forcelog:chefchaouen
+662	Chemaia	CHM		"Safi Zone"	configured	forcelog:chemaia
+668	Chichaoua	CHC		"MARRAKECH ZONE"	configured	forcelog:chichaoua
+672	Chouiter	CHT		"MARRAKECH ZONE"	configured	forcelog:chouiter
+832	Crona	CRN		"Nador Zone"	configured	forcelog:crona
+565	Dakhla	DKH		"DAKHLA ZONE"	configured	forcelog:dakhla
+1056	"Damane Cash Alliance Riad Sidi Moumen"	DCA		"Casablanca Zone"	missing	
+1057	"Damane Cash Avenue Afghanistan Casablanca"	DMC		"Casablanca Zone"	missing	
+1058	"Damane Cash Casablanca Ahl Loghlam 2"	DMM		"Casablanca Zone"	missing	
+1059	"Damane Cash Casablanca Ain Sebaa Al Wifak"	DMK		"Casablanca Zone"	missing	
+1060	"Damane Cash Casablanca Anassi Principal"	DPL		"Casablanca Zone"	missing	
+1061	"Damane Cash Casablanca Bin Lamdoune"	DDN		"Casablanca Zone"	missing	
+1062	"Damane Cash Casablanca Hay Mohammadi Amal"	DDM		"Casablanca Zone"	missing	
+1063	"Damane Cash Casablanca Lamkanssa 3"	DCC		"Casablanca Zone"	missing	
+1064	"Damane Cash Casablanca Madinat Errahma Centre"	DMR		"Casablanca Zone"	missing	
+1053	"Damane Cash Casablanca Oulfa El Haj Fateh"	DMH		"Casablanca Zone"	missing	
+1065	"Damane Cash Casablanca Rahma El Amal"	DAL		"Casablanca Zone"	missing	
+1066	"Damane Cash Dar Bouazza Rahma Diar Annawre"	DCD		"Casablanca Zone"	missing	
+1067	"Damane Cash Hay My Abdellah Al Qods"	DMS		"Casablanca Zone"	missing	
+1054	"Damane Cash Oulfa Oued Sebou Casablanca"	DCO		"Casablanca Zone"	missing	
+1068	"Damane Cash Tit Mellil Al Alia"	DCT		"Casablanca Zone"	missing	
+940	"Dar 16"	DAR		"Casablanca Zone"	missing	
+499	"Dar Bouazza"	DRB	Casablanca	"Casablanca Zone"	configured	forcelog:dar-bouazza
+1134	"Dar El Guedari"	DEG		"SIDI KACEM"	missing	
+828	"Dar El Kebdani"	DEK		"Nador Zone"	configured	forcelog:dar-el-kebdani
+784	"Dar Oulad Zidoune"	DRL		"Beni Mellal Zone"	configured	forcelog:dar-oulad-zidoune
+1096	"Dar Si Aissa"	DSA		"El Jadida Zone"	missing	
+592	Dcheira	DCH		"Agadir Zone"	configured	forcelog:dcheira
+847	Debdou	DBD		"Oujda Zone"	configured	forcelog:debdou
+728	Demnate	DMN		"MARRAKECH ZONE"	configured	forcelog:demnate
+705	Derdara	DRD			configured	forcelog:derdara
+509	Deroua	DEA		"Casablanca Zone"	configured	forcelog:deroua
+1076	Dkhissa	DKS		"Meknes Zone"	missing	
+1133	Dlalha	DLL		"SIDI KACEM"	missing	
+857	"Douar Bouaazza"	DRZ		"MARRAKECH ZONE"	missing	
+858	"Douar Sultan"	DRS		"MARRAKECH ZONE"	missing	
+1077	"Douar Tikni"	DRT		"El Jadida Zone"	missing	
+905	Drarga	DRR		"Agadir Zone"	missing	
+557	Driouch	DRC		"Nador Zone"	configured	forcelog:driouch
+1141	"Ein Mediwr"	NMD		"TAROUDANT ZONE"	missing	
+713	"El Aïoun Sidi Mellouk"	EAS		"Oujda Zone"	configured	forcelog:el-aioun-sidi-mellouk
+1104	"El Bazzaza"	LBZ		"Beni Mellal Zone"	missing	
+1098	"El Beddouza"	LBD		"El Jadida Zone"	missing	
+933	"El Cap"	LCP		"Safi Zone"	configured	forcelog:el-cap
+754	"El Gara"	LGR		"berchid zone"	configured	forcelog:el-gara
+1069	"El Haj Kaddour"	EHK		"Meknes Zone"	missing	
+545	"El Hajeb"	HJB		"Meknes Zone"	configured	forcelog:el-hajeb
+923	"El Hanchane"	LHN		"Essaouira Zone"	missing	
+1078	"El Haouzia"	LHZ		"El Jadida Zone"	missing	
+526	"El Jadida"	LJD		"El Jadida Zone"	configured	forcelog:el-jadida
+709	"El Jebeha"	LJB		"Tetouan Zone"	configured	forcelog:el-jebeha
+1113	"El Kebab"	LKB		"Beni Mellal Zone"	missing	
+644	"El Kelaa Des Sraghna"	EKD		"MARRAKECH ZONE"	configured	forcelog:el-kelaa-des-sraghna
+1118	"El Khelfia"	LKF		"Beni Mellal Zone"	missing	
+657	"El Ksiba"	LKS		"Beni Mellal Zone"	configured	forcelog:el-ksiba
+906	"El Maader El Kabir"	EME		"Agadir Zone"	missing	
+652	"El Marsa"	LMS			configured	forcelog:el-marsa
+1136	"El Menzeh"	EZH		"TEMARA ZONE"	missing	
+805	"El Merja"	LMJ		"ZONE - AFDAS"	configured	forcelog:el-merja
+761	"El Outia"	ELT		"Guelmim Zone"	configured	forcelog:el-outia
+1163	Elmnzel	LMN		"Region fes"	missing	
+551	Errachidia	RRD		"Errachidia Zone"	configured	forcelog:errachidia
+503	Errahma	RRH	Casablanca	"Casablanca Zone"	configured	forcelog:errahma
+721	Errich	RRC		"Errachidia Zone"	configured	forcelog:errich
+607	Essaouira	SSR		"Essaouira Zone"	configured	forcelog:essaouira
+600	Essmara	SSM		"Guelmim Zone"	configured	forcelog:essmara
+634	Farkhana	FRK		"Nador Zone"	configured	forcelog:farkhana
+522	Fès	FES		"Fes Zone"	configured	forcelog:fes
+781	Figuig	FGG		"Oujda Zone"	configured	forcelog:figuig
+550	Fnideq	FND		"Tetouan Zone"	configured	forcelog:fnideq
+1122	"Foum El-Ansar"	FEA		"Beni Mellal Zone"	missing	
+1115	"Foum Oudi"	FMD		"Beni Mellal Zone"	missing	
+804	"Foum Zguid"	FMZ		"TAROUDANT ZONE"	configured	forcelog:foum-zguid
+653	"Fquih Ben Salah"	FBS		"Beni Mellal Zone"	configured	forcelog:fquih-ben-salah
+1142	Gfifat	GFF		"TAROUDANT ZONE"	missing	
+775	Ghafsai	GHF		"Region fes"	configured	forcelog:ghafsai
+925	Ghazoua	GHZ		"Essaouira Zone"	missing	
+574	Guelmim	GMM		"Guelmim Zone"	configured	forcelog:guelmim
+539	"Guelta Zemmur"	GLT		"ZONE - AFDAS"	configured	forcelog:guelta-zemmur
+636	Guercif	GRC		"Taza Zone"	configured	forcelog:guercif
+914	Guisser	GSS		"berchid zone"	missing	
+725	Gulmima	GUA		"Errachidia Zone"	configured	forcelog:gulmima
+1117	"Had Boumoussa"	HAA		"Beni Mellal Zone"	missing	
+934	"Had Draa"	HDD		"Safi Zone"	missing	
+1151	"Had Gharbiya"	HDG		"LARACHE ZONE"	missing	
+638	"Had Hrara"	HDH		"Safi Zone"	configured	forcelog:had-hrara
+765	"Had Oulad Zbaïr"	HOZ		"Taza Zone"	configured	forcelog:had-oulad-zbair
+500	"Had Soualem"	HDS	Casablanca	"El Jadida Zone"	configured	forcelog:had-soualem
+682	Harhoura	HRH		"TEMARA ZONE"	configured	forcelog:harhoura
+806	Hassilabied	HSS		"ZONE - AFDAS"	configured	forcelog:hassilabied
+893	Hattane	HTT		"Khouribga Zone"	missing	
+1119	"Hed Bradia"	HDB		"Beni Mellal Zone"	missing	
+1091	"Hed Laaounate"	HDL		"El Jadida Zone"	missing	
+882	"Hicham Azghar"	HCH		"Oujda Zone"	review	
+789	Houara	HOA			review	forcelog:houara
+1148	"Houara - (Agadir)"	HRG		"TAROUDANT ZONE"	review	
+926	"Houara - Tanger"	HRT		"Tanger Zone"	review	
+1149	"Houara - Taroudant"	HNT		"TAROUDANT ZONE"	review	
+1145	Houmer	HMR		"TAROUDANT ZONE"	missing	
+907	Idaousmlal	DSM		"Agadir Zone"	missing	
+589	Ifrane	FRN		"Meknes Zone"	configured	forcelog:ifrane
+578	"Ifrane Atlas Saghir"	IAS			configured	forcelog:ifrane-atlas-saghir
+779	"Ighrem Laalam"	GHR		"Beni Mellal Zone"	configured	forcelog:ighrem-laalam
+536	Igoudmanet	GDM		"ZONE - AFDAS"	configured	forcelog:igoudmanet
+830	Ihdaden	HDN		"Nador Zone"	configured	forcelog:ihdaden
+803	Illigha	LLG		"ZONE - AFDAS"	configured	forcelog:illigha
+912	"Imi Ouaddar"	MDD		"Agadir Zone"	missing	
+727	Imintanoute	MNT		"MARRAKECH ZONE"	configured	forcelog:imintanoute
+769	"Imouzar Kandar"	IDR		"Region fes"	configured	forcelog:imouzar-kandar
+605	Imzouren	MZN		"Al Hoceima Zone"	configured	forcelog:imzouren
+591	Inezgane	NZG		"Agadir Zone"	configured	forcelog:inezgane
+624	Irherm	RHR		"TIZNIT ZONE"	configured	forcelog:irherm
+844	Issagen	SSG		"Al Hoceima Zone"	configured	forcelog:issagen
+650	Izemmouren	ZMN			configured	forcelog:izemmouren
+824	Jaadar	JAR		"Nador Zone"	configured	forcelog:jaadar
+1074	"Jemâa El Houdrane"	JEH		"Meknes Zone"	missing	
+1093	"Jemaat Metal"	JMT		"El Jadida Zone"	missing	
+756	"Jemaat Shaim"	JMM		"Safi Zone"	configured	forcelog:jemaat-shaim
+711	Jerada	JRD		"Oujda Zone"	configured	forcelog:jerada
+758	"Jorf El Melha"	JEM		"SIDI KACEM"	configured	forcelog:jorf-el-melha
+748	"Jorf Sfer"	JRF		"El Jadida Zone"	configured	forcelog:jorf-sfer
+694	"Kalaat Mgouna"	KLT		"Ouarzazat Zone"	configured	forcelog:kalaat-mgouna
+843	Kaldman	KLD		"Oujda Zone"	configured	forcelog:kaldman
+1161	"Karia Ba Mohammed"	KRB		"Region fes"	missing	
+661	"Kasbah Tadla"	KSB		"Beni Mellal Zone"	configured	forcelog:kasbah-tadla
+831	Kassita	KSS		"Nador Zone"	configured	forcelog:kassita
+1165	Kbm	KBM		"Region fes"	missing	
+1111	"Kef En Nsour"	KEN		"Beni Mellal Zone"	missing	
+516	Kénitra	KNT		"Kenitra Zone"	configured	forcelog:kenitra
+563	Khemisset	KHM		"Meknes Zone"	configured	forcelog:khemisset
+854	Khenichet	KHT		"SIDI KACEM"	configured	forcelog:khenichet
+618	Khenifra	KHN		"Beni Mellal Zone"	configured	forcelog:khenifra
+697	Khlalfa	KHL			configured	forcelog:khlalfa
+1150	"Khmis Sahel"	KHH		"LARACHE ZONE"	missing	
+731	"Khmiss Zemamera"	KMR		"El Jadida Zone"	configured	forcelog:khmiss-zemamera
+558	Khouribga	KHR		"Khouribga Zone"	configured	forcelog:khouribga
+774	Kkerrouchen	KKR		"Beni Mellal Zone"	configured	forcelog:kkerrouchen
+642	"Ksar El Kebir"	KEK		"LARACHE ZONE"	configured	forcelog:ksar-el-kebir
+782	"Ksar Sghir"	KSR		"Tetouan Zone"	configured	forcelog:ksar-sghir
+935	Laakarta	LKR		"Safi Zone"	missing	
+683	Laattaouia	LTT		"MARRAKECH ZONE"	configured	forcelog:laattaouia
+1120	"Laayayta - Ouled Gnaou"	LOG		"Beni Mellal Zone"	missing	
+651	Laayoune	LYN		"LAAYOUNE ZONE"	configured	forcelog:laayoune
+894	Lagfaf	LGF		"Khouribga Zone"	missing	
+861	Lagouassem	LGS		"MARRAKECH ZONE"	missing	
+942	Lahraouyine	LHR		"Casablanca Zone"	missing	
+576	Lakhsas	LKH		"Guelmim Zone"	configured	forcelog:lakhsas
+1100	Lakhyayta	LKT		"El Jadida Zone"	missing	
+855	"Lalla Mimouna"	LLN		"SIDI KACEM"	configured	forcelog:lalla-mimouna
+851	Lamris	LMR		"Oujda Zone"	configured	forcelog:lamris
+787	Laouamra	LAA		"LARACHE ZONE"	configured	forcelog:laouamra
+641	Larache	LRC		"LARACHE ZONE"	configured	forcelog:larache
+1090	"Larbaat Laaounate"	LRB		"El Jadida Zone"	missing	
+821	Lqliaa	LQL		"CHTOUKA AIT BAHA ZONE"	configured	forcelog:lqliaa
+549	M’diq	MDQ		"Tetouan Zone"	configured	forcelog:m-diq
+1075	Maaziz	MZZ		"Meknes Zone"	missing	
+822	Madagh	MDG		"Oujda Zone"	configured	forcelog:madagh
+928	Marija	MAA		"Taza Zone"	missing	
+877	"Marina Smir"	MRN		"Tetouan Zone"	review	
+837	Mariouari	MAI		"Nador Zone"	configured	forcelog:mariouari
+513	Marrakech	MRK		"MARRAKECH ZONE"	configured	forcelog:marrakech
+548	Martil	MRT		"Tetouan Zone"	configured	forcelog:martil
+678	Masmouda	MSM		"Ouazzane Zone"	configured	forcelog:masmouda
+1154	"Massa (Masa) - Belfaa"	MMB		"CHTOUKA AIT BAHA ZONE"	missing	
+1079	"Mazagan Beach"	MZG		"El Jadida Zone"	missing	
+569	"Mechra Bel Ksiri"	MBK		"SIDI KACEM"	configured	forcelog:mechra-bel-ksiri
+510	Médiouna	MDN		"Casablanca Zone"	configured	forcelog:mediouna
+572	Mehdya	MHD		"Kenitra Zone"	configured	forcelog:mehdya
+873	Mejjat	MJT		"MARRAKECH ZONE"	missing	
+610	Mejji	MJJ		"Essaouira Zone"	configured	forcelog:mejji
+514	Meknès	MKS		"Meknes Zone"	configured	forcelog:meknes
+734	Mellalyène	MLL			configured	forcelog:mellalyene
+772	Mensouria	MNS		"ZONE - MOHAMEDIA"	configured	forcelog:mensouria
+745	"Mers Lkhir"	MRS		"TEMARA ZONE"	configured	forcelog:mers-lkhir
+927	Merzoka-Taza	MTZ		"Taza Zone"	review	
+686	Merzouga	MRZ		"Errachidia Zone"	configured	forcelog:merzouga
+717	"Mhamid Lghezlane"	MHN		"Ouarzazat Zone"	configured	forcelog:mhamid-lghezlane
+750	Midar	MDR		"Nador Zone"	configured	forcelog:midar
+710	Midelt	MDL		"Errachidia Zone"	configured	forcelog:midelt
+790	Mireleft	MRL		"TIZNIT ZONE"	configured	forcelog:mireleft
+722	Missour	MSS		"Errachidia Zone"	configured	forcelog:missour
+512	Mohammedia	MHM		"ZONE - MOHAMEDIA"	configured	forcelog:mohammedia
+681	Moqrisset	MQR		"Ouazzane Zone"	configured	forcelog:moqrisset
+1097	"Moul El Bergui"	MEB		"El Jadida Zone"	missing	
+646	"Moulay Abdellah"	MLH		"El Jadida Zone"	configured	forcelog:moulay-abdellah
+786	"Moulay Bouaza"	MLY		"Beni Mellal Zone"	configured	forcelog:moulay-bouaza
+853	"Moulay Bousselham"	MOM		"SIDI KACEM"	configured	forcelog:moulay-bousselham
+870	"Moulay Brahim"	MLM		"MARRAKECH ZONE"	missing	
+1164	"Moulay Driss Zerhoun"	MDZ		"Region fes"	missing	
+777	"Moulay Yacoub"	MLB		"Region fes"	configured	forcelog:moulay-yacoub
+764	Mrija	MRJ			configured	forcelog:mrija
+537	Mrimina	MRM		"ZONE - AFDAS"	configured	forcelog:mrimina
+617	Mrirt	MRR		"Beni Mellal Zone"	configured	forcelog:mrirt
+1082	"Msawer Rasso"	MSW		"El Jadida Zone"	missing	
+794	Msemriro	MSR		"ZONE - AFDAS"	configured	forcelog:msemriro
+930	Msoun	MSN		"Taza Zone"	missing	
+871	Mzoudia	MZD		"MARRAKECH ZONE"	missing	
+553	Nador	NDR		"Nador Zone"	configured	forcelog:nador
+884	Naima	NAA		"Oujda Zone"	missing	
+852	"Naima Région"	NMR			configured	forcelog:naima-region
+718	Nkob	NKB		"Ouarzazat Zone"	configured	forcelog:nkob
+506	Nouasser	NSS	Casablanca	"Casablanca Zone"	configured	forcelog:nouasser
+729	"Ouad Laou"	ODL		"Tetouan Zone"	configured	forcelog:ouad-laou
+865	"Ouahat Sidi Brahim"	HTS		"MARRAKECH ZONE"	missing	
+647	Oualidia	OLD		"Safi Zone"	configured	forcelog:oualidia
+675	Oualmas	OMS		"Meknes Zone"	configured	forcelog:oualmas
+690	Ouaouizeght	ZGH		"Beni Mellal Zone"	configured	forcelog:ouaouizeght
+1112	Ouaoumana	OMN		"Beni Mellal Zone"	missing	
+583	Ouarzazate	RZZ		"Ouarzazat Zone"	configured	forcelog:ouarzazate
+676	Ouazzane	ZZN		"Tetouan Zone"	configured	forcelog:ouazzane
+667	Oudaya	ODY		"MARRAKECH ZONE"	configured	forcelog:oudaya
+770	"Oued Amlil"	DML		"Taza Zone"	configured	forcelog:oued-amlil
+1070	"Oued Jdida"	DJD		"Meknes Zone"	missing	
+559	"Oued Zem"	DZM		"Khouribga Zone"	configured	forcelog:oued-zem
+875	Ouidane	ODN		"MARRAKECH ZONE"	missing	
+552	Oujda	OJD		"Oujda Zone"	configured	forcelog:oujda
+917	"Oulad Abou"	LDB		"berchid zone"	missing	
+1139	"Oulad Aissa"	OSS		"TAROUDANT ZONE"	missing	
+1108	"Oulad Ali"	LDL		"Beni Mellal Zone"	missing	
+1086	"Oulad Amrane"	LDM		"El Jadida Zone"	missing	
+783	"Oulad Ayad"	LDY		"Beni Mellal Zone"	configured	forcelog:oulad-ayad
+1140	"Oulad Berhil (Ouled Berhil)"	OBO		"TAROUDANT ZONE"	review	
+913	"Oulad Berhili"	OHL		"Agadir Zone"	review	
+1138	"Oulad Brahim"	OHM		"TAROUDANT ZONE"	missing	
+1109	"Oulad Driss"	LDD		"Beni Mellal Zone"	missing	
+597	"Oulad Ettayeb"	OYB		"Fes Zone"	configured	forcelog:oulad-ettayeb
+733	"Oulad Fraj"	LDF		"El Jadida Zone"	configured	forcelog:oulad-fraj
+896	"Oulad Jelloul"	LDJ		"Kenitra Zone"	missing	
+1159	"Oulad Jerrar (Aoulad Jerar)"	OJA		"TIZNIT ZONE"	missing	
+1106	"Oulad Mbarek"	LDK		"Beni Mellal Zone"	missing	
+1107	"Oulad Moussa"	OUA		"Beni Mellal Zone"	missing	
+918	"Oulad Said"	LDS		"berchid zone"	missing	
+1087	"Oulad Si Bouhya"	OSB		"El Jadida Zone"	missing	
+1105	"Oulad Smail"	OML		"Beni Mellal Zone"	missing	
+621	"Oulad Teima"	LDT		"TAROUDANT ZONE"	configured	forcelog:oulad-teima
+860	"Oulad Yahya"	OHY		"MARRAKECH ZONE"	missing	
+1110	"Oulad Youssef"	OSF		"Beni Mellal Zone"	missing	
+1143	"Ouled Dahou"	LDH		"TAROUDANT ZONE"	missing	
+1088	"Ouled Ghanem"	LDG		"El Jadida Zone"	missing	
+1129	"Ouled Gouaouch"	OUH		"Beni Mellal Zone"	missing	
+872	"Ouled Hassoune"	LDN		"MARRAKECH ZONE"	missing	
+1127	"Ouled Said El Oued"	OSE		"Beni Mellal Zone"	missing	
+833	"Ouled Settout"	OTT		"Nador Zone"	configured	forcelog:ouled-settout
+656	"Ouled Yaiche"	OCH		"Beni Mellal Zone"	configured	forcelog:ouled-yaiche
+820	"Oum Dreyga"	OYG			configured	forcelog:oum-dreyga
+812	Oumjrane	MJR		"ZONE - AFDAS"	configured	forcelog:oumjrane
+608	Ounagha	NGH		"Essaouira Zone"	configured	forcelog:ounagha
+663	Ourika	ORK		"MARRAKECH ZONE"	configured	forcelog:ourika
+879	"Outat El Haj"	OEH		"Errachidia Zone"	missing	
+1055	"P.r Damane Cash - 01 Alliance Riad Sidi Moumen"	PRD		"Casablanca Zone"	missing	
+517	Rabat	RBT		"Rabat Zone"	configured	forcelog:rabat
+932	Rannatt	RNN		"Taza Zone"	missing	
+876	"Ras Al Ain"	RAA		"MARRAKECH ZONE"	missing	
+629	"Ras El Ma"	REM		"Oujda Zone"	configured	forcelog:ras-el-ma
+823	Regada	RGD		"Oujda Zone"	configured	forcelog:regada
+540	Rehamna	RHM		"MARRAKECH ZONE"	configured	forcelog:rehamna
+1089	Riouni	RII		"El Jadida Zone"	missing	
+684	Rissani	RSS		"Errachidia Zone"	configured	forcelog:rissani
+674	Romani	RMN		"Meknes Zone"	configured	forcelog:romani
+543	"Sabaa Aiyoun"	SBY		"Meknes Zone"	configured	forcelog:sabaa-aiyoun
+525	Safi	SAI		"Safi Zone"	configured	forcelog:safi
+628	Saidia	SDA		"Oujda Zone"	configured	forcelog:saidia
+931	Saka	SAA		"Taza Zone"	missing	
+518	Salé	SAE		"SALE ZONE"	configured	forcelog:sale
+519	"Salé El Jadida"	SEJ		"SALE ZONE"	configured	forcelog:sale-el-jadida
+507	Sbit	SBT	Casablanca		configured	
+626	"Sebt El Guerdane"	SEG		"TAROUDANT ZONE"	configured	forcelog:sebt-el-guerdane
+1094	"Sebt El Maarif"	SEM		"El Jadida Zone"	missing	
+639	"Sebt Gzoula"	SBL		"Safi Zone"	configured	forcelog:sebt-gzoula
+654	"Sebt Oulad Nemma"	SON		"Beni Mellal Zone"	configured	forcelog:sebt-oulad-nemma
+670	Sefrou	SFR		"Region fes"	configured	forcelog:sefrou
+554	Selouane	SLN		"Nador Zone"	configured	forcelog:selouane
+529	Settat	STT		"berchid zone"	configured	forcelog:settat
+862	"Sidi Abdellah Ghiat"	SAG		"MARRAKECH ZONE"	missing	
+1081	"Sidi Abed"	SDB		"El Jadida Zone"	missing	
+1080	"Sidi Ali"	SDL		"El Jadida Zone"	missing	
+841	"Sidi Ali Bourakba"	SAB		"Taza Zone"	configured	forcelog:sidi-ali-bourakba
+673	"Sidi Allal El Bahraoui"	SHR		"Meknes Zone"	configured	forcelog:sidi-allal-el-bahraoui
+648	"Sidi Bennour"	SNR		"El Jadida Zone"	configured	forcelog:sidi-bennour
+941	"Sidi Bernoussi"	SSS		"Casablanca Zone"	missing	
+594	"Sidi Bibi"	SBB		"CHTOUKA AIT BAHA ZONE"	configured	forcelog:sidi-bibi
+739	"Sidi Bou Othmane"	SBO		"MARRAKECH ZONE"	configured	forcelog:sidi-bou-othmane
+726	"Sidi Bouknadel"	SIL		"SALE ZONE"	configured	forcelog:sidi-bouknadel
+1160	"Sidi Boulfdail"	SDI		"TIZNIT ZONE"	missing	
+533	"Sidi Bouzid"	SDD		"El Jadida Zone"	configured	forcelog:sidi-bouzid
+920	"Sidi El Aidi"	SEA		"berchid zone"	missing	
+938	"Sidi Hajjaj"	SDH		"Casablanca Zone"	missing	
+599	"Sidi Harazem"	SZM		"Fes Zone"	configured	forcelog:sidi-harazem
+916	"Sidi Hejjaj (Settat)"	SHS		"berchid zone"	missing	
+580	"Sidi Ifni"	SDF		"Guelmim Zone"	configured	forcelog:sidi-ifni
+780	"Sidi Jaber"	SDJ		"Beni Mellal Zone"	configured	forcelog:sidi-jaber
+571	"Sidi Kacem"	SDK		"SIDI KACEM"	configured	forcelog:sidi-kacem
+616	"Sidi Kaouki"	SKK		"Essaouira Zone"	configured	forcelog:sidi-kaouki
+643	"Sidi Messaoud"	SSD			configured	forcelog:sidi-messaoud
+869	"Sidi Mokhtar"	STR		"MARRAKECH ZONE"	missing	
+863	"Sidi Moussa"	SDM		"MARRAKECH ZONE"	missing	
+1144	"Sidi Moussa Hemri"	SMH		"TAROUDANT ZONE"	missing	
+501	"Sidi Rahal"	SDR	Casablanca	"El Jadida Zone"	configured	forcelog:sidi-rahal
+679	"Sidi Redouane"	SIE		"Ouazzane Zone"	configured	forcelog:sidi-redouane
+570	"Sidi Sliman"	SDN		"SIDI KACEM"	configured	forcelog:sidi-sliman
+732	"Sidi Smaïl"	SDS		"El Jadida Zone"	configured	forcelog:sidi-smail
+566	"Sidi Taibi"	SDT		"Kenitra Zone"	configured	forcelog:sidi-taibi
+567	"Sidi Yahya El Gharb"	SYE		"SIDI KACEM"	configured	forcelog:sidi-yahya-el-gharb
+746	"Sidi Yahya Zair"	SYZ		"TEMARA ZONE"	configured	forcelog:sidi-yahya-zair
+868	"Sidi Zouin"	SDZ		"MARRAKECH ZONE"	missing	
+582	Skhirat	SKH		"TEMARA ZONE"	configured	forcelog:skhirat
+768	"Skhour Rhamna"	SKN		"MARRAKECH ZONE"	configured	forcelog:skhour-rhamna
+898	Skoura	SKR		"Ouarzazat Zone"	missing	
+614	Smimou	SMM		"Essaouira Zone"	configured	forcelog:smimou
+846	Souani	SOI		"Oujda Zone"	configured	forcelog:souani
+867	Souihla	SHL		"MARRAKECH ZONE"	missing	
+1099	Souiria	SOA		"El Jadida Zone"	missing	
+741	"Souk Elarbaa Du Gharb"	SED		"SIDI KACEM"	configured	forcelog:souk-elarbaa-du-gharb
+767	Swani	SWN			configured	forcelog:swani
+795	Taadadati	TAI		"ZONE - AFDAS"	configured	forcelog:taadadati
+585	Tabounte	TBN		"Ouarzazat Zone"	configured	forcelog:tabounte
+1128	Tachrafat	TCH		"Beni Mellal Zone"	missing	
+808	Tadaout	TDT		"ZONE - AFDAS"	configured	forcelog:tadaout
+687	Taddart	TRT		"CHTOUKA AIT BAHA ZONE"	configured	forcelog:taddart
+908	Tadouart	TDR		"Agadir Zone"	missing	
+752	Tafarist	TFT		"Nador Zone"	configured	forcelog:tafarist
+885	Tafoughalt	TFG		"Oujda Zone"	missing	
+1157	Tafraoute	TTF		"TIZNIT ZONE"	missing	
+609	Taftecht	THT		"Essaouira Zone"	configured	forcelog:taftecht
+909	Tagadirt	TGD		"Agadir Zone"	missing	
+595	Taghazoute	TGT		"Agadir Zone"	configured	forcelog:taghazoute
+720	Taghbalte	TGH		"Ouarzazat Zone"	configured	forcelog:taghbalte
+716	Tagomite	TGM		"Ouarzazat Zone"	configured	forcelog:tagomite
+1123	Tagzert	TGZ		"Beni Mellal Zone"	missing	
+664	Tahannaout	TTH		"MARRAKECH ZONE"	configured	forcelog:tahannaout
+763	Tahla	THL		"Taza Zone"	configured	forcelog:tahla
+586	Tajda	TJD		"Ouarzazat Zone"	configured	forcelog:tajda
+813	Takchawa	TKC		"ZONE - AFDAS"	configured	forcelog:takchawa
+881	"Tala Youssef"	TLY		"Oujda Zone"	review	
+887	Talasint	TLS		"Oujda Zone"	missing	
+625	Taliouine	TLN		"TAROUDANT ZONE"	configured	forcelog:taliouine
+611	Talmest	TLT		"Essaouira Zone"	configured	forcelog:talmest
+615	Tamanar	TMN		"Essaouira Zone"	configured	forcelog:tamanar
+659	Tamansourt	TTS		"MARRAKECH ZONE"	configured	forcelog:tamansourt
+502	Tamaris	TRS	Casablanca	"Casablanca Zone"	configured	forcelog:tamaris
+715	Tamegroute	TMG		"Ouarzazat Zone"	configured	forcelog:tamegroute
+856	Tamelalt	TMT		"MARRAKECH ZONE"	missing	
+874	Tameslouht	TTA		"MARRAKECH ZONE"	missing	
+581	Tamesna	TSN		"TEMARA ZONE"	configured	forcelog:tamesna
+904	Tamraght	TTM		"Agadir Zone"	missing	
+751	Tamsaman	TAN		"Nador Zone"	configured	forcelog:tamsaman
+799	Tamtetouchte	TTC		"ZONE - AFDAS"	configured	forcelog:tamtetouchte
+573	"Tan Tan"	TNT		"Guelmim Zone"	configured	forcelog:tan-tan
+524	Tanger	TNG		"Tanger Zone"	configured	forcelog:tanger
+1121	Tanougha	TNH		"Beni Mellal Zone"	missing	
+809	Tanout	TAT		"ZONE - AFDAS"	configured	forcelog:tanout
+829	Taouima	TMA		"Nador Zone"	configured	forcelog:taouima
+700	Taounate	TAE		"Region fes"	configured	forcelog:taounate
+671	Taourirt	TTR		"Taza Zone"	configured	forcelog:taourirt
+1102	Tarfaya	TRF		"Guelmim Zone"	missing	
+845	Targist	TRG		"Al Hoceima Zone"	configured	forcelog:targist
+577	Tarhjijt	TRH			configured	forcelog:tarhjijt
+814	Tarnawa	TRN		"ZONE - AFDAS"	configured	forcelog:tarnawa
+620	Taroudannt	TRD		"TAROUDANT ZONE"	configured	forcelog:taroudannt
+776	Tata	TAA		"TAROUDANT ZONE"	configured	forcelog:tata
+635	Taza	TZA		"Taza Zone"	configured	forcelog:taza
+1146	Tazmourt	TZM		"TAROUDANT ZONE"	missing	
+900	Taznakht	TZT		"Ouarzazat Zone"	missing	
+719	Tazzarine	TZZ		"Ouarzazat Zone"	configured	forcelog:tazzarine
+520	Témara	TMR		"TEMARA ZONE"	configured	forcelog:temara
+910	Temsia	TMS		"Agadir Zone"	missing	
+848	Tendrara	TND		"Oujda Zone"	configured	forcelog:tendrara
+515	Tétouan	TTN		"Tetouan Zone"	configured	forcelog:tetouan
+827	Teztoutin	TEN		"Nador Zone"	configured	forcelog:teztoutin
+1073	Tiddas	TDD		"Meknes Zone"	missing	
+818	Tifariti	TII		"ZONE - AFDAS"	configured	forcelog:tifariti
+811	Tifirit	TFR		"ZONE - AFDAS"	configured	forcelog:tifirit
+564	Tiflet	TFL		"Meknes Zone"	configured	forcelog:tiflet
+588	Tifoultoute	TTT		"Ouarzazat Zone"	configured	forcelog:tifoultoute
+773	Tighsalin	TGN		"Beni Mellal Zone"	configured	forcelog:tighsalin
+797	Tiidrinas	TDS		"ZONE - AFDAS"	configured	forcelog:tiidrinas
+759	Tikiwine	TKW		"Agadir Zone"	configured	forcelog:tikiwine
+791	Tilmia	TLM		"ZONE - AFDAS"	configured	forcelog:tilmia
+587	Timdline	TMD		"Ouarzazat Zone"	configured	forcelog:timdline
+800	Timkitek	TMK		"ZONE - AFDAS"	configured	forcelog:timkitek
+579	Timoulay	TMY			configured	forcelog:timoulay
+1116	Timoulilte	TIE		"Beni Mellal Zone"	missing	
+692	Tinghir	TNR		"Ouarzazat Zone"	configured	forcelog:tinghir
+724	Tinjdad	TNJ		"Errachidia Zone"	configured	forcelog:tinjdad
+511	"Tit Mellil"	TTL		"Casablanca Zone"	configured	forcelog:tit-mellil
+762	"Tizi Ousli"	TZS		"Taza Zone"	configured	forcelog:tizi-ousli
+637	Tiznit	TZN		"TIZNIT ZONE"	configured	forcelog:tiznit
+895	"Tlat Loulad"	TLD		"Khouribga Zone"	missing	
+640	"Tleta Sidi Bouguedra"	TSB		"Safi Zone"	configured	forcelog:tleta-sidi-bouguedra
+1083	"Tnin Chtouka"	TNN		"El Jadida Zone"	missing	
+1084	"Tnin El Gherbia"	TEG		"El Jadida Zone"	missing	
+1085	"Tnine El Ghiate"	TNE		"El Jadida Zone"	missing	
+541	"Tnine Mhaya"	MHY		"Meknes Zone"	configured	forcelog:tnine-mhaya
+666	Touama	TOA		"MARRAKECH ZONE"	configured	forcelog:touama
+1095	Touilaate	TOE		"El Jadida Zone"	missing	
+535	Toumliwana	TWN		"ZONE - AFDAS"	configured	forcelog:toumliwana
+929	Twaher	TWH		"Taza Zone"	missing	
+936	You	YOU		"Safi Zone"	missing	
+606	Youssoufia	YSS		"MARRAKECH ZONE"	configured	forcelog:youssoufia
+714	Zagora	ZGR		"Ouarzazat Zone"	configured	forcelog:zagora
+556	Zaio	ZAO		"Nador Zone"	configured	forcelog:zaio
+785	"Zaouiat Cheikh"	ZTC		"Beni Mellal Zone"	configured	forcelog:zaouiat-cheikh
+613	"Zaouiet Bouzarktoune"	ZTB		"Essaouira Zone"	configured	forcelog:zaouiet-bouzarktoune
+880	Zayda	ZYD		"Errachidia Zone"	missing	
+633	Zeghanghane	ZGN		"Nador Zone"	configured	forcelog:zeghanghane
+939	Zenata	ZNT		"Casablanca Zone"	missing	
+878	Zoumi-Tanger	ZMT		"Tetouan Zone"	review	
