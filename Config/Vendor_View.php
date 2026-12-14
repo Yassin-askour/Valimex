@@ -177,6 +177,42 @@ function valimexVendorViewFinish(): never
     exit;
 }
 
+function valimexVendorViewError(int $status, string $message, string $stage, ?Throwable $error = null): never
+{
+    $incident = null;
+    if ($error !== null) {
+        $incident = bin2hex(random_bytes(6));
+        $sqlState = $error instanceof PDOException ? ($error->errorInfo[0] ?? $error->getCode()) : '';
+        $driverCode = $error instanceof PDOException ? (int) ($error->errorInfo[1] ?? 0) : 0;
+        $sqlState = preg_match('/^[A-Z0-9]{5}$/D', (string) $sqlState) ? $sqlState : '-';
+        error_log("VALIMEX vendor impersonation [$incident] $stage " . get_class($error)
+            . ' at ' . basename($error->getFile()) . ':' . $error->getLine()
+            . " SQLSTATE=$sqlState driver=$driverCode");
+
+        $message = match (true) {
+            in_array($sqlState, ['42S02', '42S22'], true) => 'La base de données doit être mise à jour pour ouvrir les comptes vendeurs. Contactez le support VALIMEX.',
+            in_array($driverCode, [1142, 1143], true) => 'La base de données refuse l’accès nécessaire à l’ouverture des comptes vendeurs. Contactez le support VALIMEX.',
+            default => $message,
+        };
+    }
+
+    http_response_code($status);
+    header('Cache-Control: no-store');
+    header('Content-Type: text/html; charset=UTF-8');
+    header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+    ?>
+    <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ouverture du compte vendeur — VALIMEX</title>
+    <main>
+        <h1>Impossible d’ouvrir le compte vendeur</h1>
+        <p><?= parcelText($message) ?></p>
+        <?php if ($incident !== null): ?><p>Référence à communiquer au support&nbsp;: <?= parcelText($incident) ?></p><?php endif; ?>
+        <a href="<?= parcelText(Admin_URL_ . 'Vendeurs') ?>">Retour à la liste des vendeurs</a>
+    </main></html>
+    <?php
+    exit;
+}
+
 function valimexVendorViewReturnTab(?string $channel): never
 {
     if ($channel === null) valimexVendorViewFinish();

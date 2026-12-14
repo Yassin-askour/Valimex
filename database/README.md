@@ -42,6 +42,8 @@ SetEnv VALIMEX_VENDOR_URL https://vendeur.valimeex.com/
 
 Set `VALIMEX_ADMIN_URL` on both portals to the HTTPS Admin base URL. The portal URLs determine which origin can submit the handoff and where the return button goes. A table-scoped runtime account needs `SELECT`, `INSERT`, and `UPDATE` on `vendor_account_views` in addition to the existing account, permission and audit grants.
 
+Hostinger’s Git deployment publishes the PHP files. Apply the database migrations separately to the database assigned to both portals. Before enabling the vendor action, confirm `vendor_account_views` has `operating` and `return_channel`, `messages` has `impersonated_by_admin_id`, and the three actor-attribution triggers from migration 023 are installed. Handoff failures write a support reference, stage, SQLSTATE and driver code to the PHP error log when logging is enabled.
+
 Unrestricted Admins have access by default. Assign `vendors.impersonate` explicitly to managed Admins who need vendor-side action access. The old grant only allows listing vendors. The dashboard opens in a separate tab for up to ten minutes with the selected vendor’s existing permissions and ownership checks. Each browser can operate one impersonation session at a time. The single-use POST handoff expires after one minute. Open, action requests and explicit close are recorded in `account_admin_events`. Parcel events, legacy parcel history and support messages retain the acting Admin’s attribution. Returning from the vendor dashboard revokes its separate session. Admin logout also revokes the sessions it opened.
 
 To bootstrap an administrator, set `VALIMEX_ADMIN_PASSWORD` in the PowerShell process environment, run the following with your own account details, then clear the variable.
