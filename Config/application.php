@@ -7,7 +7,12 @@ require_once __DIR__ . '/Portal_Urls.php';
 
 setlocale(LC_TIME, 'fr_FR.UTF-8');
 
-$websiteBase = rtrim(getenv('VALIMEX_BASE_URL') ?: 'http://localhost/', '/') . '/';
+$runtimeConfigFile = dirname(__DIR__, 2) . '/valimex-runtime/database.json';
+$runtimeConfigContents = is_file($runtimeConfigFile) ? @file_get_contents($runtimeConfigFile) : false;
+$runtimeConfig = $runtimeConfigContents === false ? null : json_decode($runtimeConfigContents, true);
+$runtimeWebsiteBase = is_array($runtimeConfig) && is_string($runtimeConfig['Website'] ?? null)
+    && $runtimeConfig['Website'] !== '' ? $runtimeConfig['Website'] : 'http://localhost/';
+$websiteBase = rtrim(getenv('VALIMEX_BASE_URL') ?: $runtimeWebsiteBase, '/') . '/';
 $portalBases = valimexPortalBases($websiteBase);
 $cdnBase = rtrim(getenv('VALIMEX_CDN_URL') ?: $websiteBase . 'Cdn/', '/') . '/';
 define('Website_URL_', $websiteBase);
