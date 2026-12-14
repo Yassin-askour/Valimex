@@ -2,33 +2,35 @@
 
 function valimexDatabaseSettings(bool $localWebApplication = false): array
 {
-    $value = static function (string $key, string $default): string {
-        $configured = getenv($key);
-        return $configured === false ? $default : $configured;
-    };
-
-    $localAccount = null;
-    if ($localWebApplication && getenv('VALIMEX_DB_USER') === false
-        && getenv('VALIMEX_DB_NAME') === false && getenv('VALIMEX_DB_HOST') === false
-        && getenv('VALIMEX_DB_PORT') === false && getenv('VALIMEX_DB_PASSWORD') === false) {
-        $localFile = dirname(__DIR__, 2) . '/valimex-runtime/database.json';
-        if (is_file($localFile)) {
-            $contents = @file_get_contents($localFile);
-            $localAccount = $contents === false ? null : json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
-            if (!is_array($localAccount) || !is_string($localAccount['user'] ?? null)
-                || $localAccount['user'] === '' || strtolower($localAccount['user']) === 'root'
-                || !is_string($localAccount['password'] ?? null) || $localAccount['password'] === '') {
-                throw new InvalidArgumentException('Invalid local runtime database account.');
+    $runtimeConfig = [];
+    $runtimeFile = dirname(__DIR__, 2) . '/valimex-runtime/database.json';
+    if (is_file($runtimeFile)) {
+        $contents = @file_get_contents($runtimeFile);
+        $runtimeConfig = $contents === false ? null : json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
+        if (!is_array($runtimeConfig)
+            || !is_string($runtimeConfig['user'] ?? null) || $runtimeConfig['user'] === ''
+            || strtolower($runtimeConfig['user']) === 'root'
+            || !is_string($runtimeConfig['password'] ?? null) || $runtimeConfig['password'] === '') {
+            throw new InvalidArgumentException('Invalid runtime database configuration.');
+        }
+        foreach (['name', 'host', 'port'] as $key) {
+            if (isset($runtimeConfig[$key]) && !is_string($runtimeConfig[$key])) {
+                throw new InvalidArgumentException('Invalid runtime database configuration.');
             }
         }
     }
+
+    $value = static function (string $key, string $default) use ($runtimeConfig): string {
+        $configured = getenv($key);
+        return $configured === false ? ($runtimeConfig[$key] ?? $default) : $configured;
+    };
 
     return [
         'name' => $value('VALIMEX_DB_NAME', 'valimex'),
         'host' => $value('VALIMEX_DB_HOST', 'localhost'),
         'port' => $value('VALIMEX_DB_PORT', '3306'),
-        'user' => $localAccount['user'] ?? $value('VALIMEX_DB_USER', 'root'),
-        'password' => $localAccount['password'] ?? $value('VALIMEX_DB_PASSWORD', ''),
+        'user' => $value('VALIMEX_DB_USER', 'root'),
+        'password' => $value('VALIMEX_DB_PASSWORD', ''),
     ];
 }
 
