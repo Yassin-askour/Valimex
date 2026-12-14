@@ -44,7 +44,7 @@ try {
     }
     define('VALIMEX_AUTH_SCOPE', hash('sha256', $valimexDatabase['host'] . ':' . $valimexDatabase['port'] . '/' . $valimexDatabase['name']));
 } catch (PDOException | InvalidArgumentException | JsonException $error) {
-    error_log('VALIMEX database connection failed.');
+    error_log('VALIMEX database connection failed [' . get_class($error) . ']: ' . $error->getMessage());
     http_response_code(503);
     exit('La base de données VALIMEX est momentanément indisponible.');
 }
