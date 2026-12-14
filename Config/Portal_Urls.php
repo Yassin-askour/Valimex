@@ -37,14 +37,16 @@ function valimexPortalBases(string $websiteBase, string $sellerDirectory = 'Vend
     $production = valimexIsProductionHost($websiteBase);
     $courierOverride = trim((string) (getenv('VALIMEX_COURIER_URL') ?: ''));
     $sellerOverride = trim((string) (getenv('VALIMEX_VENDOR_URL') ?: ''));
+    $courierBase = $production
+        ? 'https://livreur.' . VALIMEX_PRODUCTION_DOMAIN . '/'
+        : ($courierOverride ?: $websiteBase . 'Livreur/');
+    $sellerBase = $production
+        ? 'https://vendeur.' . VALIMEX_PRODUCTION_DOMAIN . '/'
+        : ($sellerOverride ?: $websiteBase . $sellerDirectory . '/');
 
     return [
         'admin' => valimexAdminBase($websiteBase),
-        'courier' => rtrim($courierOverride ?: ($production
-            ? 'https://livreur.' . VALIMEX_PRODUCTION_DOMAIN . '/'
-            : $websiteBase . 'Livreur/'), '/') . '/',
-        'seller' => rtrim($sellerOverride ?: ($production
-            ? 'https://vendeur.' . VALIMEX_PRODUCTION_DOMAIN . '/'
-            : $websiteBase . $sellerDirectory . '/'), '/') . '/',
+        'courier' => rtrim($courierBase, '/') . '/',
+        'seller' => rtrim($sellerBase, '/') . '/',
     ];
 }
