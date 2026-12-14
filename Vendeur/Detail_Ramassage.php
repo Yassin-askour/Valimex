@@ -33,9 +33,10 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     $Colis_List = $stmt_colis->fetchAll(PDO::FETCH_ASSOC);
 
     // 3. Récupération de l'Historique
-    $sql_hist = "SELECT statu, action_par, date_text, commentaire, fille FROM historique WHERE code = :code ORDER BY id DESC";
+    $sql_hist = "SELECT statu, action_par, date_text, commentaire, fille FROM historique
+        WHERE code = :code AND vendeur_id = :vendeur_id ORDER BY id DESC";
     $stmt_hist = $pdo->prepare($sql_hist);
-    $stmt_hist->execute([':code' => $Ramassage["ramassage_id"]]);
+    $stmt_hist->execute([':code' => $Ramassage["ramassage_id"], ':vendeur_id' => $user_id]);
     $Historiques = $stmt_hist->fetchAll(PDO::FETCH_ASSOC);
 
 } else {
@@ -126,17 +127,17 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                                             </button>
                                             <ul class="dropdown-menu dropdown-menu-end">
                                                 <li>
-                                                    <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= Cdn_URL_ ?>PDF/Etiquette_A4?ramassage_id=<?= urlencode($ramassage_id) ?>">
+                                                    <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= parcelText(valimexSellerLabelUrl('Etiquette_A4', ['ramassage_id' => $ramassage_id])) ?>">
                                                         <i class="ti ti-file me-2"></i> Format A4
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= Cdn_URL_ ?>PDF/Etiquette_10cm?ramassage_id=<?= urlencode($ramassage_id) ?>">
+                                                    <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= parcelText(valimexSellerLabelUrl('Etiquette_10cm', ['ramassage_id' => $ramassage_id])) ?>">
                                                         <i class="ti ti-rectangle-vertical me-2"></i> 10cm x 7cm
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= Cdn_URL_ ?>PDF/Etiquette_Carre?ramassage_id=<?= urlencode($ramassage_id) ?>">
+                                                    <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= parcelText(valimexSellerLabelUrl('Etiquette_Carre', ['ramassage_id' => $ramassage_id])) ?>">
                                                         <i class="ti ti-box-model-2 me-2"></i> 10cm x 10cm
                                                     </a>
                                                 </li>
@@ -183,7 +184,7 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                                                         <td><?= $Coli["is_ouvrable"] == 1 ? '<i class="ti ti-check text-success"></i>' : '<i class="ti ti-x text-danger"></i>' ?></td>
                                                         <td><?= $Coli["is_echange"] == 1 ? '<i class="ti ti-check text-success"></i>' : '<i class="ti ti-x text-danger"></i>' ?></td>
                                                         <td>
-                                                            <a href="<?= Cdn_URL_ ?>PDF/Etiquette_10cm?id=<?= htmlspecialchars($Coli["tracking_code"]) ?>" target="_blank" class="btn btn-sm btn-icon btn-label-primary" title="Imprimer l'étiquette">
+                                                            <a href="<?= parcelText(valimexSellerLabelUrl('Etiquette_10cm', ['id' => $Coli['tracking_code']])) ?>" target="_blank" class="btn btn-sm btn-icon btn-label-primary" title="Imprimer l'étiquette">
                                                                 <i class="ti ti-printer"></i>
                                                             </a>
                                                         </td>
@@ -218,12 +219,13 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                                                         
                                                         <!-- Fichier joint dans l'historique -->
                                                         <?php if (!empty($Historique["fille"])) : ?>
+                                                            <?php $historyAttachment = (valimexVendorViewing() ? valimexSellerPrivateDocPrefix('historique') : '../Storage/historique/') . rawurlencode($Historique['fille']); ?>
                                                             <div class="mt-2">
                                                                 <img class="rounded image-zoomable border" 
-                                                                     src="../Storage/historique/<?= htmlspecialchars($Historique["fille"]) ?>" 
+                                                                     src="<?= parcelText($historyAttachment) ?>"
                                                                      alt="Pièce jointe" 
                                                                      style="max-width: 150px; max-height: 100px;"
-                                                                     onclick="openImagePreview('../Storage/historique/<?= htmlspecialchars($Historique["fille"]) ?>')">
+                                                                     onclick="openImagePreview(this.src)">
                                                             </div>
                                                         <?php endif; ?>
                                                     </div>

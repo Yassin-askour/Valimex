@@ -27,8 +27,11 @@ function valimexPermissionCatalog(string $role): array
             'pickups.read' => ['Ramassages', 'Consulter les ramassages', ['Liste_Bon_Ramassage']],
             'locations.read' => ['Réseau', 'Consulter les hubs et leurs affectations', ['Hubs']],
             'payments.read' => ['Paiements', 'Consulter les bons de paiement', ['Liste_Bon_Paiement_Pour_Vendeur', 'Liste_Bon_Paiement_Pour_Livreur']],
-            'vendors.open_account' => ['Vendeurs', 'Ouvrir un compte vendeur en lecture seule', [
-                'Vendeurs', '*operations/Get/vendeurs', '*operations/Open_Vendor_Account',
+            'vendors.open_account' => ['Vendeurs', 'Consulter la liste des vendeurs', [
+                'Vendeurs', '*operations/Get/vendeurs',
+            ]],
+            'vendors.impersonate' => ['Vendeurs', 'Agir temporairement dans un compte vendeur', [
+                'Vendeurs', '*operations/Get/vendeurs', '*operations/Open_Vendor_Account', '*operations/Vendor_View_Return',
             ]],
         ],
         'seller' => [
@@ -67,17 +70,6 @@ function valimexManagedAccess(string $role): bool
 function valimexCanRoute(string $role, string $route, string $method = 'GET'): bool
 {
     $route = strtolower(preg_replace('/\.php$/i', '', trim($route, '/')));
-    if ($role === 'seller' && !empty($GLOBALS['valimex_vendor_view'])) {
-        $readable = ['dashboard', 'list_colis', 'detail_commande', 'list_ramassage', 'detail_ramassage',
-            'list_stock', 'documentation', 'operations/get/colis'];
-        if (!match ($method) {
-            'GET', 'HEAD' => in_array($route, $readable, true),
-            'POST' => $route === 'operations/get/historique',
-            default => false,
-        }) {
-            return false;
-        }
-    }
     if (!valimexManagedAccess($role)) {
         return true;
     }

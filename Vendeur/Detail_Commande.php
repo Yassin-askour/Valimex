@@ -19,7 +19,7 @@ if (!$Colis) {
     message('Colis introuvable.', 'List_Colis', 'error');
 }
 $Historiques = parcelTrackingTimeline($pdo, $Colis);
-$labelCode = rawurlencode($Colis['colis_id']);
+$labelCode = $Colis['colis_id'];
 $photoName = basename((string) $Colis['photo']);
 $productLines = [];
 if ($Colis['source'] === 'expeditions') {
@@ -111,9 +111,9 @@ if ($Colis['source'] === 'expeditions') {
                                                                 <td><?= (int) $line['quantity'] ?></td>
                                                                 <td>
                                                                     <?php if ($index === 0): ?>
-                                                                        <a href="<?= Cdn_URL_ ?>PDF/Etiquette_A4?id=<?= $labelCode ?>" target="_blank" rel="noopener">A4</a>
-                                                                        <a href="<?= Cdn_URL_ ?>PDF/Etiquette_10cm?id=<?= $labelCode ?>" target="_blank" rel="noopener">10 × 7</a>
-                                                                        <a href="<?= Cdn_URL_ ?>PDF/Etiquette_Carre?id=<?= $labelCode ?>" target="_blank" rel="noopener">10 × 10</a>
+                                                                        <a href="<?= parcelText(valimexSellerLabelUrl('Etiquette_A4', ['id' => $labelCode])) ?>" target="_blank" rel="noopener">A4</a>
+                                                                        <a href="<?= parcelText(valimexSellerLabelUrl('Etiquette_10cm', ['id' => $labelCode])) ?>" target="_blank" rel="noopener">10 × 7</a>
+                                                                        <a href="<?= parcelText(valimexSellerLabelUrl('Etiquette_Carre', ['id' => $labelCode])) ?>" target="_blank" rel="noopener">10 × 10</a>
                                                                     <?php endif; ?>
                                                                 </td>
                                                             </tr>
@@ -138,17 +138,17 @@ if ($Colis['source'] === 'expeditions') {
                                                                 </a>
                                                                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonIcon2">
                                                                     <li>
-                                                                        <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= Cdn_URL_ ?>PDF/Etiquette_A4?id=<?= $labelCode ?>">
+                                                                        <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= parcelText(valimexSellerLabelUrl('Etiquette_A4', ['id' => $labelCode])) ?>">
                                                                             <i class="ti ti-file scaleX-n1-rtl"></i>Formate A4
                                                                         </a>
                                                                     </li>
                                                                     <li>
-                                                                        <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= Cdn_URL_ ?>PDF/Etiquette_10cm?id=<?= $labelCode ?>">
+                                                                        <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= parcelText(valimexSellerLabelUrl('Etiquette_10cm', ['id' => $labelCode])) ?>">
                                                                             <i class="ti ti-rectangle-vertical scaleX-n1-rtl"></i> 10cm x 7cm
                                                                         </a>
                                                                     </li>
                                                                     <li>
-                                                                        <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= Cdn_URL_ ?>PDF/Etiquette_Carre?id=<?= $labelCode ?>">
+                                                                        <a class="dropdown-item d-flex align-items-center" target="_blank" href="<?= parcelText(valimexSellerLabelUrl('Etiquette_Carre', ['id' => $labelCode])) ?>">
                                                                             <i class="ti ti-box-model-2 scaleX-n1-rtl"></i> 10cm x 10cm
                                                                         </a>
                                                                     </li>

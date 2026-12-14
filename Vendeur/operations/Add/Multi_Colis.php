@@ -143,16 +143,24 @@ function Sauvegarder(
     $CountColis
 ) {
     $uniq_id = $_POST["uniqid"] ?? null;
-    if (!$uniq_id) {
+    if (!is_string($uniq_id) || $uniq_id === '') {
         jsonResponse('error', "Identifiant unique manquant.");
     }
 
     try {
         $pdo->beginTransaction();
 
-        // 1. Nettoyage des anciennes données liées à cet identifiant
-        $pdo->prepare("DELETE FROM multi_colis WHERE uniq_id = :id")->execute([':id' => $uniq_id]);
-        $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = :id")->execute([':id' => $uniq_id]);
+        $batch = $pdo->prepare('SELECT vendeur_id FROM multi_colis WHERE uniq_id = ? FOR UPDATE');
+        $batch->execute([$uniq_id]);
+        $owner = $batch->fetchColumn();
+        $other = $pdo->prepare('SELECT 1 FROM expeditions WHERE multi_colis_id = ? AND NOT (vendeur_id <=> ?) LIMIT 1');
+        $other->execute([$uniq_id, $Vendeur_id]);
+        if (($owner !== false && (int) $owner !== (int) $Vendeur_id) || $other->fetchColumn()) {
+            $pdo->rollBack();
+            valimexDenyAccess();
+        }
+        $pdo->prepare('DELETE FROM multi_colis WHERE uniq_id = ? AND vendeur_id = ?')->execute([$uniq_id, $Vendeur_id]);
+        $pdo->prepare('DELETE FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ?')->execute([$uniq_id, $Vendeur_id]);
 
         // 2. Enregistrement dans multi_colis (Uniquement si en modification)
         if ($statut === "En Modification") {

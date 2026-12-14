@@ -34,7 +34,7 @@ On the hosting side, map `admin.valimeex.com` to the deployed project’s `Admin
 
 ### Admin vendor account view
 
-Migration `022_vendor_account_views.sql` adds the short-lived handoff and view records. Admin and vendor portals must use the same VALIMEX database for the handoff and audit. Configure the vendor base URL once per environment. Local XAMPP defaults to `http://localhost/vendeur/`. A separate production vendor host uses the following setting on both portals.
+Migrations `022_vendor_account_views.sql` and `023_vendor_impersonation.sql` add the short-lived handoff, session records and actor attribution. Admin and vendor portals must use the same VALIMEX database for the handoff and audit. Configure the vendor base URL once per environment. Local XAMPP defaults to `http://localhost/Vendeur/`. A separate production vendor host uses the following setting on both portals.
 
 ```apache
 SetEnv VALIMEX_VENDOR_URL https://vendeur.valimeex.com/
@@ -42,7 +42,7 @@ SetEnv VALIMEX_VENDOR_URL https://vendeur.valimeex.com/
 
 Set `VALIMEX_ADMIN_URL` on both portals to the HTTPS Admin base URL. The portal URLs determine which origin can submit the handoff and where the return button goes. A table-scoped runtime account needs `SELECT`, `INSERT`, and `UPDATE` on `vendor_account_views` in addition to the existing account, permission and audit grants.
 
-Unrestricted Admins have access by default. Assign the `vendors.open_account` permission to managed Admins who need this action. An active vendor account opens in a ten-minute read-only view. The single-use POST handoff expires after one minute. The audit trail records the Admin, vendor and timestamp in `account_admin_events`. Returning from the vendor view closes its separate session. Admin logout also revokes views it opened.
+Unrestricted Admins have access by default. Assign `vendors.impersonate` explicitly to managed Admins who need vendor-side action access. The old grant only allows listing vendors. The dashboard opens in a separate tab for up to ten minutes with the selected vendor’s existing permissions and ownership checks. Each browser can operate one impersonation session at a time. The single-use POST handoff expires after one minute. Open, action requests and explicit close are recorded in `account_admin_events`. Parcel events, legacy parcel history and support messages retain the acting Admin’s attribution. Returning from the vendor dashboard revokes its separate session. Admin logout also revokes the sessions it opened.
 
 To bootstrap an administrator, set `VALIMEX_ADMIN_PASSWORD` in the PowerShell process environment, run the following with your own account details, then clear the variable.
 

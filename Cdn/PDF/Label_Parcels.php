@@ -7,7 +7,7 @@ function valimexLabelParcels(PDO $pdo, array $query): array
     }
 
     $scope = null;
-    if (valimexHasRole('seller')) {
+    if (!empty($GLOBALS['valimex_vendor_view']) || valimexHasRole('seller')) {
         $scope = 'vendeur_id';
     } elseif (valimexHasRole('courier')) {
         $scope = 'livreur_id';

@@ -5,6 +5,7 @@ if (!empty($_COOKIE[VALIMEX_VENDOR_VIEW_COOKIE]) && session_status() === PHP_SES
     valimexVendorViewStartSession();
     $vendorView = valimexVendorViewRestore($pdo);
     if (!$vendorView) {
+        valimexVendorViewEnd($pdo);
         valimexVendorViewClearSession();
         valimexVendorViewFinish();
     }
@@ -15,10 +16,18 @@ if (!empty($_COOKIE[VALIMEX_VENDOR_VIEW_COOKIE]) && session_status() === PHP_SES
         $_SESSION[$field] = $vendorView[$field] ?? '';
     }
     $script = valimexCurrentScript();
-    if (strncasecmp($script, 'Vendeur/', 8) !== 0 || !valimexCanRoute('seller', substr($script, 8), $_SERVER['REQUEST_METHOD'])) {
+    $route = substr($script, 8);
+    $permissionRoute = strcasecmp($route, 'operations/Get/Impersonation_File.php') === 0
+        ? valimexVendorViewFilePermission($_GET['kind'] ?? null) : $route;
+    if (strncasecmp($script, 'Vendeur/', 8) !== 0 || strcasecmp($route, '200.php') === 0 || $permissionRoute === null
+        || !valimexCanRoute('seller', $permissionRoute, $_SERVER['REQUEST_METHOD'])) {
         valimexDenyAccess();
     }
+    valimexRequirePortalRequest(Vendeur_URL_);
+    valimexVendorViewAuthorizeRequest($pdo, $vendorView, $route);
+    $pdo->prepare('SET @vendor_view_admin_id = ?')->execute([(int) $vendorView['admin_id']]);
 } elseif (session_status() === PHP_SESSION_NONE) {
+    if (isset($_SERVER['HTTP_X_VALIMEX_VENDOR_VIEW']) || isset($_POST['_vendor_view'])) valimexDenyAccess();
     session_start();
 }
 
@@ -31,7 +40,7 @@ if (!valimexVendorViewing() && !valimexHasRole('seller')) {
 // 2. Variables globales faciles d'accès pour les pages
 $user_id = $_SESSION['user_id'];
 valimexRequirePortalRequest(Vendeur_URL_);
-if (!valimexVendorViewing()) parcelSetActor($pdo, 'seller', (int) $user_id);
+parcelSetActor($pdo, 'seller', (int) $user_id);
 $nom_store = $_SESSION['nom_store'];
 $code_vendeur = $_SESSION['code_vendeur'];
 

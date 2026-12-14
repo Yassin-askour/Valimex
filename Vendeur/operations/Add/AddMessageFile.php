@@ -79,7 +79,9 @@ try {
 
     echo json_encode([
         'success' => true,
-        'contenu_html' => $contenuHTML,
+        'contenu_html' => valimexVendorViewing()
+            ? str_replace($fileUrl, parcelText(valimexSellerPrivateDocPrefix('reclamations')) . $filename, $contenuHTML)
+            : $contenuHTML,
         'avatar' => $avatar_url,
         'created_at' => date("d/m H:i")
     ]);

@@ -217,9 +217,9 @@ try {
                 <div class="dropdown">
                     <button class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-printer ti-md"></i></button>
                     <div class="dropdown-menu">
-                        <a class="dropdown-item" href="' . Cdn_URL_ . '/PDF/Etiquette_A4?id=' . htmlspecialchars($Expedition["tracking_code"]) . '" target="_blank">Étiquettes A4</a>
-                        <a class="dropdown-item" href="' . Cdn_URL_ . '/PDF/Etiquette_10cm?id=' . htmlspecialchars($Expedition["tracking_code"]) . '" target="_blank">Étiquettes 10cm * 7cm</a>
-                        <a class="dropdown-item" href="' . Cdn_URL_ . '/PDF/Etiquette_Carre?id=' . htmlspecialchars($Expedition["tracking_code"]) . '" target="_blank">Étiquettes 10cm * 10cm</a>
+                        <a class="dropdown-item" href="' . parcelText(valimexSellerLabelUrl('Etiquette_A4', ['id' => $Expedition['tracking_code']])) . '" target="_blank">Étiquettes A4</a>
+                        <a class="dropdown-item" href="' . parcelText(valimexSellerLabelUrl('Etiquette_10cm', ['id' => $Expedition['tracking_code']])) . '" target="_blank">Étiquettes 10cm * 7cm</a>
+                        <a class="dropdown-item" href="' . parcelText(valimexSellerLabelUrl('Etiquette_Carre', ['id' => $Expedition['tracking_code']])) . '" target="_blank">Étiquettes 10cm * 10cm</a>
                     </div>
                 </div>
                 <div class="dropdown">

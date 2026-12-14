@@ -42,6 +42,7 @@ try {
         SELECT 
             id, 
             sender_type, 
+            impersonated_by_admin_id IS NOT NULL AS admin_sent,
             avatar, 
             contenu, 
             seen, 
@@ -52,6 +53,13 @@ try {
     ");
     $stmt->execute([':ticket_id' => $ticket_id]);
     $messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if (valimexVendorViewing()) {
+        $attachmentPrefix = parcelText(valimexSellerPrivateDocPrefix('reclamations'));
+        foreach ($messages as &$message) {
+            $message['contenu'] = str_replace(Cdn_URL_ . 'doc/reclamations/', $attachmentPrefix, $message['contenu']);
+        }
+        unset($message);
+    }
 
     // Envoyer les données au JavaScript
     echo json_encode($messages);

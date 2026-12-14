@@ -64,4 +64,32 @@
     window.addEventListener('resize', hideForLayout);
     window.addEventListener('blur', hide);
     window.jQuery(table).on('preDraw.dt', hideForLayout);
+
+    table.addEventListener('submit', event => {
+        const form = event.target.closest('[data-vendor-open]');
+        if (!form || !window.crypto?.getRandomValues || !('BroadcastChannel' in window)) return;
+        const id = [...crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+        const name = 'valimex-vendor-' + id;
+        const tab = window.open('', name);
+        if (!tab) return;
+        tab.opener = null;
+        const channel = new BroadcastChannel(name);
+        channel.onmessage = event => {
+            if (event.data !== 'ended') return;
+            window.focus();
+            tab.close();
+            channel.close();
+        };
+        setTimeout(() => channel.close(), 12 * 60 * 1000);
+        const input = document.createElement('input');
+        Object.assign(input, {type: 'hidden', name: 'return_channel', value: id});
+        form.target = name;
+        form.removeAttribute('rel');
+        form.append(input);
+        setTimeout(() => {
+            input.remove();
+            form.target = '_blank';
+            form.rel = 'noopener';
+        }, 0);
+    });
 })();

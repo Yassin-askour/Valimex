@@ -67,7 +67,7 @@ $sellerMenu = [
     ],
 ];
 
-if (valimexManagedAccess('seller') || valimexVendorViewing()) {
+if (valimexManagedAccess('seller')) {
     $visibleItem = static function (array $item) use (&$visibleItem): ?array {
         if (is_array($item[1])) {
             $item[1] = array_values(array_filter(array_map($visibleItem, $item[1])));

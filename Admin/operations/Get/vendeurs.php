@@ -120,8 +120,11 @@ if (isset($_POST['action'])) {
                         data-bs-toggle="dropdown" data-vendor-actions-toggle aria-expanded="false" aria-label="Afficher les actions">
                         <i class="ti ti-dots-vertical" aria-hidden="true"></i>
                     </button>
-                    <div class="dropdown-menu" aria-labelledby="' . $menuId . '">
-                        <form method="post" action="' . parcelText(Admin_URL_ . 'operations/Open_Vendor_Account') . '" class="m-0">
+                    <div class="dropdown-menu" aria-labelledby="' . $menuId . '">';
+            if (valimexCanRoute('admin', 'operations/Open_Vendor_Account', 'POST')) {
+                $actionsHtml .= '
+                        <form method="post" target="_blank" rel="noopener" data-vendor-open
+                            action="' . parcelText(Admin_URL_ . 'operations/Open_Vendor_Account') . '" class="m-0">
                             ' . valimexFormTokenField('admin-vendor-view') . '
                             <input type="hidden" name="seller_id" value="' . $sellerId . '">
                             <input type="hidden" name="seller_signature" value="' . valimexVendorViewRowSignature($sellerId) . '">
@@ -129,6 +132,7 @@ if (isset($_POST['action'])) {
                                 <i class="ti ti-external-link me-1" aria-hidden="true"></i> Ouvrir le compte vendeur
                             </button>
                         </form>';
+            }
 
             if (!valimexManagedAccess('admin')) {
                 $actionsHtml .= '

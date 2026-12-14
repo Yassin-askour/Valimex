@@ -135,16 +135,23 @@ function Sauvegarder(
     $CountColis
 ) {
     $uniq_id = $_POST["uniqid"] ?? null;
-    if (!$uniq_id) {
+    if (!is_string($uniq_id) || $uniq_id === '') {
         jsonResponse('error', "Identifiant unique manquant.");
     }
 
     try {
         $pdo->beginTransaction();
 
+        $ownedBatch = $pdo->prepare('SELECT uniq_id FROM multi_colis WHERE uniq_id = ? AND vendeur_id = ? FOR UPDATE');
+        $ownedBatch->execute([$uniq_id, $Vendeur_id]);
+        if (!$ownedBatch->fetchColumn()) {
+            $pdo->rollBack();
+            valimexDenyAccess();
+        }
+
         // 🟢 Si tous les colis ont été supprimés manuellement depuis l'interface
         if ($CountColis == 0) {
-            $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ?")->execute([$uniq_id]);
+            $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ?")->execute([$uniq_id, $Vendeur_id]);
             $pdo->prepare("DELETE FROM multi_colis WHERE uniq_id = ? AND vendeur_id = ?")->execute([$uniq_id, $Vendeur_id]);
             $pdo->commit();
             jsonResponse('redirect', "Tous les colis ont été supprimés. L'enregistrement a été complètement effacé.");
@@ -161,11 +168,11 @@ function Sauvegarder(
         // Supprimer les expéditions qui ont été retirées (corbeille cliquée)
         if (!empty($submitted_ids)) {
             $placeholders = implode(',', array_fill(0, count($submitted_ids), '?'));
-            $stmtDel = $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ? AND tracking_code NOT IN ($placeholders)");
-            $params = array_merge([$uniq_id], $submitted_ids);
+            $stmtDel = $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ? AND tracking_code NOT IN ($placeholders)");
+            $params = array_merge([$uniq_id, $Vendeur_id], $submitted_ids);
             $stmtDel->execute($params);
         } else {
-            $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ?")->execute([$uniq_id]);
+            $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ?")->execute([$uniq_id, $Vendeur_id]);
         }
 
         // 🟢 LA CORRECTION ICI: On supprime multi_colis si c'est "En Attente"

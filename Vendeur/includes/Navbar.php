@@ -70,27 +70,33 @@ $sellerUnreadCount = array_sum($sellerUnread ?? []);
                 <strong class="d-block"><?= $sellerEscape($sellerName ?: $sellerStore) ?></strong>
                 <span>Vendeur</span>
             </div></li>
-            <?php if (!valimexVendorViewing()): ?>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="<?= Vendeur_URL_ ?>Parametre_Account"><i class="ti ti-user" aria-hidden="true"></i> Mon compte</a></li>
             <li><a class="dropdown-item" href="<?= Vendeur_URL_ ?>Parametre_Account#mot-de-passe"><i class="ti ti-shield-lock" aria-hidden="true"></i> Sécurité</a></li>
             <?php if (valimexCanRoute('seller', 'Parametre_Paiement')): ?><li><a class="dropdown-item" href="Parametre_Paiement"><i class="ti ti-credit-card" aria-hidden="true"></i> Paiement</a></li><?php endif; ?>
             <?php if (valimexCanRoute('seller', 'Support')): ?><li><a class="dropdown-item" href="Support"><i class="ti ti-help-circle" aria-hidden="true"></i> Support</a></li><?php endif; ?>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item seller-account-exit" href="operations/logout"><i class="ti ti-logout" aria-hidden="true"></i> Se déconnecter</a></li>
+            <?php if (valimexVendorViewing()): ?>
+                <li><button type="submit" form="vendor-view-end" class="dropdown-item seller-account-exit"><i class="ti ti-logout" aria-hidden="true"></i> Se déconnecter</button></li>
+            <?php else: ?>
+                <li><a class="dropdown-item seller-account-exit" href="operations/logout"><i class="ti ti-logout" aria-hidden="true"></i> Se déconnecter</a></li>
             <?php endif; ?>
         </ul>
     </div>
 </nav>
 
 <?php if (valimexVendorViewing()): ?>
-    <div class="alert alert-warning seller-page-feedback d-flex flex-wrap gap-2 justify-content-between align-items-center" role="status">
-        <div><strong>Vue administrateur</strong> · <?= $sellerEscape($sellerStore ?: $sellerName) ?> · Lecture seule</div>
-        <form method="post" action="<?= $sellerEscape(Vendeur_URL_ . 'operations/Leave_Admin_View') ?>" class="m-0">
+    <div class="alert alert-info py-2 seller-page-feedback d-flex flex-wrap gap-2 justify-content-between align-items-center" id="vendor-view-banner" aria-label="Session vendeur temporaire">
+        <small><strong>Compte vendeur ouvert par l’administration</strong><?php
+            $actor = $GLOBALS['valimex_vendor_view']['admin_name'] ?? '';
+            if ($actor !== ''): ?> · <?= $sellerEscape($actor) ?><?php endif; ?></small>
+        <form method="post" action="<?= $sellerEscape(Vendeur_URL_ . 'operations/Leave_Admin_View') ?>" class="m-0" id="vendor-view-end">
             <?= valimexFormTokenField('leave-admin-vendor-view') ?>
-            <button type="submit" class="btn btn-sm btn-outline-primary">Retour à l’administration</button>
+            <button type="submit" class="btn btn-sm btn-outline-primary">Retour à l’administration et fermer la session vendeur</button>
         </form>
     </div>
+    <script src="<?= $sellerEscape(Cdn_URL_ . 'assets/js/seller-impersonation.js') ?>"
+        data-view-token="<?= $sellerEscape(valimexFormToken('vendor-view-action')) ?>"></script>
 <?php endif; ?>
 
 <header class="seller-page-heading<?= $sellerRoute === 'dashboard' ? ' seller-dashboard-heading' : '' ?>">

@@ -193,7 +193,7 @@ $zones = $pdo->query("SELECT * FROM zones ORDER BY name ASC")->fetchAll(PDO::FET
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/flatpickr/flatpickr.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/sweetalert2/sweetalert2.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/admin-vendor-actions.js?v=2"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/admin-vendor-actions.js?v=3"></script>
 
 
     <script>

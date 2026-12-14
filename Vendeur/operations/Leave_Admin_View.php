@@ -7,9 +7,11 @@ valimexVendorViewStartSession();
 valimexRequirePortalRequest(Vendeur_URL_);
 valimexRequireFormToken('leave-admin-vendor-view');
 try {
-    valimexVendorViewEnd($pdo);
+    $channel = valimexVendorViewEnd($pdo);
 } catch (PDOException $error) {
     error_log('VALIMEX vendor view close failed: ' . $error->getCode());
+    http_response_code(503);
+    exit('La session vendeur n’a pas pu être fermée. Réessayez depuis le tableau de bord.');
 }
 valimexVendorViewClearSession();
-valimexVendorViewFinish();
+valimexVendorViewReturnTab($channel);

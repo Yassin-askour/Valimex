@@ -7,13 +7,15 @@ valimexRequireFormToken('admin-vendor-view');
 if (!valimexCanRoute('admin', 'operations/Open_Vendor_Account', 'POST')) valimexDenyAccess();
 $sellerId = valimexLocationId($_POST['seller_id'] ?? null);
 $signature = valimexPostText('seller_signature');
+$returnChannel = valimexPostText('return_channel');
+if ($returnChannel !== '' && !preg_match('/^[a-f0-9]{32}$/D', $returnChannel)) valimexDenyAccess();
 if (!$sellerId || !hash_equals(valimexVendorViewRowSignature($sellerId), $signature)) valimexDenyAccess();
 
 try {
     if (!valimexRateWindow($pdo, 'vendor-view-admin:' . $user_id, 20, 300)) {
         throw new DomainException('Trop de demandes. Veuillez réessayer dans quelques minutes.');
     }
-    $handoff = valimexVendorViewIssue($pdo, $sellerId, (int) $user_id);
+    $handoff = valimexVendorViewIssue($pdo, $sellerId, (int) $user_id, $returnChannel ?: null);
     if (!$handoff) throw new DomainException('Ce compte vendeur ne peut pas être ouvert.');
 } catch (Throwable $error) {
     $_SESSION['error'] = valimexSafeError($error);

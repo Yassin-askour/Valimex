@@ -161,7 +161,7 @@ $statut_rib_texte = ucfirst(str_replace('_', ' ', $Vendeur['statut_rib']));
                                                         <span class="input-group-text">
                                                             <span class="badge <?= $statut_rib_badge ?>"><?= $statut_rib_texte ?></span>
                                                         </span>
-                                                        <a href="<?= Cdn_URL_ ?>doc/rib/<?= htmlspecialchars($Vendeur['attestation_rib']) ?>" target="_blank" class="btn btn-outline-primary">Voir</a>
+                                                        <a href="<?= parcelText(valimexSellerPrivateDocPrefix('rib') . rawurlencode($Vendeur['attestation_rib'])) ?>" target="_blank" class="btn btn-outline-primary">Voir</a>
                                                     </div>
                                                     <small class="text-muted mt-2 d-block">Si vous téléchargez un nouveau fichier, le statut de votre RIB repassera en "Non Vérifié".</small>
                                                     <input type="file" id="attestation_rib" name="attestation_rib" class="form-control mt-2" accept="image/png, image/jpeg, application/pdf" />

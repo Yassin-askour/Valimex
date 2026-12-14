@@ -23,7 +23,9 @@ $formPath = $creating ? $directoryUrl . '?' . http_build_query(['mode' => 'new',
 $listParams = array_filter(['q' => $search, 'type' => $filterRole, 'status' => $filterStatus]);
 $eventLabels = ['created' => 'Création', 'updated' => 'Profil et accès enregistrés',
     'status' => 'Changement de statut', 'access_link_issued' => 'Lien d’accès généré',
-    'vendor_view_opened' => 'Compte vendeur consulté par un administrateur'];
+    'vendor_view_opened' => 'Session vendeur ouverte par un administrateur',
+    'vendor_view_action' => 'Action demandée en session vendeur',
+    'vendor_view_ended' => 'Session vendeur fermée'];
 ?>
 <?php if ($errors): ?>
     <div class="alert alert-danger" role="alert"><?= $text($errors['form'] ?? 'Vérifiez les champs signalés.') ?></div>

@@ -231,7 +231,10 @@ $tickets = $stmt->fetchAll(PDO::FETCH_ASSOC);
             const attachmentUrl = value => {
                 if (!value) return null;
                 const url = new URL(value, document.baseURI);
-                return url.origin === location.origin && /^\/Cdn\/doc\/reclamations\/ticket_[0-9]+_[a-f0-9]+\.[a-z0-9]+$/i.test(url.pathname)
+                const privateAttachment = <?= json_encode(valimexSellerPrivateDocPrefix('reclamations'), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+                const filename = /^ticket_[0-9]+_[a-f0-9]+\.[a-z0-9]+$/i;
+                const delegatedAttachment = url.href.startsWith(privateAttachment) && filename.test(url.href.slice(privateAttachment.length));
+                return url.origin === location.origin && (delegatedAttachment || /^\/Cdn\/doc\/reclamations\/ticket_[0-9]+_[a-f0-9]+\.[a-z0-9]+$/i.test(url.pathname))
                     ? url.href : null;
             };
             const escapeText = value => {
@@ -320,6 +323,7 @@ $tickets = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <div class="message ${senderClass}">
                                         ${senderClass === "support" ? safeAvatar(m.avatar) : ""}
                                         <div class="bubble">
+                                            ${Number(m.admin_sent) === 1 ? '<small class="d-block text-muted">Par l’administration</small>' : ''}
                                             ${safeMessage(m.contenu)}
                                             ${seenHtml}
                                         </div>

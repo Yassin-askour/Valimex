@@ -1,6 +1,8 @@
 <?php
-require __DIR__ . '/Config/config.php';
-session_start();
+require_once __DIR__ . '/Config/config.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 header('Cache-Control: private, no-store');
 header('Cross-Origin-Resource-Policy: same-origin');
@@ -16,8 +18,9 @@ if (!isset($directories[$kind]) || !is_string($name) || strlen($name) > 255
     exit;
 }
 
-$admin = valimexHasRole('admin');
-$seller = !$admin && valimexHasRole('seller');
+$actingAsSeller = !empty($GLOBALS['valimex_vendor_view']);
+$admin = !$actingAsSeller && valimexHasRole('admin');
+$seller = $actingAsSeller || (!$admin && valimexHasRole('seller'));
 $courier = !$admin && !$seller && valimexHasRole('courier');
 if (!$admin && !$seller && !$courier) {
     http_response_code(403);
