@@ -23,13 +23,15 @@ try {
     $baseHost = parse_url(Website_URL_, PHP_URL_HOST);
     $production = getenv('VALIMEX_APP_ENV') === 'production' || !in_array($baseHost, $localHosts, true);
     $valimexDatabase = valimexDatabaseSettings(!$production && PHP_SAPI !== 'cli');
-    if (valimexOrigin(Admin_URL_) === null || valimexOrigin(Vendeur_URL_) === null
+    if (valimexOrigin(Admin_URL_) === null || valimexOrigin(Livreur_URL_) === null || valimexOrigin(Vendeur_URL_) === null
         || parse_url(Admin_URL_, PHP_URL_QUERY) !== null || parse_url(Admin_URL_, PHP_URL_FRAGMENT) !== null
+        || parse_url(Livreur_URL_, PHP_URL_QUERY) !== null || parse_url(Livreur_URL_, PHP_URL_FRAGMENT) !== null
         || parse_url(Vendeur_URL_, PHP_URL_QUERY) !== null || parse_url(Vendeur_URL_, PHP_URL_FRAGMENT) !== null) {
         throw new InvalidArgumentException('Invalid portal URL.');
     }
     if ($production && (parse_url(Website_URL_, PHP_URL_SCHEME) !== 'https'
-        || parse_url(Admin_URL_, PHP_URL_SCHEME) !== 'https' || parse_url(Vendeur_URL_, PHP_URL_SCHEME) !== 'https'
+        || parse_url(Admin_URL_, PHP_URL_SCHEME) !== 'https' || parse_url(Livreur_URL_, PHP_URL_SCHEME) !== 'https'
+        || parse_url(Vendeur_URL_, PHP_URL_SCHEME) !== 'https'
         || strtolower($valimexDatabase['user']) === 'root' || $valimexDatabase['password'] === '')) {
         throw new InvalidArgumentException('Production requires HTTPS and a dedicated database account.');
     }

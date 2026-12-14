@@ -2,10 +2,10 @@
 require __DIR__ . '/Landing_Assets/valimex-copy.php';
 require_once __DIR__ . '/Config/Portal_Urls.php';
 
-$login = 'Vendeur/Connecter';
 $portalBases = valimexPortalBases('', 'Vendeur');
+$login = $portalBases['seller'] . 'Connecter';
 $loginIcons = ['admin' => 'shield-check', 'courier' => 'truck-delivery', 'seller' => 'building-store'];
-$register = 'Vendeur/Inscription';
+$register = $portalBases['seller'] . 'Inscription';
 $pricing = 'Tarifs' . $languageQuery;
 $logo = 'Landing_Assets/img/valimex/wordmark-purple.png';
 $navigation = [
