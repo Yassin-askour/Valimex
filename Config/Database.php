@@ -20,17 +20,17 @@ function valimexDatabaseSettings(bool $localWebApplication = false): array
         }
     }
 
-    $value = static function (string $key, string $default) use ($runtimeConfig): string {
-        $configured = getenv($key);
-        return $configured === false ? ($runtimeConfig[$key] ?? $default) : $configured;
+    $value = static function (string $environmentKey, string $configKey, string $default) use ($runtimeConfig): string {
+        $configured = getenv($environmentKey);
+        return $configured === false ? ($runtimeConfig[$configKey] ?? $default) : $configured;
     };
 
     return [
-        'name' => $value('VALIMEX_DB_NAME', 'valimex'),
-        'host' => $value('VALIMEX_DB_HOST', 'localhost'),
-        'port' => $value('VALIMEX_DB_PORT', '3306'),
-        'user' => $value('VALIMEX_DB_USER', 'root'),
-        'password' => $value('VALIMEX_DB_PASSWORD', ''),
+        'name' => $value('VALIMEX_DB_NAME', 'name', 'valimex'),
+        'host' => $value('VALIMEX_DB_HOST', 'host', 'localhost'),
+        'port' => $value('VALIMEX_DB_PORT', 'port', '3306'),
+        'user' => $value('VALIMEX_DB_USER', 'user', 'root'),
+        'password' => $value('VALIMEX_DB_PASSWORD', 'password', ''),
     ];
 }
 
