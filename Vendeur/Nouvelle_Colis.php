@@ -4,7 +4,6 @@ require __DIR__ . '/operations/verify.php';
 require __DIR__ . '/includes/Parcel_Pricing.php';
 
 $cities = valimexCityCatalog($pdo);
-$deliveryZones = valimexDeliveryZones($pdo);
 $previous = $_SESSION['parcel_form'] ?? [];
 unset($_SESSION['parcel_form']);
 $old = $previous['old'] ?? [];
@@ -50,7 +49,7 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/parcel-entry.css?v=3">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/parcel-entry.css?v=4">
 </head>
 <body>
 <div class="layout-wrapper layout-content-navbar">
@@ -86,33 +85,27 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
                                                 value="<?= $e($old['client_phone'] ?? '') ?>" aria-invalid="<?= $invalid('client_phone') ?>" aria-describedby="client_phone-error">
                                             <?php $err('client_phone'); ?>
                                         </div>
-                                        <div>
-                                            <label for="recipient-zone">Zone de livraison</label>
-                                            <select class="form-select" id="recipient-zone" name="delivery_zone_id">
-                                                <option value="">Toutes les zones</option>
-                                                <?php foreach ($deliveryZones as $zone): ?>
-                                                    <option value="<?= $e($zone['id']) ?>" <?= (int) ($old['delivery_zone_id'] ?? 0) === (int) $zone['id'] ? 'selected' : '' ?>><?= $e($zone['name']) ?></option>
-                                                <?php endforeach; ?>
-                                            </select>
-                                        </div>
                                         <div class="parcel-city">
-                                            <label for="recipient-city" id="recipient-city-label">Ville <span class="parcel-required" aria-hidden="true">*</span></label>
-                                            <select class="form-select" id="recipient-city" name="client_ville" required aria-describedby="client_ville-error" aria-invalid="<?= $invalid('client_ville') ?>">
+                                            <label for="recipient-city" id="recipient-city-label">Ville de livraison <span class="parcel-required" aria-hidden="true">*</span></label>
+                                            <select class="form-select" id="recipient-city" name="client_ville" required aria-describedby="client_ville-error parcel-rate-note" aria-invalid="<?= $invalid('client_ville') ?>">
                                                 <option value="">Rechercher une ville</option>
                                                 <?php foreach ($cities as $city): ?>
-                                                    <option value="<?= $e($city['id']) ?>" data-zones="<?= $e(implode(' ', $city['delivery_zone_ids'])) ?>" data-tokens="<?= $e(implode(' ', $city['search_names'])) ?>" <?= $selectedCity === (int) $city['id'] ? 'selected' : '' ?>><?= $e($city['city_label']) ?></option>
+                                                    <option value="<?= $e($city['id']) ?>" data-tokens="<?= $e(implode(' ', $city['search_names'])) ?>" <?= $selectedCity === (int) $city['id'] ? 'selected' : '' ?>><?= $e($city['city_label']) ?></option>
                                                 <?php endforeach; ?>
                                             </select>
                                             <?php $err('client_ville'); ?>
                                         </div>
                                         <div class="parcel-fees" aria-live="polite" aria-atomic="true">
                                             <dl>
-                                                <div><dt>Frais de livraison</dt><dd data-rate="livraison">—</dd></div>
-                                                <div><dt>Frais de retour</dt><dd data-rate="annulation">—</dd></div>
-                                                <div><dt>Frais de refus</dt><dd data-rate="refus">—</dd></div>
-                                                <div><dt>Délai</dt><dd data-rate="delai">—</dd></div>
+                                                <?php foreach (['same' => 'Même zone', 'other' => 'Hors zone'] as $case => $label): ?>
+                                                    <div class="parcel-rate" data-rate-case="<?= $case ?>">
+                                                        <dt>Frais de livraison · <?= $label ?></dt>
+                                                        <dd><strong data-rate="<?= $case ?>">—</strong><span class="parcel-rate-applied" hidden>Tarif appliqué</span></dd>
+                                                    </div>
+                                                <?php endforeach; ?>
                                             </dl>
                                             <p id="parcel-rate-note">Sélectionnez une ville pour afficher ses tarifs.</p>
+                                            <button type="button" class="btn btn-sm parcel-secondary" id="parcel-rate-retry" hidden>Réessayer</button>
                                         </div>
                                         <div>
                                             <label for="recipient-district">Quartier</label>
@@ -224,9 +217,10 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
                                     <h2 id="options-heading">Options du colis</h2>
                                 </header>
                                 <div class="parcel-switches">
-                                    <?php foreach (['ouvrir' => 'Ouvrir', 'echange' => 'Échange', 'fragile' => 'Fragile', 'essayage' => 'Essayage'] as $field => $label): ?>
+                                    <?php foreach (['ouvrir' => ['Ouvrir', 'package'], 'echange' => ['Échange', 'arrows-exchange'],
+                                        'fragile' => ['Fragile', 'glass'], 'essayage' => ['Essayage', 'shirt']] as $field => [$label, $icon]): ?>
                                         <label class="parcel-switch">
-                                            <span><?= $e($label) ?></span>
+                                            <span><i class="ti ti-<?= $icon ?>" aria-hidden="true"></i><?= $e($label) ?></span>
                                             <input type="checkbox" name="<?= $field ?>" value="oui" role="switch" <?= ($old[$field] ?? in_array($field, ['ouvrir', 'essayage'], true)) ? 'checked' : '' ?>>
                                         </label>
                                     <?php endforeach; ?>
@@ -261,7 +255,7 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
 <script src="<?= Cdn_URL_ ?>assets/vendor/js/menu.js"></script>
 <script src="<?= Cdn_URL_ ?>assets/vendor/libs/select2/select2.js"></script>
 <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
-<script defer src="<?= Cdn_URL_ ?>assets/js/Nouvelle_Colis.js?v=7"></script>
+<script defer src="<?= Cdn_URL_ ?>assets/js/Nouvelle_Colis.js?v=8"></script>
 </body>
 </html>
 

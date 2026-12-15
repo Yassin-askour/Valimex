@@ -8,15 +8,12 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: private, no-store');
 
 if (isset($_GET['city'])) {
-    $city = filter_var($_GET['city'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    try {
-        $rate = $city ? valimexDeliveryRate($pdo, (int) $user_id, $city, false, valimexLocationId($_GET['zone'] ?? null)) : null;
-        if (!$rate) http_response_code(404);
-        echo json_encode(['rate' => $rate, 'message' => $rate ? null : 'Le tarif de cette ville est indisponible.'], JSON_INVALID_UTF8_SUBSTITUTE);
-    } catch (DomainException $error) {
+    $quote = sellerParcelPricing($pdo, (int) $user_id, valimexLocationId($_GET['city']));
+    if ($quote['rate'] === null) {
         http_response_code(422);
-        echo json_encode(['rate' => null, 'message' => $error->getMessage()], JSON_INVALID_UTF8_SUBSTITUTE);
     }
+    unset($quote['rate']);
+    echo json_encode($quote, JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
 

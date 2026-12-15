@@ -82,17 +82,24 @@ function valimexBulkCityCatalog(PDO $pdo): array
     ], valimexCityCatalog($pdo));
 }
 
-function valimexDeliveryCityZone(PDO $pdo, int $cityId, int $selectedZone = 0): array
+function valimexDeliveryCityMemberships(PDO $pdo, int $cityId, bool $lock = false): array
 {
-    $query = $pdo->prepare("SELECT z.id, COALESCE(z.delivery_source_name, z.name) AS name, z.statu FROM delivery_zone_cities d
-        JOIN zones z ON z.id = d.zone_id WHERE d.ville_id = ? ORDER BY z.id");
+    $lockClause = $lock ? ' LOCK IN SHARE MODE' : '';
+    $query = $pdo->prepare("SELECT z.id, COALESCE(z.delivery_source_name, z.name) AS name, z.name AS internal_name, z.statu FROM delivery_zone_cities d
+        JOIN zones z ON z.id = d.zone_id WHERE d.ville_id = ? ORDER BY z.id" . $lockClause);
     $query->execute([$cityId]);
     $memberships = $query->fetchAll(PDO::FETCH_ASSOC);
     if (!$memberships) {
-        $query = $pdo->prepare('SELECT z.id, z.name, z.statu FROM villes v JOIN zones z ON z.id = v.zones_id WHERE v.id = ?');
+        $query = $pdo->prepare('SELECT z.id, z.name, z.name AS internal_name, z.statu FROM villes v JOIN zones z ON z.id = v.zones_id WHERE v.id = ?' . $lockClause);
         $query->execute([$cityId]);
         $memberships = $query->fetchAll(PDO::FETCH_ASSOC);
     }
+    return $memberships;
+}
+
+function valimexDeliveryCityZone(PDO $pdo, int $cityId, int $selectedZone = 0): array
+{
+    $memberships = valimexDeliveryCityMemberships($pdo, $cityId);
     if (!$memberships && !$selectedZone) return ['id' => null, 'name' => null];
     $eligible = array_values(array_filter($memberships, static fn ($zone) => $zone['statu'] === 'Active'
         && (!$selectedZone || (int) $zone['id'] === $selectedZone)));

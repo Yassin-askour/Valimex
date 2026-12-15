@@ -19,7 +19,6 @@ $old = [
     'client_name' => $text('client_name'),
     'client_phone' => $text('client_phone'),
     'client_ville' => $text('client_ville'),
-    'delivery_zone_id' => $text('delivery_zone_id'),
     'client_quartier' => $text('client_quartier'),
     'client_adresse' => $text('client_adresse'),
     'title' => $mode === 'manual' ? $text('title') : '',
@@ -152,17 +151,11 @@ if ($errors) {
 
 try {
     $pdo->beginTransaction();
-    try {
-        $zoneId = valimexLocationId($old['delivery_zone_id']);
-        if (!$zoneId && $old['delivery_zone_id'] !== '') throw new DomainException('Sélectionnez une zone de livraison valide.');
-        $rate = valimexDeliveryRate($pdo, (int) $user_id, $cityId, true, $zoneId);
-    } catch (DomainException $error) {
+    $quote = sellerParcelPricing($pdo, (int) $user_id, $cityId);
+    $rate = $quote['rate'];
+    if ($rate === null) {
         $pdo->rollBack();
-        $fail(['client_ville' => $error->getMessage()]);
-    }
-    if (!$rate || in_array(null, [$rate['livraison'], $rate['annulation'], $rate['refus']], true)) {
-        $pdo->rollBack();
-        $fail(['client_ville' => 'Le tarif de cette ville est indisponible. Sélectionnez une autre ville.']);
+        $fail(['client_ville' => $quote['message']]);
     }
 
     $stock = [];

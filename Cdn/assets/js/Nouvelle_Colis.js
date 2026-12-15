@@ -4,10 +4,11 @@
 
     const get = id => document.getElementById(id);
     const city = get('recipient-city');
-    const zone = get('recipient-zone');
-    window.valimexFilterCities(city, zone);
     const quote = get('parcel-rate-note');
-    const rates = form.querySelectorAll('[data-rate]');
+    const retryRate = get('parcel-rate-retry');
+    const rateCards = form.querySelectorAll('[data-rate-case]');
+    const submit = form.querySelector('[type="submit"]');
+    const money = new Intl.NumberFormat('fr-MA', {maximumFractionDigits: 2});
     const stock = get('parcel-stock');
     const manual = get('parcel-manual');
     const inventory = get('parcel-stock-table');
@@ -25,6 +26,8 @@
     let page = 0;
     let nextCursor = null;
     let inventoryLoaded = false;
+    let rateReady = false;
+    let submitting = false;
 
     const cityPicker = window.jQuery?.fn.select2 ? window.jQuery(city).select2({width: '100%', placeholder: 'Rechercher une ville', matcher: window.valimexCityOption, language: {
         noResults: () => 'Aucune ville trouvée'
@@ -48,7 +51,7 @@
         const cityLabel = get('recipient-city-label');
         const combo = city.nextElementSibling.querySelector('[role="combobox"]');
         combo.setAttribute('aria-labelledby', cityLabel.id);
-        combo.setAttribute('aria-describedby', 'client_ville-error');
+        combo.setAttribute('aria-describedby', city.getAttribute('aria-describedby'));
         combo.setAttribute('aria-required', 'true');
         cityLabel.addEventListener('click', event => {
             event.preventDefault();
@@ -72,51 +75,56 @@
             combo.focus();
         });
     } else {
-        city.addEventListener('change', refreshRates);
+        city.addEventListener('change', () => {
+            fieldError('client_ville', '');
+            refreshRates();
+        });
     }
-    zone.addEventListener('change', () => {
-        window.valimexFilterCities(city, zone);
-        city.dispatchEvent(new Event('change', {bubbles: true}));
-    });
+
+    function updateSave() {
+        submit.disabled = submitting || (Boolean(city.value) && !rateReady);
+    }
+
+    function displayRates(fees, applied, message, unavailable = false) {
+        rateCards.forEach(card => {
+            const active = card.dataset.rateCase === applied;
+            const fee = fees?.[card.dataset.rateCase];
+            card.classList.toggle('is-applied', active);
+            card.querySelector('.parcel-rate-applied').hidden = !active;
+            card.querySelector('[data-rate]').textContent = fee != null ? money.format(fee) + ' DH'
+                : unavailable ? 'Indisponible' : '—';
+        });
+        quote.textContent = message;
+        quote.classList.toggle('is-unavailable', unavailable && !applied);
+        rateReady = Boolean(applied);
+        updateSave();
+    }
 
     async function refreshRates() {
         priceRequest?.abort();
         const controller = new AbortController();
         priceRequest = controller;
-        rates.forEach(element => { element.textContent = '—'; });
-        quote.textContent = city.value ? 'Vérification du tarif…' : 'Sélectionnez une ville pour afficher ses tarifs.';
+        retryRate.hidden = true;
+        displayRates(null, null, city.value ? 'Vérification des tarifs…' : 'Sélectionnez une ville pour afficher ses tarifs.');
         if (!city.value) return;
         try {
-            const query = new URLSearchParams({city: city.value, zone: zone.value});
+            const query = new URLSearchParams({city: city.value});
             const response = await fetch(form.dataset.options + '?' + query,
                 {signal: controller.signal, headers: {Accept: 'application/json'}});
-            const {rate, message} = await response.json();
+            const {fees, applied, message, personnalise} = await response.json();
             if (controller.signal.aborted) return;
-            if (!response.ok || !rate) {
-                rates.forEach(element => { element.textContent = 'Indisponible'; });
-                quote.textContent = message || 'Le tarif de cette ville est indisponible.';
+            if (!response.ok || !applied) {
+                displayRates(fees, null, message || 'Le tarif de cette ville est indisponible.', true);
                 return;
             }
-            const money = new Intl.NumberFormat('fr-MA', {maximumFractionDigits: 2});
-            rates.forEach(element => {
-                const name = element.dataset.rate;
-                if (name === 'delai') {
-                    element.textContent = rate.delai_min == null || rate.delai_max == null
-                        ? 'Indisponible' : (rate.delai_min === rate.delai_max ? rate.delai_min : `${rate.delai_min}–${rate.delai_max}`) + ' h';
-                } else {
-                    element.textContent = rate[name] == null ? 'Indisponible' : money.format(rate[name]) + ' DH';
-                }
-            });
-            quote.textContent = Number(rate.personnalise) ? 'Tarif de livraison personnalisé pour votre boutique.'
-                : rate.zones_id == null ? 'Tarif de la ville. Zone opérationnelle non affectée.'
-                : Number(rate.same_zone) ? 'Tarif pour un ramassage dans la même zone.'
-                    : rate.origin_id ? 'Tarif pour un ramassage dans une autre zone.' : 'Tarif hors zone appliqué faute de ville de ramassage renseignée.';
-        } catch (error) {
-            if (error.name === 'AbortError') return;
-            rates.forEach(element => { element.textContent = 'Indisponible'; });
-            quote.textContent = 'Le tarif n’a pas pu être chargé.';
+            displayRates(fees, applied, personnalise ? 'Tarif de livraison personnalisé pour votre boutique.' : '', true);
+        } catch {
+            if (controller.signal.aborted) return;
+            displayRates(null, null, 'Les tarifs n’ont pas pu être chargés.', true);
+            retryRate.hidden = false;
         }
     }
+    retryRate.addEventListener('click', refreshRates);
 
     function create(tag, value, className) {
         const element = document.createElement(tag);
@@ -308,9 +316,9 @@
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
-        const submit = form.querySelector('[type="submit"]');
-        if (submit.disabled) return;
-        submit.disabled = true;
+        if (submitting || !rateReady) return;
+        submitting = true;
+        updateSave();
         form.setAttribute('aria-busy', 'true');
         try {
             const response = await fetch(form.action, {method: 'POST', headers: {Accept: 'application/json'}, body: new FormData(form)});
@@ -326,6 +334,7 @@
             form.querySelectorAll('[data-error]').forEach(node => fieldError(node.dataset.error, ''));
             const errors = result.errors || {form: 'Le colis n’a pas pu être enregistré. Réessayez.'};
             Object.entries(errors).forEach(([name, message]) => fieldError(name, message));
+            if (errors.client_ville) refreshRates();
             errorBanner.textContent = errors.form || 'Vérifiez les champs indiqués pour enregistrer le colis.';
             errorBanner.hidden = false;
             errorBanner.focus();
@@ -334,7 +343,8 @@
             errorBanner.hidden = false;
             errorBanner.focus();
         } finally {
-            submit.disabled = false;
+            submitting = false;
+            updateSave();
             form.removeAttribute('aria-busy');
         }
     });
