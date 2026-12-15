@@ -15,12 +15,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST
     $new_zones_id = $zoneSelection === '' ? null : valimexLocationId($zoneSelection);
     $name = valimexPostText('name');
     $reference = valimexPostText('reference');
-    $tariffState = valimexPostText('tariff_state');
-    
     $integer = static fn ($field) => filter_var(valimexPostText($field), FILTER_VALIDATE_INT,
         ['options' => ['min_range' => 0, 'max_range' => 2147483647]]);
-    $frais_livraison_m = $integer('frais_livraison_m');
-    $frais_livraison_a = $integer('frais_livraison_a');
+    if (!is_string($_POST['frais_livraison_m'] ?? null) || !is_string($_POST['frais_livraison_a'] ?? null)) {
+        message('Rechargez la liste des villes avant de modifier les deux tarifs.', $Prev_Page, 'error');
+    }
+    $frais_livraison_m = valimexPostText('frais_livraison_m') === '' ? null : $integer('frais_livraison_m');
+    $frais_livraison_a = valimexPostText('frais_livraison_a') === '' ? null : $integer('frais_livraison_a');
     $frais_retour_m = $integer('frais_retour_m');
     $frais_retour_a = $integer('frais_retour_a');
     
@@ -30,11 +31,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST
     $code_envoie = valimexPostText('code_envoie');
     $code_retour = valimexPostText('code_retour');
     $statu = valimexPostText('statu');
-    if (!$tariffState || $tariffState === 'configured') {
-        if (in_array(false, [$frais_livraison_m, $frais_livraison_a, $frais_retour_m, $frais_retour_a, $delai_min, $delai_max], true)
-            || $delai_min > $delai_max) {
-            message('Indiquez des frais positifs ou nuls et un délai maximum supérieur ou égal au minimum.', $Prev_Page, 'error');
-        }
+    if (in_array(false, [$frais_livraison_m, $frais_livraison_a, $frais_retour_m, $frais_retour_a, $delai_min, $delai_max], true)
+        || $delai_min > $delai_max) {
+        message('Indiquez des frais positifs ou nuls et un délai maximum supérieur ou égal au minimum.', $Prev_Page, 'error');
     }
 
     if ($ville_id > 0 && $new_zones_id !== 0 && !empty($name)) {
@@ -49,9 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST
             if (!$city) {
                 throw new DomainException('Ville introuvable.');
             }
-            $tariffState = $tariffState ?: $city['tariff_state'];
-            if (!in_array($tariffState, ['configured', 'missing', 'review'], true)) {
-                throw new DomainException('Statut de tarif invalide.');
+            $states = [];
+            foreach (['same' => $frais_livraison_m, 'other' => $frais_livraison_a] as $case => $fee) {
+                $states[$case] = $fee !== null ? 'configured'
+                    : (valimexCityDeliveryState($city, $case) === 'review' ? 'review' : 'missing');
             }
             $taken = $pdo->prepare('SELECT 1 FROM villes WHERE reference = ? AND id <> ?');
             $taken->execute([$reference, $ville_id]);
@@ -105,7 +105,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST
                         zones_id = :zones_id,
                         zones_name = :zones_name,
                         reference = :reference,
-                        tariff_state = :tariff_state,
+                        tariff_same_state = :same_state,
+                        tariff_other_state = :other_state,
                         frais_livraison_m = :f_liv_m,
                         frais_livraison_a = :f_liv_a,
                         frais_retour_m = :f_ret_m,
@@ -123,13 +124,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST
                 ':zones_id' => $new_zones_id,
                 ':zones_name' => $new_zones_name,
                 ':reference' => $reference,
-                ':tariff_state' => $tariffState,
-                ':f_liv_m' => $tariffState === 'configured' ? $frais_livraison_m : $city['frais_livraison_m'],
-                ':f_liv_a' => $tariffState === 'configured' ? $frais_livraison_a : $city['frais_livraison_a'],
-                ':f_ret_m' => $tariffState === 'configured' ? $frais_retour_m : $city['frais_retour_m'],
-                ':f_ret_a' => $tariffState === 'configured' ? $frais_retour_a : $city['frais_retour_a'],
-                ':d_min' => $tariffState === 'configured' ? $delai_min : $city['delai_min'],
-                ':d_max' => $tariffState === 'configured' ? $delai_max : $city['delai_max'],
+                ':same_state' => $states['same'],
+                ':other_state' => $states['other'],
+                ':f_liv_m' => $frais_livraison_m ?? $city['frais_livraison_m'],
+                ':f_liv_a' => $frais_livraison_a ?? $city['frais_livraison_a'],
+                ':f_ret_m' => $frais_retour_m,
+                ':f_ret_a' => $frais_retour_a,
+                ':d_min' => $delai_min,
+                ':d_max' => $delai_max,
                 ':c_envoie' => !empty($code_envoie) ? $code_envoie : NULL,
                 ':c_retour' => $code_retour,
                 ':statu' => $statu,

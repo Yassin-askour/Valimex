@@ -35,9 +35,9 @@ window.valimexFindCity = (cities, name) => {
 
 window.valimexBulkRatePreview = (input, same, other) => {
     bootstrap.Tooltip.getInstance(input)?.dispose();
-    const configured = same != null && other != null;
-    input.value = configured ? `${same} DH / ${other} DH` : 'Tarif indisponible';
-    input.title = configured ? `Même zone ${same} DH · Autre zone ${other} DH` : input.value;
+    const fee = value => value == null ? 'Indisponible' : `${value} DH`;
+    input.value = same == null && other == null ? 'Tarif indisponible' : `${fee(same)} / ${fee(other)}`;
+    input.title = `Même ville · ${fee(same)} / Autre ville · ${fee(other)}`;
     new bootstrap.Tooltip(input, {placement: 'top', customClass: 'custom-tooltip-purple', html: false});
 };
 
@@ -73,8 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const money = new Intl.NumberFormat('fr-MA', {maximumFractionDigits: 2});
         let pending;
         const display = data => {
-            const pair = (a, b) => a == null || b == null ? '—'
-                : (Number(a) === Number(b) ? money.format(a) : `${money.format(a)} / ${money.format(b)}`) + ' DH';
+            const amount = value => value == null || value === '' ? '—' : money.format(value);
+            const pair = (a, b) => {
+                const first = amount(a), second = amount(b);
+                return first === second ? (first === '—' ? first : first + ' DH') : `${first} / ${second} DH`;
+            };
             document.getElementById('frais_livraison').textContent = pair(data.livraisonM, data.livraisonA);
             document.getElementById('frais_annulation').textContent = pair(data.annulationM, data.annulationA);
             document.getElementById('frais_refus').textContent = pair(data.refusM, data.refusA);

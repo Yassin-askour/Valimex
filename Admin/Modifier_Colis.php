@@ -47,7 +47,8 @@ $selected_vendeur_value = $Colis['vendeur_id'] . '|' . $Colis['vendeur_name'] . 
 // Trouver la ville correspondante pour les frais
 $selected_ville = null;
 foreach ($Villes as $Ville) {
-    if ($Ville['id'] == $Colis['ville_livraison_id'] && $Ville['tariff_state'] === 'configured') {
+    if ($Ville['id'] == $Colis['ville_livraison_id']
+        && (valimexCityDeliveryFee($Ville, 'same') !== null || valimexCityDeliveryFee($Ville, 'other') !== null)) {
         $selected_ville = $Ville;
         break;
     }
@@ -196,7 +197,7 @@ foreach ($Villes as $Ville) {
                                                                     <div class="badge rounded bg-label-success me-4 p-2"><i class="ti ti-currency-dollar ti-lg"></i></div>
                                                                     <div class="card-info">
                                                                         <h5 class="mb-0" id="frais_livraison">
-                                                                            <?= $selected_ville ? $selected_ville['frais_livraison_m'] . ' / ' . $selected_ville['frais_livraison_a'] : '--' ?>
+                                                                            <?= $selected_ville ? (valimexCityDeliveryFee($selected_ville, 'same') ?? '—') . ' / ' . (valimexCityDeliveryFee($selected_ville, 'other') ?? '—') : '—' ?>
                                                                         </h5>
                                                                         <small>Frais de livraison</small>
                                                                     </div>
@@ -343,15 +344,17 @@ foreach ($Villes as $Ville) {
                                                         <label for="Select_Ville" class="form-label fw-semibold">Ville de livraison *</label>
                                                         <select id="Select_Ville" data-city-rate-preview name="client_ville" class="selectpicker w-100" data-style="btn-default" data-hide-disabled="true" data-live-search="true" data-live-search-normalize="true" required autocomplete="new-password">
                                                             <option value="">Sélectionnez Ville</option>
-                                                            <?php foreach ($Villes as $Ville): 
+                                                            <?php foreach ($Villes as $Ville):
                                                                 $selected = ($Ville['id'] == $Colis['ville_livraison_id']) ? 'selected' : '';
+                                                                $sameFee = valimexCityDeliveryFee($Ville, 'same');
+                                                                $otherFee = valimexCityDeliveryFee($Ville, 'other');
                                                             ?>
                                                                 <option data-tokens="<?= parcelText(implode(' ', $Ville['search_names'])) ?>" value="<?= (int) $Ville['id'] ?>"
                                                                     data-zones="<?= parcelText(implode(' ', $Ville['delivery_zone_ids'])) ?>"
                                                                     <?= $selected ?>
-                                                                    <?php if ($Ville['tariff_state'] === 'configured'): ?>
-                                                                    data-livraison-m="<?= $Ville["frais_livraison_m"] ?>"
-                                                                    data-livraison-a="<?= $Ville["frais_livraison_a"] ?>"
+                                                                    data-livraison-m="<?= $sameFee ?>"
+                                                                    data-livraison-a="<?= $otherFee ?>"
+                                                                    <?php if ($sameFee !== null || $otherFee !== null): ?>
                                                                     data-annulation-m="<?= $Ville["frais_retour_m"] ?>"
                                                                     data-annulation-a="<?= $Ville["frais_retour_a"] ?>"
                                                                     data-refus-m="<?= $Ville["frais_refus_m"] ?>"

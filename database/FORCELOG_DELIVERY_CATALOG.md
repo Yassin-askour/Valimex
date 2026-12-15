@@ -2,7 +2,30 @@
 
 The local XAMPP catalog was built from the supplied zone HTML and the complete ForceLog tariff table. The tariff snapshot matched all 387 source rows when checked on 13 December 2026. [ForceLog tariff table](https://forcelog.ma/tarifs-colis/)
 
-## Live catalog
+## City-based delivery pricing
+
+The supplied replacement tariff list matches all 387 rows in `forcelog-tariffs.tsv`. Apply `024_city_tariff_availability.sql` through the migration runner, then execute [the catalog import](import-city-zone-and-other-tariffs.sql) in the same database. For a fresh catalog, run the original tariff and delivery-membership imports before this catalog import. Git deployment publishes the application files separately from the database changes.
+
+The catalog import fills a missing operational assignment when a city has exactly one active, source-backed delivery membership and no conflicting hub assignment. Existing operational assignments retain their current zone. This includes Had Soualem and Sidi Rahal, whose source delivery memberships indicate El Jadida. The import updates the zone summaries from the saved operational assignments.
+
+The import applies the supplied amount to **Autre ville** for 359 matched cities. It retains the configured **Même ville** amount and the existing return, refusal and delivery-estimate data. The two delivery tariffs can be configured independently. A confirmed zero is valid. The quote and save compare the resolved pickup and delivery city IDs. The saved operational and delivery zones serve routing. The catalog import only edits cities and zone summaries.
+
+| Active XAMPP catalog after import | Cities |
+| --- | ---: |
+| Operational zone assigned | 640 |
+| Assignments filled by this import | 630 |
+| Operational zone still missing | 23 |
+| Configured Même ville tariffs | 360 |
+| Exact Autre ville tariffs imported | 359 |
+| Configured Autre ville tariffs including the local rate | 360 |
+| Missing tariffs per case | 290 |
+| Tariffs under review per case | 13 |
+
+Twenty-two cities lack an active delivery membership and an operational assignment. Ain Dorij has active memberships in Tetouan and Ouazzane and needs an operational assignment. The [Admin review list](city-zone-tariff-review.tsv) identifies each unresolved city by ID and reference and gives the status of each tariff. Thirteen source rows are held because of conflicting rates or ambiguous localities. See the reference decisions below for the reason by locality.
+
+The import can be rerun. Existing explicit Admin tariff edits are retained. Regenerate the SQL with `php database/build-city-tariff-import.php` after reviewing any source changes.
+
+## Baseline delivery catalog
 
 | Item | Result |
 | --- | ---: |

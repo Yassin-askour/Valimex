@@ -151,7 +151,7 @@ if ($errors) {
 
 try {
     $pdo->beginTransaction();
-    $quote = sellerParcelPricing($pdo, (int) $user_id, $cityId);
+    $quote = valimexCityDeliveryQuote($pdo, (int) $user_id, $cityId, true);
     $rate = $quote['rate'];
     if ($rate === null) {
         $pdo->rollBack();

@@ -77,8 +77,8 @@ function valimexBulkCityCatalog(PDO $pdo): array
     return array_map(static fn ($city) => [
         'ville_name' => $city['name'],
         'aliases' => $city['search_names'],
-        'frais_livraison_m' => $city['tariff_state'] === 'configured' ? $city['frais_livraison_m'] : null,
-        'frais_livraison_a' => $city['tariff_state'] === 'configured' ? $city['frais_livraison_a'] : null,
+        'frais_livraison_m' => valimexCityDeliveryFee($city, 'same'),
+        'frais_livraison_a' => valimexCityDeliveryFee($city, 'other'),
     ], valimexCityCatalog($pdo));
 }
 
@@ -97,9 +97,9 @@ function valimexDeliveryCityMemberships(PDO $pdo, int $cityId, bool $lock = fals
     return $memberships;
 }
 
-function valimexDeliveryCityZone(PDO $pdo, int $cityId, int $selectedZone = 0): array
+function valimexDeliveryCityZone(PDO $pdo, int $cityId, int $selectedZone = 0, bool $lock = false): array
 {
-    $memberships = valimexDeliveryCityMemberships($pdo, $cityId);
+    $memberships = valimexDeliveryCityMemberships($pdo, $cityId, $lock);
     if (!$memberships && !$selectedZone) return ['id' => null, 'name' => null];
     $eligible = array_values(array_filter($memberships, static fn ($zone) => $zone['statu'] === 'Active'
         && (!$selectedZone || (int) $zone['id'] === $selectedZone)));
@@ -111,32 +111,105 @@ function valimexDeliveryCityZone(PDO $pdo, int $cityId, int $selectedZone = 0): 
 
 function valimexDeliveryRate(PDO $pdo, int $sellerId, int $cityId, bool $lock = false, int $selectedZone = 0, int $pickupCity = 0): ?array
 {
-    $zone = valimexDeliveryCityZone($pdo, $cityId, $selectedZone);
-    $stmt = $pdo->prepare("SELECT city.id, city.name, city.reference, dest.zone_id AS zones_id, dest.zone_name AS zones_name,
-        origin.id AS origin_id, origin.network_zone AS origin_zone,
-        (origin.network_zone = dest.zone_id) AS same_zone,
-        CASE WHEN s.frais_livraison_defaut > 0 THEN s.frais_livraison_defaut
-             WHEN origin.network_zone = dest.zone_id THEN city.frais_livraison_m
-             ELSE city.frais_livraison_a END AS livraison,
-        IF(origin.network_zone = dest.zone_id, city.frais_retour_m, city.frais_retour_a) AS annulation,
-        IF(origin.network_zone = dest.zone_id, city.frais_refus_m, city.frais_refus_a) AS refus,
-        city.delai_min, city.delai_max, (s.frais_livraison_defaut > 0) AS personnalise
-        FROM villes city JOIN vendeurs s ON s.id = ?
-        CROSS JOIN (SELECT ? AS zone_id, ? AS zone_name) dest
-        LEFT JOIN (SELECT v.id, COALESCE(v.zones_id,
-            (SELECT MIN(d.zone_id) FROM delivery_zone_cities d JOIN zones z ON z.id = d.zone_id AND z.statu = 'Active'
-                WHERE d.ville_id = v.id HAVING COUNT(*) = 1)) AS network_zone FROM villes v) origin ON origin.id = COALESCE(NULLIF(?, 0), (
-            SELECT MIN(v.id) FROM villes v
-            WHERE CASE WHEN s.ville_ramassage REGEXP '^[0-9]+$' THEN v.id = CAST(s.ville_ramassage AS UNSIGNED)
-                ELSE v.name = s.ville_ramassage COLLATE utf8mb4_unicode_ci OR EXISTS (
-                    SELECT 1 FROM ville_aliases a WHERE a.ville_id = v.id
-                        AND a.alias COLLATE utf8mb4_unicode_ci = s.ville_ramassage
-                ) END
-            HAVING COUNT(*) = 1
-        ))
-        WHERE city.id = ? AND city.statu = 'Active' AND city.tariff_state = 'configured'" . ($lock ? ' LOCK IN SHARE MODE' : ''));
-    $stmt->execute([$sellerId, $zone['id'], $zone['name'], $pickupCity, $cityId]);
-    return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    return valimexCityDeliveryQuote($pdo, $sellerId, $cityId, $lock, $selectedZone, $pickupCity)['rate'];
+}
+
+function valimexCityDeliveryState(array $city, string $case): string
+{
+    return $city['tariff_' . $case . '_state'] ?? $city['tariff_state'];
+}
+
+function valimexCityDeliveryFee(array $city, string $case): ?int
+{
+    $fee = $city[$case === 'same' ? 'frais_livraison_m' : 'frais_livraison_a'];
+    return valimexCityDeliveryState($city, $case) === 'configured' && $fee !== null && $fee >= 0 ? (int) $fee : null;
+}
+
+function valimexAutomaticCityDeliveryZone(PDO $pdo, array $city, bool $lock, string $preferred = ''): ?array
+{
+    $zones = array_values(array_filter(valimexDeliveryCityMemberships($pdo, (int) $city['id'], $lock),
+        static fn (array $zone): bool => $zone['statu'] === 'Active'));
+    if (count($zones) <= 1) return $zones[0] ?? null;
+
+    if ($preferred !== '') {
+        $key = valimexCityKey($preferred);
+        $matches = array_values(array_filter($zones, static fn (array $zone): bool => in_array($key,
+            [(string) $zone['id'], valimexCityKey($zone['name']), valimexCityKey($zone['internal_name'])], true)));
+        if (count($matches) === 1) return $matches[0];
+    }
+    foreach ($zones as $zone) {
+        if ((int) $city['zones_id'] === (int) $zone['id']) return $zone;
+    }
+    return null;
+}
+
+function valimexPickupCity(PDO $pdo, string $selection, bool $lock): ?array
+{
+    if ($selection === '') return null;
+    $lockClause = $lock ? ' LOCK IN SHARE MODE' : '';
+    if ($id = valimexLocationId($selection)) {
+        $stmt = $pdo->prepare("SELECT id, zones_id FROM villes WHERE id = ? AND statu = 'Active'" . $lockClause);
+        $stmt->execute([$id]);
+    } else {
+        $stmt = $pdo->prepare("SELECT v.id, v.zones_id FROM villes v WHERE v.statu = 'Active'
+            AND (v.name = ? OR v.reference = ? OR EXISTS (
+                SELECT 1 FROM ville_aliases a WHERE a.ville_id = v.id AND a.alias = ?
+            )) LIMIT 2" . $lockClause);
+        $stmt->execute([$selection, $selection, $selection]);
+    }
+    $matches = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    return count($matches) === 1 ? $matches[0] : null;
+}
+
+function valimexCityDeliveryQuote(PDO $pdo, int $sellerId, int $cityId, bool $lock = false, int $selectedZone = 0, int $pickupCity = 0): array
+{
+    $quote = ['fees' => ['same' => null, 'other' => null], 'applied' => null, 'personnalise' => false, 'rate' => null, 'message' => null];
+    $stmt = $pdo->prepare("SELECT c.*, s.frais_livraison_defaut, s.ville_ramassage, s.zone_ramassage
+        FROM villes c JOIN vendeurs s ON s.id = ? WHERE c.id = ? AND c.statu = 'Active'" . ($lock ? ' LOCK IN SHARE MODE' : ''));
+    $stmt->execute([$sellerId, $cityId]);
+    $city = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$city) {
+        $quote['message'] = 'Sélectionnez une ville de livraison active.';
+        return $quote;
+    }
+
+    $override = $city['frais_livraison_defaut'] > 0 ? $city['frais_livraison_defaut'] : null;
+    foreach (['same', 'other'] as $case) {
+        if (($fee = valimexCityDeliveryFee($city, $case)) !== null) $quote['fees'][$case] = $override ?? $fee;
+    }
+
+    $pickup = valimexPickupCity($pdo, $pickupCity ? (string) $pickupCity : trim((string) $city['ville_ramassage']), $lock);
+    if (!$pickup) {
+        $quote['message'] = 'La ville de ramassage doit être renseignée ou confirmée avant de calculer le tarif.';
+        return $quote;
+    }
+    $sameCity = (int) $pickup['id'] === (int) $city['id'];
+    $case = $sameCity ? 'same' : 'other';
+    if ($quote['fees'][$case] === null) {
+        $label = $sameCity ? 'Même ville' : 'Autre ville';
+        $quote['message'] = valimexCityDeliveryState($city, $case) === 'review'
+            ? "Le tarif « $label » doit être vérifié par l’administration."
+            : "Le tarif « $label » doit être configuré par l’administration.";
+        return $quote;
+    }
+
+    $destination = $selectedZone ? valimexDeliveryCityZone($pdo, $cityId, $selectedZone, $lock)
+        : valimexAutomaticCityDeliveryZone($pdo, $city, $lock);
+    $origin = valimexAutomaticCityDeliveryZone($pdo, $pickup, $lock, $pickupCity ? '' : trim((string) $city['zone_ramassage']));
+    $sameZone = $origin && $destination && (int) $origin['id'] === (int) $destination['id'];
+    // Return and refusal keep their existing zone-based selection.
+    $suffix = $sameZone ? 'm' : 'a';
+    $quote['applied'] = $case;
+    $quote['personnalise'] = $override !== null;
+    $quote['rate'] = [
+        'id' => $city['id'], 'name' => $city['name'], 'reference' => $city['reference'],
+        'zones_id' => $destination['id'] ?? null, 'zones_name' => $destination['name'] ?? null,
+        'origin_id' => $pickup['id'], 'origin_zone' => $origin['id'] ?? null,
+        'same_city' => $sameCity, 'same_zone' => $sameZone, 'livraison' => $quote['fees'][$case],
+        'annulation' => $city['frais_retour_' . $suffix], 'refus' => $city['frais_refus_' . $suffix],
+        'delai_min' => $city['delai_min'], 'delai_max' => $city['delai_max'], 'personnalise' => $quote['personnalise'],
+    ];
+    return $quote;
 }
 
 function valimexRequireDeliveryCity(PDO $pdo, int $cityId): array

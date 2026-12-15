@@ -86,9 +86,10 @@ function getZoneStyle($id){
                                                         <tr>
                                                             <th>Référence</th>
                                                             <th>Ville</th>
-                                                            <th>Zones de livraison</th>
+                                                            <th>Zone de livraison</th>
                                                             <th>Zone opérationnelle</th>
-                                                            <th>Frais Livraison (M/A)</th>
+                                                            <th>Tarif même ville</th>
+                                                            <th>Tarif autre ville</th>
                                                             <th>Frais Retour (M/A)</th>
                                                             <th>Délai</th>
                                                             <th>Statut</th>
@@ -96,7 +97,9 @@ function getZoneStyle($id){
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <?php foreach ($villes as $ville): ?>
+                                                        <?php foreach ($villes as $ville):
+                                                            $sameFee = valimexCityDeliveryFee($ville, 'same');
+                                                            $otherFee = valimexCityDeliveryFee($ville, 'other'); ?>
                                                             <tr>
                                                                 <td><span class="fw-medium"><?= htmlspecialchars($ville['reference']) ?></span></td>
                                                                 <td data-search="<?= parcelText(valimexCityKey(implode(' ', [$ville['name'], ...$ville['search_names']]))) ?>"><strong><?= htmlspecialchars($ville['name']) ?></strong></td>
@@ -106,12 +109,18 @@ function getZoneStyle($id){
                                                                         <?= htmlspecialchars($ville['zone_name'] ?? 'Non affectée') ?>
                                                                     </span>
                                                                 </td>
-                                                                <?php if ($ville['tariff_state'] === 'configured'): ?>
-                                                                    <td><?= (int) $ville['frais_livraison_m'] ?> / <?= (int) $ville['frais_livraison_a'] ?> DH</td>
+                                                                <?php foreach (['same' => $sameFee, 'other' => $otherFee] as $case => $fee): ?>
+                                                                    <td data-order="<?= $fee ?? -1 ?>">
+                                                                        <?php if ($fee !== null): ?><?= $fee ?> DH
+                                                                        <?php elseif (valimexCityDeliveryState($ville, $case) === 'review'): ?>
+                                                                            <span class="badge bg-label-warning">Tarif à vérifier</span>
+                                                                        <?php else: ?><span class="badge bg-label-secondary">Tarif manquant</span><?php endif; ?>
+                                                                    </td>
+                                                                <?php endforeach; ?>
+                                                                <?php if ($sameFee !== null || $otherFee !== null): ?>
                                                                     <td><?= (int) $ville['frais_retour_m'] ?> / <?= (int) $ville['frais_retour_a'] ?> DH</td>
                                                                     <td><?= (int) $ville['delai_min'] ?>–<?= (int) $ville['delai_max'] ?> h</td>
                                                                 <?php else: ?>
-                                                                    <td><?= $ville['tariff_state'] === 'review' ? 'Tarif à vérifier' : 'Tarif manquant' ?></td>
                                                                     <td>—</td><td>—</td>
                                                                 <?php endif; ?>
                                                                 <td>
@@ -132,9 +141,8 @@ function getZoneStyle($id){
                                                                                 data-name="<?= htmlspecialchars($ville['name']) ?>"
                                                                                 data-zones_id="<?= $ville['zones_id'] ?>"
                                                                                 data-reference="<?= htmlspecialchars($ville['reference']) ?>"
-                                                                                data-tariff_state="<?= parcelText($ville['tariff_state']) ?>"
-                                                                                data-frais_livraison_m="<?= $ville['frais_livraison_m'] ?>"
-                                                                                data-frais_livraison_a="<?= $ville['frais_livraison_a'] ?>"
+                                                                                data-frais_livraison_m="<?= $sameFee ?>"
+                                                                                data-frais_livraison_a="<?= $otherFee ?>"
                                                                                 data-frais_retour_m="<?= $ville['frais_retour_m'] ?>"
                                                                                 data-frais_retour_a="<?= $ville['frais_retour_a'] ?>"
                                                                                 data-delai_min="<?= $ville['delai_min'] ?>"
@@ -211,30 +219,23 @@ function getZoneStyle($id){
                                                         </div>
                                                     </div>
 
-                                                    <div class="col-12 mb-4">
-                                                        <label class="form-label" for="edit_tariff_state">Disponibilité du tarif</label>
-                                                        <select id="edit_tariff_state" name="tariff_state" class="form-select">
-                                                            <option value="configured">Configuré</option>
-                                                            <option value="missing">Manquant</option>
-                                                            <option value="review">À vérifier</option>
-                                                        </select>
-                                                    </div>
                                                     <div class="col-12">
                                                         <h6 class="text-muted">Frais de livraison</h6>
+                                                        <p class="form-text" id="edit-fees-help">Laissez le champ vide si le tarif est indisponible. Saisissez 0 pour un tarif gratuit.</p>
                                                     </div>
 
                                                     <div class="col-12 col-md-6 mb-4">
                                                         <label class="form-label" for="edit_delivery_same">Même ville</label>
                                                         <div class="input-group input-group-merge">
                                                             <span class="input-group-text"><i class="ti ti-truck"></i></span>
-                                                            <input type="number" id="edit_delivery_same" name="frais_livraison_m" class="form-control" min="0" required />
+                                                            <input type="number" id="edit_delivery_same" name="frais_livraison_m" class="form-control" min="0" aria-describedby="edit-fees-help" />
                                                         </div>
                                                     </div>
                                                     <div class="col-12 col-md-6 mb-4">
                                                         <label class="form-label" for="edit_delivery_other">Autre ville</label>
                                                         <div class="input-group input-group-merge">
                                                             <span class="input-group-text"><i class="ti ti-truck-delivery"></i></span>
-                                                            <input type="number" id="edit_delivery_other" name="frais_livraison_a" class="form-control" min="0" required />
+                                                            <input type="number" id="edit_delivery_other" name="frais_livraison_a" class="form-control" min="0" aria-describedby="edit-fees-help" />
                                                         </div>
                                                     </div>
 
@@ -394,11 +395,6 @@ function getZoneStyle($id){
             // --- JS dyal les Modals VILLES ---
 
             // 2. Remplir Modal Modifier
-            const tariffFields = $('#edit_delivery_same, #edit_delivery_other, #edit_return_same, #edit_return_other, #edit_delay_min, #edit_delay_max');
-            $('#edit_tariff_state').on('change', function () {
-                const configured = this.value === 'configured';
-                tariffFields.prop('disabled', !configured).prop('required', configured);
-            });
             $(document).on('click', '.edit-ville-btn', function() {
                 $('#edit_ville_id').val($(this).data('id'));
                 $('#edit_name').val($(this).data('name'));
@@ -414,9 +410,6 @@ function getZoneStyle($id){
                 $('#edit_return_other').val($(this).data('frais_retour_a'));
                 $('#edit_delay_min').val($(this).data('delai_min'));
                 $('#edit_delay_max').val($(this).data('delai_max'));
-                const tariffState = $(this).data('tariff_state');
-                if (tariffState === 'missing') tariffFields.val('');
-                $('#edit_tariff_state').val(tariffState).trigger('change');
                 $('#edit_code_envoi').val($(this).data('code_envoie'));
                 $('#edit_code_retour').val($(this).data('code_retour'));
                 $('#edit_statu').val($(this).data('statu'));

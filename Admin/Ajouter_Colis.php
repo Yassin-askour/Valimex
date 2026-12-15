@@ -261,13 +261,15 @@ $Vendeurs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                         <label for="Select_Ville" class="form-label">Ville *</label>
                                                         <select id="Select_Ville" data-city-rate-preview data-quote-seller="Select_Vendeur" aria-describedby="delivery-rate-message" name="client_ville" class="selectpicker w-100" data-style="btn-default" data-hide-disabled="true" data-live-search="true" data-live-search-normalize="true" required autocomplete="new-password">
                                                             <option value="">Sélectionnez Ville</option>
-                                                            <?php foreach ($Villes as $Ville): ?>
+                                                            <?php foreach ($Villes as $Ville):
+                                                                $sameFee = valimexCityDeliveryFee($Ville, 'same');
+                                                                $otherFee = valimexCityDeliveryFee($Ville, 'other'); ?>
                                                                 <option data-tokens="<?= parcelText(implode(' ', $Ville['search_names'])) ?>"
                                                                     data-zones="<?= parcelText(implode(' ', $Ville['delivery_zone_ids'])) ?>"
                                                                     value="<?= (int) $Ville['id'] ?>"
-                                                                    <?php if ($Ville['tariff_state'] === 'configured'): ?>
-                                                                    data-livraison-m="<?= $Ville["frais_livraison_m"] ?>"
-                                                                    data-livraison-a="<?= $Ville["frais_livraison_a"] ?>"
+                                                                    data-livraison-m="<?= $sameFee ?>"
+                                                                    data-livraison-a="<?= $otherFee ?>"
+                                                                    <?php if ($sameFee !== null || $otherFee !== null): ?>
                                                                     data-annulation-m="<?= $Ville["frais_retour_m"] ?>"
                                                                     data-annulation-a="<?= $Ville["frais_retour_a"] ?>"
                                                                     data-refus-m="<?= $Ville["frais_refus_m"] ?>"

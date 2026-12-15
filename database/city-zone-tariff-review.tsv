@@ -1,0 +1,326 @@
+"City ID"	Reference	City	"Active delivery zones"	"Operational zone"	"Operational review"	"Same-city state"	"Other-city state"
+1124	ADZ	Adouz	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+897	GDZ	Agdz	"Ouarzazat Zone"	"Ouarzazat Zone"		review	review
+815	GHL	Aghallal			"No active source membership"	configured	configured
+864	GHM	Aghmat	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1156	AGL	Aglou	"TIZNIT ZONE"	"TIZNIT ZONE"		missing	missing
+899	AGM	Agouim	"Ouarzazat Zone"	"Ouarzazat Zone"		missing	missing
+699	NCH	"Ain Aicha"			"No active source membership"	configured	configured
+677	NDJ	"Ain Dorij"	"Ouazzane Zone | Tetouan Zone"		"Multiple active delivery zones; choose the operational zone"	configured	configured
+1071	NJH	"Ain Johra"	"Meknes Zone"	"Meknes Zone"		missing	missing
+1072	NKR	"Ain Karma"	"Meknes Zone"	"Meknes Zone"		missing	missing
+698	NMN	"Ain Mediouna"			"No active source membership"	configured	configured
+1132	AMM	"Ain Mediour - Mechraa Al Ain"	"AGADIR ZONE 2"	"AGADIR ZONE 2"		missing	missing
+886	NSF	"Aïn Sfa"	"Oujda Zone"	"Oujda Zone"		missing	missing
+919	TKZ	"Ait Akzaz"	"berchid zone"	"berchid zone"		missing	missing
+1125	ATL	"Ait Ali"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1152	TBH	"Ait Baha"	"CHTOUKA AIT BAHA ZONE"	"CHTOUKA AIT BAHA ZONE"		missing	missing
+901	ABH	"Ait Ben Hadou"	"Ouarzazat Zone"	"Ouarzazat Zone"		missing	missing
+766	THC	"Ait Hicham"			"No active source membership"	configured	configured
+1126	TRB	"Ait Rbaa"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+707	KCH	Akchour			"No active source membership"	configured	configured
+1137	AKK	Akka	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+817	LFR	"Al Farssia"			"No active source membership"	configured	configured
+816	LMH	"Al Mahbes"			"No active source membership"	configured	configured
+859	MZM	Amzmiz	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1155	ANI	Anzi	"TIZNIT ZONE"	"TIZNIT ZONE"		missing	missing
+1158	RBS	"Arbaa Sahel"	"TIZNIT ZONE"	"TIZNIT ZONE"		missing	missing
+1101	ASA	"Assa 2"	"Guelmim Zone"	"Guelmim Zone"		missing	missing
+1147	SSK	Assaki	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+937	AQC	"Autre Quartier - Casablanca"	"Casablanca Zone"	Casablanca		missing	missing
+891	ZLF	Azlaf	"Nador Zone"	"Nador Zone"		missing	missing
+866	BLG	Belaaguid	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1114	BNY	"Beni Ayat"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1092	BLL	"Beni Hilal"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+911	BNS	Bensrguaw	"Agadir Zone"	"Agadir Zone"		missing	missing
+1162	BHL	Bhalil	"Region fes"	"Region fes"		missing	missing
+924	BRT	Birkouate	"Essaouira Zone"	"Essaouira Zone"		missing	missing
+922	BNB	"Bni Boufrah"	"Al Hoceima Zone"	"Al Hoceima Zone"		missing	missing
+890	BNC	"Bni Chiker"	"Nador Zone"	"Nador Zone"		missing	missing
+921	BNF	"Bni Hdifa"	"Al Hoceima Zone"	"Al Hoceima Zone"		missing	missing
+696	BDL	"Bou Adel"			"No active source membership"	configured	configured
+888	BNN	Bouanane	"Oujda Zone"	"Oujda Zone"		missing	missing
+1166	BLM	Boulemane	"Region fes"	"Region fes"		missing	missing
+892	BYR	Bouyafer	"Nador Zone"	"Nador Zone"		missing	missing
+915	BRJ	Brouj	"berchid zone"	"berchid zone"		missing	missing
+889	BYF	Byf	"Nador Zone"	"Nador Zone"		missing	missing
+943	CSS	"Casablanca - 2 Mars"	"Casablanca Zone"	Casablanca		missing	missing
+944	CCD	"Casablanca - Abdelmoumen"	"Casablanca Zone"	Casablanca		missing	missing
+945	CSJ	"Casablanca - Ain Borja"	"Casablanca Zone"	Casablanca		missing	missing
+946	CAC	"Casablanca - Ain Chock"	"Casablanca Zone"	Casablanca		missing	missing
+947	CAD	"Casablanca - Ain Diab"	"Casablanca Zone"	Casablanca		missing	missing
+948	CAA	"Casablanca - Ain Sebaa"	"Casablanca Zone"	Casablanca		missing	missing
+949	CAB	"Casablanca - Al Batha"	"Casablanca Zone"	Casablanca		missing	missing
+950	CAF	"Casablanca - Al Fida"	"Casablanca Zone"	Casablanca		missing	missing
+951	CSI	"Casablanca - Al Madina Al Jadida"	"Casablanca Zone"	Casablanca		missing	missing
+952	CAM	"Casablanca - Al Mostakbal"	"Casablanca Zone"	Casablanca		missing	missing
+953	CAQ	"Casablanca - Al Qods"	"Casablanca Zone"	Casablanca		missing	missing
+954	CSZ	"Casablanca - Almaz"	"Casablanca Zone"	Casablanca		missing	missing
+955	CAL	"Casablanca - Alsace Lorraine"	"Casablanca Zone"	Casablanca		missing	missing
+956	CAI	"Casablanca - Anassi"	"Casablanca Zone"	Casablanca		missing	missing
+957	CDN	"Casablanca - Ancienne Medina"	"Casablanca Zone"	Casablanca		missing	missing
+958	CSF	"Casablanca - Anfa"	"Casablanca Zone"	Casablanca		missing	missing
+959	CAK	"Casablanca - Attacharok"	"Casablanca Zone"	Casablanca		missing	missing
+960	CSR	"Casablanca - Azhar"	"Casablanca Zone"	Casablanca		missing	missing
+961	CHK	"Casablanca - Bachkou"	"Casablanca Zone"	Casablanca		missing	missing
+965	CJR	"Casablanca - Beausejour"	"Casablanca Zone"	Casablanca		missing	missing
+962	CDR	"Casablanca - Belvedere"	"Casablanca Zone"	Casablanca		missing	missing
+963	CBE	"Casablanca - Ben Ejdia"	"Casablanca Zone"	Casablanca		missing	missing
+964	CBM	"Casablanca - Ben Msick"	"Casablanca Zone"	Casablanca		missing	missing
+966	CGN	"Casablanca - Bourgogne"	"Casablanca Zone"	Casablanca		missing	missing
+967	CZL	"Casablanca - Bournazel"	"Casablanca Zone"	Casablanca		missing	missing
+968	CAE	"Casablanca - Californie"	"Casablanca Zone"	Casablanca		missing	missing
+969	CTY	"Casablanca - Casablanca Finance City"	"Casablanca Zone"	Casablanca		missing	missing
+970	CCV	"Casablanca - Centre Ville"	"Casablanca Zone"	Casablanca		missing	missing
+971	CSB	"Casablanca - Cil"	"Casablanca Zone"	Casablanca		missing	missing
+972	CDE	"Casablanca - Derb El Kabir"	"Casablanca Zone"	Casablanca		missing	missing
+973	CDG	"Casablanca - Derb Ghallef"	"Casablanca Zone"	Casablanca		missing	missing
+974	CDM	"Casablanca - Derb Milan"	"Casablanca Zone"	Casablanca		missing	missing
+975	CDO	"Casablanca - Derb Omar"	"Casablanca Zone"	Casablanca		missing	missing
+976	CDS	"Casablanca - Derb Sultan"	"Casablanca Zone"	Casablanca		missing	missing
+977	CEH	"Casablanca - El Hana"	"Casablanca Zone"	Casablanca		missing	missing
+978	CSK	"Casablanca - El Hank"	"Casablanca Zone"	Casablanca		missing	missing
+979	CFB	"Casablanca - Ferme Bretonne"	"Casablanca Zone"	Casablanca		missing	missing
+980	CRD	"Casablanca - Florida"	"Casablanca Zone"	Casablanca		missing	missing
+981	CCR	"Casablanca - Fonciere"	"Casablanca Zone"	Casablanca		missing	missing
+982	CLL	"Casablanca - Franceville"	"Casablanca Zone"	Casablanca		missing	missing
+983	CGA	"Casablanca - Garage Allal"	"Casablanca Zone"	Casablanca		missing	missing
+984	CAR	"Casablanca - Gauthier"	"Casablanca Zone"	Casablanca		missing	missing
+985	CSD	"Casablanca - Ghandi"	"Casablanca Zone"	Casablanca		missing	missing
+986	CBS	"Casablanca - Habous"	"Casablanca Zone"	Casablanca		missing	missing
+987	CHA	"Casablanca - Hay Al Amal"	"Casablanca Zone"	Casablanca		missing	missing
+988	CCK	"Casablanca - Hay Al Baraka"	"Casablanca Zone"	Casablanca		missing	missing
+989	CSH	"Casablanca - Hay Al Falah"	"Casablanca Zone"	Casablanca		missing	missing
+990	CNR	"Casablanca - Hay Al Inara"	"Casablanca Zone"	Casablanca		missing	missing
+991	CCI	"Casablanca - Hay Al Massira"	"Casablanca Zone"	Casablanca		missing	missing
+992	CSY	"Casablanca - Hay Assalama"	"Casablanca Zone"	Casablanca		missing	missing
+993	CCC	"Casablanca - Hay Chrifa"	"Casablanca Zone"	Casablanca		missing	missing
+994	CHE	"Casablanca - Hay El Farah"	"Casablanca Zone"	Casablanca		missing	missing
+995	CHH	"Casablanca - Hay Hana"	"Casablanca Zone"	Casablanca		missing	missing
+996	CCY	"Casablanca - Hay Hassani"	"Casablanca Zone"	Casablanca		missing	missing
+997	CHL	"Casablanca - Hay Laymouna"	"Casablanca Zone"	Casablanca		missing	missing
+999	CCA	"Casablanca - Hay Mansour"	"Casablanca Zone"	Casablanca		missing	missing
+998	CCL	"Casablanca - Hay Mbarka"	"Casablanca Zone"	Casablanca		missing	missing
+1000	CMD	"Casablanca - Hay Mohammadi"	"Casablanca Zone"	Casablanca		missing	missing
+1001	CAH	"Casablanca - Hay Moulay Abdellah"	"Casablanca Zone"	Casablanca		missing	missing
+1002	CHD	"Casablanca - Hay Moulay Rachid"	"Casablanca Zone"	Casablanca		missing	missing
+1003	CRJ	"Casablanca - Hay Rajaa"	"Casablanca Zone"	Casablanca		missing	missing
+1004	CHS	"Casablanca - Hay Sadri"	"Casablanca Zone"	Casablanca		missing	missing
+1005	CRK	"Casablanca - Hay Tarik"	"Casablanca Zone"	Casablanca		missing	missing
+1006	CCH	"Casablanca - Hay Tissir"	"Casablanca Zone"	Casablanca		missing	missing
+1007	CTG	"Casablanca - Hermitage"	"Casablanca Zone"	Casablanca		missing	missing
+1008	CRM	"Casablanca - Hippodrome"	"Casablanca Zone"	Casablanca		missing	missing
+1009	CSG	"Casablanca - Horloge"	"Casablanca Zone"	Casablanca		missing	missing
+1010	CIN	"Casablanca - Industriel Nord"	"Casablanca Zone"	Casablanca		missing	missing
+1011	CHR	"Casablanca - Jawhara"	"Casablanca Zone"	Casablanca		missing	missing
+1012	CLG	"Casablanca - La Gare"	"Casablanca Zone"	Casablanca		missing	missing
+1013	CND	"Casablanca - La Gironde"	"Casablanca Zone"	Casablanca		missing	missing
+1014	CMN	"Casablanca - Laimoune"	"Casablanca Zone"	Casablanca		missing	missing
+1015	CNS	"Casablanca - Lamkansa"	"Casablanca Zone"	Casablanca		missing	missing
+1016	CLC	"Casablanca - Les Camps"	"Casablanca Zone"	Casablanca		missing	missing
+1017	CTS	"Casablanca - Les Cretes"	"Casablanca Zone"	Casablanca		missing	missing
+1018	CLH	"Casablanca - Les Hopitaux"	"Casablanca Zone"	Casablanca		missing	missing
+1019	CLP	"Casablanca - Les Princesses"	"Casablanca Zone"	Casablanca		missing	missing
+1020	CCB	"Casablanca - Lissasfa"	"Casablanca Zone"	Casablanca		missing	missing
+1021	CPS	"Casablanca - Longchamps"	"Casablanca Zone"	Casablanca		missing	missing
+1022	CTN	"Casablanca - Lusitania"	"Casablanca Zone"	Casablanca		missing	missing
+1023	CRF	"Casablanca - Maarif"	"Casablanca Zone"	Casablanca		missing	missing
+1024	CCM	"Casablanca - Mandarona"	"Casablanca Zone"	Casablanca		missing	missing
+1025	CSN	"Casablanca - Marina"	"Casablanca Zone"	Casablanca		review	review
+1026	CMS	"Casablanca - Mers Sultan"	"Casablanca Zone"	Casablanca		missing	missing
+1027	CMY	"Casablanca - Moulay Youssef"	"Casablanca Zone"	Casablanca		missing	missing
+1028	CSM	"Casablanca - Nassim"	"Casablanca Zone"	Casablanca		missing	missing
+1029	CCS	"Casablanca - Oasis"	"Casablanca Zone"	Casablanca		missing	missing
+1030	CLF	"Casablanca - Oulfa"	"Casablanca Zone"	Casablanca		missing	missing
+1031	CMR	"Casablanca - Palmier"	"Casablanca Zone"	Casablanca		missing	missing
+1032	CSC	"Casablanca - Parc"	"Casablanca Zone"	Casablanca		missing	missing
+1033	CSL	"Casablanca - Polo"	"Casablanca Zone"	Casablanca		missing	missing
+1034	CCN	"Casablanca - Racine"	"Casablanca Zone"	Casablanca		missing	missing
+1035	CVR	"Casablanca - Riviera"	"Casablanca Zone"	Casablanca		missing	missing
+1036	CRS	"Casablanca - Roches Noires"	"Casablanca Zone"	Casablanca		missing	missing
+1037	CCZ	"Casablanca - Route D Azemmour"	"Casablanca Zone"	Casablanca		missing	missing
+1038	CCJ	"Casablanca - Route D El Jadida"	"Casablanca Zone"	Casablanca		missing	missing
+1039	CLM	"Casablanca - Salmia"	"Casablanca Zone"	Casablanca		missing	missing
+1040	CST	"Casablanca - Sbata"	"Casablanca Zone"	Casablanca		missing	missing
+1041	CSA	"Casablanca - Sid Al Khadir"	"Casablanca Zone"	Casablanca		missing	missing
+1042	CYT	"Casablanca - Sidi Belyout"	"Casablanca Zone"	Casablanca		missing	missing
+1043	CCF	"Casablanca - Sidi Maarouf"	"Casablanca Zone"	Casablanca		missing	missing
+1044	CAN	"Casablanca - Sidi Moumen"	"Casablanca Zone"	Casablanca		missing	missing
+1045	CSO	"Casablanca - Sidi Othmane"	"Casablanca Zone"	Casablanca		missing	missing
+1046	CDD	"Casablanca - Sour Jdid"	"Casablanca Zone"	Casablanca		missing	missing
+1047	CCT	"Casablanca - Tantonville"	"Casablanca Zone"	Casablanca		missing	missing
+1048	CTD	"Casablanca - Triangle D Or"	"Casablanca Zone"	Casablanca		missing	missing
+1049	CVD	"Casablanca - Val D Anfa"	"Casablanca Zone"	Casablanca		missing	missing
+1050	CVF	"Casablanca - Val Fleuri"	"Casablanca Zone"	Casablanca		missing	missing
+1051	CZI	"Casablanca - Zone Industrielle"	"Casablanca Zone"	Casablanca		missing	missing
+1052	CCO	"Casablanca - Zone Industrielle Moulay Rachid"	"Casablanca Zone"	Casablanca		missing	missing
+1056	DCA	"Damane Cash Alliance Riad Sidi Moumen"	"Casablanca Zone"	Casablanca		missing	missing
+1057	DMC	"Damane Cash Avenue Afghanistan Casablanca"	"Casablanca Zone"	Casablanca		missing	missing
+1058	DMM	"Damane Cash Casablanca Ahl Loghlam 2"	"Casablanca Zone"	Casablanca		missing	missing
+1059	DMK	"Damane Cash Casablanca Ain Sebaa Al Wifak"	"Casablanca Zone"	Casablanca		missing	missing
+1060	DPL	"Damane Cash Casablanca Anassi Principal"	"Casablanca Zone"	Casablanca		missing	missing
+1061	DDN	"Damane Cash Casablanca Bin Lamdoune"	"Casablanca Zone"	Casablanca		missing	missing
+1062	DDM	"Damane Cash Casablanca Hay Mohammadi Amal"	"Casablanca Zone"	Casablanca		missing	missing
+1063	DCC	"Damane Cash Casablanca Lamkanssa 3"	"Casablanca Zone"	Casablanca		missing	missing
+1064	DMR	"Damane Cash Casablanca Madinat Errahma Centre"	"Casablanca Zone"	Casablanca		missing	missing
+1053	DMH	"Damane Cash Casablanca Oulfa El Haj Fateh"	"Casablanca Zone"	Casablanca		missing	missing
+1065	DAL	"Damane Cash Casablanca Rahma El Amal"	"Casablanca Zone"	Casablanca		missing	missing
+1066	DCD	"Damane Cash Dar Bouazza Rahma Diar Annawre"	"Casablanca Zone"	Casablanca		missing	missing
+1067	DMS	"Damane Cash Hay My Abdellah Al Qods"	"Casablanca Zone"	Casablanca		missing	missing
+1054	DCO	"Damane Cash Oulfa Oued Sebou Casablanca"	"Casablanca Zone"	Casablanca		missing	missing
+1068	DCT	"Damane Cash Tit Mellil Al Alia"	"Casablanca Zone"	Casablanca		missing	missing
+940	DAR	"Dar 16"	"Casablanca Zone"	Casablanca		missing	missing
+1134	DEG	"Dar El Guedari"	"SIDI KACEM"	"SIDI KACEM"		missing	missing
+1096	DSA	"Dar Si Aissa"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+705	DRD	Derdara			"No active source membership"	configured	configured
+1076	DKS	Dkhissa	"Meknes Zone"	"Meknes Zone"		missing	missing
+1133	DLL	Dlalha	"SIDI KACEM"	"SIDI KACEM"		missing	missing
+857	DRZ	"Douar Bouaazza"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+858	DRS	"Douar Sultan"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1077	DRT	"Douar Tikni"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+905	DRR	Drarga	"Agadir Zone"	"Agadir Zone"		missing	missing
+1141	NMD	"Ein Mediwr"	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+1104	LBZ	"El Bazzaza"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1098	LBD	"El Beddouza"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1069	EHK	"El Haj Kaddour"	"Meknes Zone"	"Meknes Zone"		missing	missing
+923	LHN	"El Hanchane"	"Essaouira Zone"	"Essaouira Zone"		missing	missing
+1078	LHZ	"El Haouzia"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1113	LKB	"El Kebab"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1118	LKF	"El Khelfia"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+906	EME	"El Maader El Kabir"	"Agadir Zone"	"Agadir Zone"		missing	missing
+652	LMS	"El Marsa"			"No active source membership"	configured	configured
+1136	EZH	"El Menzeh"	"TEMARA ZONE"	"TEMARA ZONE"		missing	missing
+1163	LMN	Elmnzel	"Region fes"	"Region fes"		missing	missing
+1122	FEA	"Foum El-Ansar"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1115	FMD	"Foum Oudi"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1142	GFF	Gfifat	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+925	GHZ	Ghazoua	"Essaouira Zone"	"Essaouira Zone"		missing	missing
+914	GSS	Guisser	"berchid zone"	"berchid zone"		missing	missing
+1117	HAA	"Had Boumoussa"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+934	HDD	"Had Draa"	"Safi Zone"	"Safi Zone"		missing	missing
+1151	HDG	"Had Gharbiya"	"LARACHE ZONE"	"LARACHE ZONE"		missing	missing
+893	HTT	Hattane	"Khouribga Zone"	"Khouribga Zone"		missing	missing
+1119	HDB	"Hed Bradia"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1091	HDL	"Hed Laaounate"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+882	HCH	"Hicham Azghar"	"Oujda Zone"	"Oujda Zone"		review	review
+789	HOA	Houara			"No active source membership"	review	review
+1148	HRG	"Houara - (Agadir)"	"TAROUDANT ZONE"	"TAROUDANT ZONE"		review	review
+926	HRT	"Houara - Tanger"	"Tanger Zone"	"Tanger Zone"		review	review
+1149	HNT	"Houara - Taroudant"	"TAROUDANT ZONE"	"TAROUDANT ZONE"		review	review
+1145	HMR	Houmer	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+907	DSM	Idaousmlal	"Agadir Zone"	"Agadir Zone"		missing	missing
+578	IAS	"Ifrane Atlas Saghir"			"No active source membership"	configured	configured
+912	MDD	"Imi Ouaddar"	"Agadir Zone"	"Agadir Zone"		missing	missing
+650	ZMN	Izemmouren			"No active source membership"	configured	configured
+1074	JEH	"Jemâa El Houdrane"	"Meknes Zone"	"Meknes Zone"		missing	missing
+1093	JMT	"Jemaat Metal"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1161	KRB	"Karia Ba Mohammed"	"Region fes"	"Region fes"		missing	missing
+1165	KBM	Kbm	"Region fes"	"Region fes"		missing	missing
+1111	KEN	"Kef En Nsour"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+697	KHL	Khlalfa			"No active source membership"	configured	configured
+1150	KHH	"Khmis Sahel"	"LARACHE ZONE"	"LARACHE ZONE"		missing	missing
+935	LKR	Laakarta	"Safi Zone"	"Safi Zone"		missing	missing
+1120	LOG	"Laayayta - Ouled Gnaou"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+894	LGF	Lagfaf	"Khouribga Zone"	"Khouribga Zone"		missing	missing
+861	LGS	Lagouassem	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+942	LHR	Lahraouyine	"Casablanca Zone"	Casablanca		missing	missing
+1100	LKT	Lakhyayta	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1090	LRB	"Larbaat Laaounate"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1075	MZZ	Maaziz	"Meknes Zone"	"Meknes Zone"		missing	missing
+928	MAA	Marija	"Taza Zone"	"Taza Zone"		missing	missing
+877	MRN	"Marina Smir"	"Tetouan Zone"	"Tetouan Zone"		review	review
+1154	MMB	"Massa (Masa) - Belfaa"	"CHTOUKA AIT BAHA ZONE"	"CHTOUKA AIT BAHA ZONE"		missing	missing
+1079	MZG	"Mazagan Beach"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+873	MJT	Mejjat	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+734	MLL	Mellalyène			"No active source membership"	configured	configured
+927	MTZ	Merzoka-Taza	"Taza Zone"	"Taza Zone"		review	review
+1097	MEB	"Moul El Bergui"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+870	MLM	"Moulay Brahim"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1164	MDZ	"Moulay Driss Zerhoun"	"Region fes"	"Region fes"		missing	missing
+764	MRJ	Mrija			"No active source membership"	configured	configured
+1082	MSW	"Msawer Rasso"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+930	MSN	Msoun	"Taza Zone"	"Taza Zone"		missing	missing
+871	MZD	Mzoudia	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+884	NAA	Naima	"Oujda Zone"	"Oujda Zone"		missing	missing
+852	NMR	"Naima Région"			"No active source membership"	configured	configured
+865	HTS	"Ouahat Sidi Brahim"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1112	OMN	Ouaoumana	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1070	DJD	"Oued Jdida"	"Meknes Zone"	"Meknes Zone"		missing	missing
+875	ODN	Ouidane	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+917	LDB	"Oulad Abou"	"berchid zone"	"berchid zone"		missing	missing
+1139	OSS	"Oulad Aissa"	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+1108	LDL	"Oulad Ali"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1086	LDM	"Oulad Amrane"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1140	OBO	"Oulad Berhil (Ouled Berhil)"	"TAROUDANT ZONE"	"TAROUDANT ZONE"		review	review
+913	OHL	"Oulad Berhili"	"Agadir Zone"	"Agadir Zone"		review	review
+1138	OHM	"Oulad Brahim"	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+1109	LDD	"Oulad Driss"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+896	LDJ	"Oulad Jelloul"	"Kenitra Zone"	"Kenitra Zone"		missing	missing
+1159	OJA	"Oulad Jerrar (Aoulad Jerar)"	"TIZNIT ZONE"	"TIZNIT ZONE"		missing	missing
+1106	LDK	"Oulad Mbarek"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1107	OUA	"Oulad Moussa"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+918	LDS	"Oulad Said"	"berchid zone"	"berchid zone"		missing	missing
+1087	OSB	"Oulad Si Bouhya"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1105	OML	"Oulad Smail"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+860	OHY	"Oulad Yahya"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1110	OSF	"Oulad Youssef"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1143	LDH	"Ouled Dahou"	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+1088	LDG	"Ouled Ghanem"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1129	OUH	"Ouled Gouaouch"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+872	LDN	"Ouled Hassoune"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1127	OSE	"Ouled Said El Oued"	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+820	OYG	"Oum Dreyga"			"No active source membership"	configured	configured
+879	OEH	"Outat El Haj"	"Errachidia Zone"	"Errachidia Zone"		missing	missing
+1055	PRD	"P.r Damane Cash - 01 Alliance Riad Sidi Moumen"	"Casablanca Zone"	Casablanca		missing	missing
+932	RNN	Rannatt	"Taza Zone"	"Taza Zone"		missing	missing
+876	RAA	"Ras Al Ain"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1089	RII	Riouni	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+931	SAA	Saka	"Taza Zone"	"Taza Zone"		missing	missing
+1094	SEM	"Sebt El Maarif"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+862	SAG	"Sidi Abdellah Ghiat"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1081	SDB	"Sidi Abed"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1080	SDL	"Sidi Ali"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+941	SSS	"Sidi Bernoussi"	"Casablanca Zone"	Casablanca		missing	missing
+1160	SDI	"Sidi Boulfdail"	"TIZNIT ZONE"	"TIZNIT ZONE"		missing	missing
+920	SEA	"Sidi El Aidi"	"berchid zone"	"berchid zone"		missing	missing
+938	SDH	"Sidi Hajjaj"	"Casablanca Zone"	Casablanca		missing	missing
+916	SHS	"Sidi Hejjaj (Settat)"	"berchid zone"	"berchid zone"		missing	missing
+643	SSD	"Sidi Messaoud"			"No active source membership"	configured	configured
+869	STR	"Sidi Mokhtar"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+863	SDM	"Sidi Moussa"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1144	SMH	"Sidi Moussa Hemri"	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+868	SDZ	"Sidi Zouin"	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+898	SKR	Skoura	"Ouarzazat Zone"	"Ouarzazat Zone"		missing	missing
+867	SHL	Souihla	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+1099	SOA	Souiria	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+767	SWN	Swani			"No active source membership"	configured	configured
+1128	TCH	Tachrafat	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+908	TDR	Tadouart	"Agadir Zone"	"Agadir Zone"		missing	missing
+885	TFG	Tafoughalt	"Oujda Zone"	"Oujda Zone"		missing	missing
+1157	TTF	Tafraoute	"TIZNIT ZONE"	"TIZNIT ZONE"		missing	missing
+909	TGD	Tagadirt	"Agadir Zone"	"Agadir Zone"		missing	missing
+1123	TGZ	Tagzert	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+881	TLY	"Tala Youssef"	"Oujda Zone"	"Oujda Zone"		review	review
+887	TLS	Talasint	"Oujda Zone"	"Oujda Zone"		missing	missing
+856	TMT	Tamelalt	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+874	TTA	Tameslouht	"MARRAKECH ZONE"	"MARRAKECH ZONE"		missing	missing
+904	TTM	Tamraght	"Agadir Zone"	"Agadir Zone"		missing	missing
+1121	TNH	Tanougha	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+1102	TRF	Tarfaya	"Guelmim Zone"	"Guelmim Zone"		missing	missing
+577	TRH	Tarhjijt			"No active source membership"	configured	configured
+1146	TZM	Tazmourt	"TAROUDANT ZONE"	"TAROUDANT ZONE"		missing	missing
+900	TZT	Taznakht	"Ouarzazat Zone"	"Ouarzazat Zone"		missing	missing
+910	TMS	Temsia	"Agadir Zone"	"Agadir Zone"		missing	missing
+1073	TDD	Tiddas	"Meknes Zone"	"Meknes Zone"		missing	missing
+579	TMY	Timoulay			"No active source membership"	configured	configured
+1116	TIE	Timoulilte	"Beni Mellal Zone"	"Beni Mellal Zone"		missing	missing
+895	TLD	"Tlat Loulad"	"Khouribga Zone"	"Khouribga Zone"		missing	missing
+1083	TNN	"Tnin Chtouka"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1084	TEG	"Tnin El Gherbia"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1085	TNE	"Tnine El Ghiate"	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+1095	TOE	Touilaate	"El Jadida Zone"	"El Jadida Zone"		missing	missing
+929	TWH	Twaher	"Taza Zone"	"Taza Zone"		missing	missing
+936	YOU	You	"Safi Zone"	"Safi Zone"		missing	missing
+880	ZYD	Zayda	"Errachidia Zone"	"Errachidia Zone"		missing	missing
+939	ZNT	Zenata	"Casablanca Zone"	Casablanca		missing	missing
+878	ZMT	Zoumi-Tanger	"Tetouan Zone"	"Tetouan Zone"		review	review

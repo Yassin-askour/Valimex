@@ -97,7 +97,7 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
                                         </div>
                                         <div class="parcel-fees" aria-live="polite" aria-atomic="true">
                                             <dl>
-                                                <?php foreach (['same' => 'Même zone', 'other' => 'Hors zone'] as $case => $label): ?>
+                                                <?php foreach (['same' => 'Même ville', 'other' => 'Autre ville'] as $case => $label): ?>
                                                     <div class="parcel-rate" data-rate-case="<?= $case ?>">
                                                         <dt>Frais de livraison · <?= $label ?></dt>
                                                         <dd><strong data-rate="<?= $case ?>">—</strong><span class="parcel-rate-applied" hidden>Tarif appliqué</span></dd>

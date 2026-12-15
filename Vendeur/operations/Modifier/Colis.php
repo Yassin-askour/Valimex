@@ -107,8 +107,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $pdo->beginTransaction();
                 $rate = null;
                 $destination = $city ? valimexDeliveryCityZone($pdo, (int) $city['id'], $requestedZone) : null;
-                if ($city && !empty($product['tarif_confirme_at'])) {
-                    $rate = valimexDeliveryRate($pdo, (int) $user_id, (int) $city['id'], true, $requestedZone);
+                if ($city && (int) $city['id'] !== (int) $product['ville_livraison_id'] && !empty($product['tarif_confirme_at'])) {
+                    $rate = valimexDeliveryRate($pdo, (int) $user_id, (int) $city['id'], true, $requestedZone,
+                        (int) ($product['ville_ramassage_id'] ?? 0));
                     if (!$rate) {
                         throw new DomainException('Tarif de la nouvelle ville indisponible.');
                     }

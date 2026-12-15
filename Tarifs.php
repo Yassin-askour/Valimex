@@ -35,7 +35,7 @@ $rates = [
     <link rel="stylesheet" href="Landing_Assets/vendor/fonts/tabler-icons.css">
     <link rel="stylesheet" href="Landing_Assets/css/valimex.css">
     <link rel="stylesheet" href="Landing_Assets/css/valimex-public.css">
-    <script defer src="<?= publicPageText(Cdn_URL_) ?>assets/js/city-catalog.js?v=2"></script>
+    <script defer src="<?= publicPageText(Cdn_URL_) ?>assets/js/city-catalog.js?v=3"></script>
 </head>
 <body>
     <header class="site-header pricing-header">
@@ -72,14 +72,13 @@ $rates = [
                             <?php foreach ($villes as $ville): ?>
                                 <tr data-tariff-city="<?= publicPageText(valimexCityKey(implode(' ', [$ville['name'], ...$ville['search_names']]))) ?>">
                                     <th scope="row"><bdi><?= htmlspecialchars($ville['name'], ENT_QUOTES, 'UTF-8') ?></bdi></th>
-                                    <?php if ($ville['tariff_state'] !== 'configured'): ?>
-                                        <td colspan="<?= count($rates) + 1 ?>"><?= $arabic ? 'التعريفة غير متوفرة' : 'Tarif indisponible' ?></td>
-                                    <?php else: ?>
-                                    <?php foreach (array_keys($rates) as $column): ?>
-                                        <td><?= (int) $ville[$column] ?> <?= $t('currency') ?></td>
+                                    <?php $sameFee = valimexCityDeliveryFee($ville, 'same'); $otherFee = valimexCityDeliveryFee($ville, 'other'); ?>
+                                    <?php foreach (array_keys($rates) as $column):
+                                        $deliveryFee = str_ends_with($column, '_m') ? $sameFee : $otherFee;
+                                        $fee = $deliveryFee === null || str_starts_with($column, 'frais_livraison_') ? $deliveryFee : (int) $ville[$column]; ?>
+                                        <td><?= $fee === null ? '—' : $fee . ' ' . $t('currency') ?></td>
                                     <?php endforeach; ?>
-                                    <td><bdi><?= (int) $ville['delai_min'] ?><?= $ville['delai_min'] !== $ville['delai_max'] ? '–' . (int) $ville['delai_max'] : '' ?></bdi> <?= $t('hours') ?></td>
-                                    <?php endif; ?>
+                                    <td><?php if ($sameFee === null && $otherFee === null): ?>—<?php else: ?><bdi><?= (int) $ville['delai_min'] ?><?= $ville['delai_min'] !== $ville['delai_max'] ? '–' . (int) $ville['delai_max'] : '' ?></bdi> <?= $t('hours') ?><?php endif; ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>

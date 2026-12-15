@@ -8,7 +8,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: private, no-store');
 
 if (isset($_GET['city'])) {
-    $quote = sellerParcelPricing($pdo, (int) $user_id, valimexLocationId($_GET['city']));
+    $quote = valimexCityDeliveryQuote($pdo, (int) $user_id, valimexLocationId($_GET['city']));
     if ($quote['rate'] === null) {
         http_response_code(422);
     }
