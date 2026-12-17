@@ -112,7 +112,7 @@ $dashboardToolbar = static function () use ($dashboard, $periods, $days): void {
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-dashboard.css?v=2">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-dashboard.css?v=3">
     <script defer src="<?= Cdn_URL_ ?>assets/vendor/libs/apex-charts/apexcharts.js"></script>
     <script defer src="<?= Cdn_URL_ ?>assets/js/valimex-dashboard.js?v=2"></script>
 </head>

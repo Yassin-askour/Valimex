@@ -58,7 +58,7 @@ $etats_paiement = ['Payé', 'Non Payé', 'Facturé', 'En Cours de Facturation'];
 
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-parcel-actions.css?v=2">
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-admin-parcels.css?v=3">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-admin-parcels.css?v=4">
 </head>
 
 <body>

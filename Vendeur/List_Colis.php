@@ -60,15 +60,6 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
     
-    <style>
-        td {
-            padding: 10px 5px !important;
-        }
-        td:first-child {
-            padding-left: 1.5rem !important;
-            padding-right: 1.5rem !important;
-        }
-    </style>
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-parcel-actions.css?v=2">
 </head>
@@ -89,7 +80,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                                 <div class="col-12 mb-4">
                                     <section class="card seller-filter-panel" aria-labelledby="seller-parcel-filters">
                                         <div class="card-header pb-2">
-                                            <h5 class="card-title mb-0" id="seller-parcel-filters">Filtres</h5>
+                                            <h5 class="card-title mb-0" id="seller-parcel-filters"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Filtres</h5>
                                         </div>
                                         <div class="card-body">
                                             <div class="row g-3 mb-3">
@@ -141,7 +132,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                                             </div>
 
                                             <div class="row">
-                                                <div class="col-12">
+                                                <div class="col-12 seller-filter-actions">
                                                     <button type="button" id="btn-filtrer" class="btn btn-primary">
                                                         <i class="ti ti-filter me-1"></i> Filtrer
                                                     </button>

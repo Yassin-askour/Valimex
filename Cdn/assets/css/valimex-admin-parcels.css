@@ -1,15 +1,3 @@
-.admin-parcel-list.light-style {
-    --admin-parcel-filter-surface: linear-gradient(116deg, #dfd9fa, #d5d7f9 71%, #cfccf7);
-    --admin-parcel-row: #f6ebfa;
-    --admin-parcel-row-alt: #e6e7f9;
-    --admin-parcel-head: linear-gradient(95deg, #d9cbf5, #cec3f6);
-}
-.admin-parcel-list.dark-style {
-    --admin-parcel-filter-surface: var(--admin-panel-cool);
-    --admin-parcel-row: var(--admin-panel);
-    --admin-parcel-row-alt: var(--admin-stripe);
-    --admin-parcel-head: var(--admin-table-head);
-}
 .admin-parcel-list .admin-parcels-heading {
     display: flex;
     align-items: center;
@@ -30,7 +18,7 @@
 .admin-parcel-list .admin-parcels-heading > .ti { width: 54px; height: 54px; border-radius: 1.05rem; font-size: 2.12rem; }
 
 .admin-parcel-list :is(.admin-parcel-filters, .admin-parcel-results) { margin-bottom: 1.2rem; }
-.admin-parcel-list .admin-parcel-filters { background: var(--admin-parcel-filter-surface); padding-block-end: .75rem; }
+.admin-parcel-list .admin-parcel-filters { background: var(--workspace-list-filters); padding-block-end: .75rem; }
 .admin-parcel-list .admin-parcel-card-heading {
     display: flex;
     align-items: center;
@@ -182,7 +170,7 @@
     border-color: var(--admin-line);
     line-height: 1.27;
 }
-.admin-parcel-list #ListArticles thead { background: var(--admin-parcel-head); }
+.admin-parcel-list #ListArticles thead { background: var(--workspace-list-head); }
 .admin-parcel-list #ListArticles thead th {
     height: 43px;
     padding-inline-end: 1rem;
@@ -205,8 +193,8 @@
 .admin-parcel-list #ListArticles .admin-parcel-row-actions { margin-inline: -.25rem; }
 .admin-parcel-list #ListArticles thead :is(th:nth-child(5), th:nth-child(8)) { padding-inline: .38rem .8rem; }
 .admin-parcel-list #ListArticles thead th { overflow-wrap: normal; }
-.admin-parcel-list #ListArticles tbody td { height: 59px; font-size: .86rem; box-shadow: none; background: var(--admin-parcel-row); }
-.admin-parcel-list #ListArticles tbody tr:nth-child(even) > td { background: var(--admin-parcel-row-alt); }
+.admin-parcel-list #ListArticles tbody td { height: 59px; font-size: .86rem; box-shadow: none; background: var(--workspace-list-row); }
+.admin-parcel-list #ListArticles tbody tr:nth-child(even) > td { background: var(--workspace-list-stripe); }
 .admin-parcel-list #ListArticles tbody tr:hover > td { background-color: var(--admin-tint); }
 .admin-parcel-list #ListArticles tbody td:nth-child(3) { color: var(--admin-link); font-size: .82rem; font-weight: 650; }
 .admin-parcel-list #ListArticles tbody td:nth-child(9) { font-size: .79rem; font-variant-numeric: tabular-nums; }

@@ -114,6 +114,7 @@ $renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$se
                 <a href="#<?= $menuId ?>" class="menu-link menu-toggle" role="button" aria-label="<?= $sellerEscape($label) ?>" aria-controls="<?= $menuId ?>" aria-expanded="<?= $selected ? 'true' : 'false' ?>">
                     <?php if ($icon !== ''): ?><i class="menu-icon ti <?= $sellerEscape($icon) ?>" aria-hidden="true"></i><?php endif; ?>
                     <span class="seller-menu-label"><?= $sellerEscape($label) ?></span>
+                    <i class="ti ti-chevron-down seller-menu-chevron" aria-hidden="true"></i>
                 </a>
                 <ul class="menu-sub" id="<?= $menuId ?>"><?php $renderSellerMenu($target); ?></ul>
             <?php else: $href = $target . (isset($item[3]) ? '?statu=' . rawurlencode($item[3]) : ''); ?>

@@ -1,25 +1,5 @@
-.valimex-seller .seller-dashboard-heading {
-    position: relative;
-    margin-block: 1.38rem 1.4rem;
-    min-height: 3.9rem;
-    padding-inline-end: clamp(0rem, 10vw, 11.5rem);
-}
-.valimex-seller .seller-dashboard-heading::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    z-index: 0;
-    width: 10rem;
-    height: 7rem;
-    inset: -1.1rem -.25rem auto auto;
-    background: var(--seller-brand-image) 100% 12% / 225% auto no-repeat;
-    mix-blend-mode: multiply;
-    opacity: .58;
-    mask-image: radial-gradient(ellipse at 68% 42%, #000 25%, transparent 76%);
-}
-.valimex-seller.dark-style .seller-dashboard-heading::after { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; opacity: .34; }
-.valimex-seller .seller-dashboard-heading > * { position: relative; z-index: 1; }
-.valimex-seller .seller-dashboard-heading p { margin: .2rem 0 0; color: var(--seller-muted); font-size: 1rem; }
+.valimex-seller .seller-dashboard-heading { padding-block: .3rem .35rem; }
+.valimex-seller .seller-dashboard-heading p { margin: .2rem 0 0; color: var(--seller-muted); }
 .seller-dashboard-actions { display: flex; flex-wrap: wrap; gap: .85rem; align-items: center; }
 .seller-dashboard-actions :is(.seller-page-action, .seller-period-button) {
     display: inline-flex;
@@ -31,43 +11,42 @@
 .seller-dashboard-actions .seller-period-button { color: var(--seller-ink); border-color: var(--seller-input-line); background: var(--seller-panel); }
 .seller-dashboard-actions .seller-period-button .ti { font-size: 1.15rem; }
 .seller-dashboard-actions .seller-period-button::after { margin-inline-start: .25rem; }
-.seller-dashboard { display: grid; gap: 1.03rem; }
+.seller-dashboard { display: grid; gap: .95rem; }
 .seller-metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
 .seller-metric-card {
     display: flex;
     flex-direction: row;
-    gap: .9rem;
-    align-items: flex-start;
+    gap: .72rem;
+    align-items: center;
     min-width: 0;
-    min-height: 7.5rem;
-    padding: 1.08rem;
+    padding: .95rem;
 }
 .seller-metric-icon {
     display: grid;
     place-items: center;
-    width: 3.03rem;
-    height: 3.03rem;
-    flex: 0 0 3.03rem;
-    border-radius: .85rem;
-    font-size: 1.5rem;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: .76rem;
+    font-size: 1.28rem;
 }
 .seller-metric-brand { color: var(--seller-accent-ink); background: var(--seller-accent-soft); }
-.seller-metric-success { color: #165333; background: #e6f5eb; }
-.seller-metric-warning { color: #754409; background: #fff1de; }
-.seller-metric-danger { color: #8c243f; background: #fbe5ef; }
-.dark-style .seller-metric-success { color: #a3ebbd; background: #243b34; }
-.dark-style .seller-metric-warning { color: #ffd29e; background: #483328; }
-.dark-style .seller-metric-danger { color: #ffb5c4; background: #492a3d; }
+.valimex-seller .seller-metric-card:nth-child(4n+2),
+.valimex-seller .seller-dashboard-panel[aria-labelledby="seller-distribution-title"] { background: var(--admin-panel-cool); }
+.valimex-seller .seller-metric-card:nth-child(4n) { background: var(--admin-panel-blush); }
+.seller-metric-success { color: var(--seller-green); background: var(--admin-green-bg); }
+.seller-metric-warning { color: var(--seller-amber); background: var(--admin-amber-bg); }
+.seller-metric-danger { color: var(--seller-red); background: var(--admin-red-bg); }
 .seller-metric-content { flex: 1; min-width: 0; }
-.valimex-seller .seller-metric-content h2 { font-size: .88rem; font-weight: 750; margin: 0; line-height: 1.35; }
+.valimex-seller .seller-metric-content h2 { font-size: .785rem; font-weight: 675; margin: 0 0 .25rem; line-height: 1.25; }
 .seller-metric-value { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .15rem; }
-.seller-metric-value strong { font-size: clamp(1.75rem, 2.12vw, 2.2rem); font-weight: 800; letter-spacing: -.05em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.seller-metric-value strong { font-size: clamp(1.15rem, 1.75vw, 1.68rem); font-weight: 800; letter-spacing: -.05em; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .seller-metric-change { border-radius: 1rem; padding: .1rem .45rem; font-size: .69rem; font-weight: 750; white-space: nowrap; }
 .seller-metric-content p { margin: .23rem 0 0; color: var(--seller-muted); font-size: .75rem; }
 .seller-insights { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; gap: .8rem; }
 .seller-dashboard-panel { min-width: 0; padding: 1rem 1.05rem; }
 .seller-panel-heading { display: flex; align-items: flex-start; gap: .72rem; min-width: 0; margin-bottom: .85rem; }
-.seller-panel-heading > .ti { color: var(--seller-accent-ink); flex: none; font-size: 1.75rem; line-height: 1; }
+.seller-panel-heading > .ti { color: var(--seller-accent-ink); flex: none; font-size: 1.28rem; line-height: 1.08; }
 .valimex-seller .seller-panel-heading h2 { font-size: clamp(1rem, 1.27vw, 1.23rem); font-weight: 800; letter-spacing: -.035em; margin: 0; line-height: 1.24; }
 .seller-panel-heading p { font-size: .76rem; color: var(--seller-muted); margin: .19rem 0 0; line-height: 1.4; }
 .seller-chart-key { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .3rem .85rem; font-size: .72rem; color: var(--seller-ink); }
@@ -122,13 +101,11 @@
 .valimex-seller .seller-recent-table > thead th { border: 0; letter-spacing: 0; padding-block: .49rem; text-transform: none; font-size: .81rem; }
 .seller-recent-table thead th:first-child { border-radius: .56rem 0 0 .56rem; }
 .seller-recent-table thead th:last-child { border-radius: 0 .56rem .56rem 0; }
-.valimex-seller .seller-recent-table > tbody > tr > :is(th, td) { padding-block: .44rem; background: transparent; color: var(--seller-ink); font-size: inherit; letter-spacing: 0; }
+.valimex-seller .seller-recent-table > tbody > tr > :is(th, td) { padding-block: .44rem; color: var(--seller-ink); font-size: inherit; letter-spacing: 0; }
 .seller-recent-table th a { font-weight: 750; white-space: nowrap; }
 .seller-recent-table time { white-space: nowrap; }
 .valimex-seller .seller-recent-table .badge { border-radius: 1rem; padding: .38em .7em; }
 @media (max-width: 1450px) {
-    .valimex-seller .seller-dashboard-heading { padding-inline-end: 0; }
-    .valimex-seller .seller-dashboard-heading::after { opacity: .22; }
     .seller-metric-card { gap: .65rem; padding: .88rem; }
 }
 @media (min-width: 1200px) and (max-width: 1360px), (max-width: 940px) {
@@ -136,8 +113,6 @@
     .seller-insights > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
-    .valimex-seller .seller-dashboard-heading { min-height: 0; }
-    .valimex-seller .seller-dashboard-heading::after { display: none; }
     .seller-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
     .seller-metric-card { min-height: 0; padding: .65rem; gap: .44rem; }
     .seller-metric-icon { width: 1.8rem; height: 1.8rem; flex-basis: 1.8rem; border-radius: .54rem; font-size: 1.12rem; }
