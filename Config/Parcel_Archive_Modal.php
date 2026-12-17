@@ -1,6 +1,6 @@
 <?php foreach ($archiveModalActions as $modalAction):
     [$title, $description, $label, $style, $endpoint] = match ($modalAction) {
-        'archive' => ['Supprimer le colis ?', 'Le colis disparaîtra des listes actives. Un administrateur pourra le retrouver et le restaurer dans « Archive Colis ».', 'Supprimer', 'btn-danger',
+        'archive' => ['Supprimer le colis ?', 'Ce colis sera supprimé de votre liste et ne sera plus visible dans votre espace.', 'Supprimer', 'btn-danger',
             $archiveModalRole === 'seller' ? Vendeur_URL_ . 'operations/Modifier/Parcel_Archive' : Admin_URL_ . 'operations/Edit/Archive_Colis'],
         'restore' => ['Restaurer le colis ?', 'Le colis reviendra dans les listes actives avec son statut actuel et tout son historique.', 'Restaurer', 'btn-primary', Admin_URL_ . 'operations/Edit/Restore_Parcel'],
         'delete' => ['Supprimer définitivement le colis ?', 'Le colis et son historique de suivi seront effacés définitivement. Cette action est irréversible.', 'Supprimer définitivement', 'btn-danger', Admin_URL_ . 'operations/Delete/Purge_Parcel'],
