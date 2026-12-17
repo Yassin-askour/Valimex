@@ -46,6 +46,12 @@ Hostinger’s Git deployment publishes the PHP files. Apply the database migrati
 
 Unrestricted Admins have access by default. Assign `vendors.impersonate` explicitly to managed Admins who need vendor-side action access. The old grant only allows listing vendors. The dashboard opens in a separate tab for up to ten minutes with the selected vendor’s existing permissions and ownership checks. Each browser can operate one impersonation session at a time. The single-use POST handoff expires after one minute. Open, action requests and explicit close are recorded in `account_admin_events`. Parcel events, legacy parcel history and support messages retain the acting Admin’s attribution. Returning from the vendor dashboard revokes its separate session. Admin logout also revokes the sessions it opened.
 
+### Seller parcel archives
+
+Migration `025_seller_parcel_archives.sql` enables the seller archive view. Deployments can publish the parcel list before the migration. Archive controls appear when the table is available. A table-scoped web account needs `SELECT`, `INSERT` and `UPDATE` on `seller_parcel_archives`. For managed seller accounts, grant `parcels.archive` alongside `parcels.read` if the account should archive and restore its parcels.
+
+## Admin account and background jobs
+
 To bootstrap an administrator, set `VALIMEX_ADMIN_PASSWORD` in the PowerShell process environment, run the following with your own account details, then clear the variable.
 
 ```powershell

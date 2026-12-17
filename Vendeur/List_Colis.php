@@ -1,12 +1,18 @@
 <?php
 require "Config/config.php";
 require 'operations/verify.php';
+require __DIR__ . '/includes/Parcel_Archive.php';
+
+$archivesAvailable = sellerParcelArchivesAvailable($pdo);
+$sellerArchiveView = $archivesAvailable && sellerArchiveRequested();
+$canArchive = $archivesAvailable && sellerCanArchiveParcels();
 
 if (valimexManagedAccess('seller')) {
     $workspaceRole = 'seller';
     $workspaceTitle = 'Liste des colis';
     $managedSection = 'parcels';
     $workspaceView = __DIR__ . '/../Config/Managed_Portal_View.php';
+    $workspaceScript = 'assets/js/seller-parcel-actions.js?v=1';
     require __DIR__ . '/../Config/Portal_Workspace.php';
     exit;
 }
@@ -65,6 +71,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
         }
     </style>
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-parcel-actions.css?v=1">
 </head>
 
 <body>
@@ -149,7 +156,8 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                                 <div class="col-12 col-lg-12">
                                     <div class="card mb-6 seller-parcels-card">
                                         <div class="card-header d-flex justify-content-between align-items-center flex-wrap pb-0">
-                                            <h5 class="mb-0">Expéditions</h5>
+                                            <h5 class="mb-0"><?= $sellerArchiveView ? 'Colis archivés' : 'Expéditions' ?></h5>
+                                            <?php if ($archivesAvailable) require __DIR__ . '/includes/Parcel_Archive_Tabs.php'; ?>
                                             <div class="seller-parcels-actions">
                                                 <div class="btn-group me-2 bulk-actions d-none">
                                                     <button type="button" class="btn btn-primary dropdown-toggle" id="bulkActionsDropdown" data-bs-toggle="dropdown">
@@ -165,6 +173,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                                                 <a href="Importer_Colis" class="btn btn-outline-primary"><i class="me-1 ti ti-package-import" aria-hidden="true"></i> Importer</a>
                                             </div>
                                         </div>
+                                        <div class="alert alert-success mx-3 mt-3 mb-0" id="seller-parcel-archive-feedback" role="status" tabindex="-1" hidden></div>
                                         <div class="card-datatable table-responsive pt-0">
                                             <table id="Table" class="datatables-basic table seller-parcel-table">
                                                 <thead>
@@ -179,7 +188,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                                                         <th>Téléphone</th>
                                                         <th>Note</th>
                                                         <th>Dernière action</th>
-                                                        <th>Action</th>
+                                                        <th class="seller-parcel-action-cell">Actions</th>
                                                         <th class="d-none"></th>
                                                         <th class="d-none"></th>
                                                         <th class="d-none"></th>
@@ -193,6 +202,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                             </div>
 
                             <!-- Modals Section -->
+                            <?php if ($canArchive) require __DIR__ . '/includes/Parcel_Archive_Modal.php'; ?>
                             <div class="modal fade" id="editUser2" tabindex="-1" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-centered modal-lg">
                                     <div class="modal-content">
@@ -318,6 +328,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-select/bootstrap-select.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/List_Colis-f.js"></script>
+    <script defer src="<?= Cdn_URL_ ?>assets/js/seller-parcel-actions.js?v=1"></script>
 
     <!-- Custom JS Initialization -->
     <script>
@@ -370,6 +381,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                         d.Filter4 = $("#Filter4").val();
                         d.dateType = $("#Filter5").val();
                         d.dateRange = $("#Filter6").val();
+                        d.archived = <?= $sellerArchiveView ? '"1"' : '"0"' ?>;
                     },
                 },
                 displayLength: 10,
@@ -379,6 +391,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                         next: '<i class="ti ti-chevron-right ti-sm"></i>',
                         previous: '<i class="ti ti-chevron-left ti-sm"></i>',
                     },
+                    emptyTable: <?= json_encode($sellerArchiveView ? 'Aucun colis archivé.' : 'Aucun colis actif.', JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?>,
                 },
                 order: [[9, "desc"]],
                 columns: [
@@ -389,7 +402,8 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                         render: function(data, type, row) { return '<input type="checkbox" class="row-checkbox" value="' + row[1] + '">'; }
                     },
                     { data: 0 }, { data: 1 }, { data: 2 }, { data: 3 }, { data: 4 }, 
-                    { data: 5 }, { data: 6 }, { data: 7 }, { data: 8 }, { data: 9 },
+                    { data: 5 }, { data: 6 }, { data: 7 }, { data: 8 },
+                    { data: 9, orderable: false, searchable: false, className: 'seller-parcel-action-cell' },
                     { data: 10, visible: false }, { data: 11, visible: false }, { data: 12, visible: false }
                 ]
             });

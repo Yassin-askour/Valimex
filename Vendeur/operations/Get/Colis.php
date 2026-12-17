@@ -11,6 +11,7 @@ header('Content-Type: application/json');
 require "../../Config/config.php";
 require '../verify.php';
 require __DIR__ . '/../../includes/Payment_Status.php';
+require __DIR__ . '/../../includes/Parcel_Archive.php';
 
 try {
     function utf8ize($mixed)
@@ -41,14 +42,26 @@ try {
     $dateRange = $_GET['dateRange'] ?? null;
 
     // Base query (Table expeditions)
+    $archivesAvailable = sellerParcelArchivesAvailable($pdo);
+    $archived = $archivesAvailable && sellerArchiveRequested();
+    $canArchive = $archivesAvailable && sellerCanArchiveParcels();
     $scope = 'WHERE vendeur_id = :vendeur_id';
-    if (!is_string($Filter3) || parcelStatusCode($Filter3) !== 'import_edit') {
+    if ($archivesAvailable) {
+        $scope .= ' AND ' . sellerArchiveListCondition($archived);
+    }
+    if (!$archived && (!is_string($Filter3) || parcelStatusCode($Filter3) !== 'import_edit')) {
         $scope .= " AND status_code <> 'import_edit'";
+    }
+    if (!$archived && empty($payment_demanded)) {
+        $scope .= ' AND payment_demanded = 0';
     }
     $sql = "SELECT id, tracking_code, statut, status_code, photo, client_ville, prix, title, date_livraison,
             creation_date, last_operation_date, commentaire, client_phone, client_name, statut_paiement
             FROM expeditions $scope";
     $countSql = "SELECT COUNT(*) FROM expeditions $scope";
+    $totalStmt = $pdo->prepare($countSql);
+    $totalStmt->execute([':vendeur_id' => $user_id]);
+    $totalRecords = (int) $totalStmt->fetchColumn();
 
     // Add search conditions
     $params = [':vendeur_id' => $user_id];
@@ -69,12 +82,6 @@ try {
         $sql .= " AND statut_paiement = :payment";
         $countSql .= " AND statut_paiement = :payment";
         $params[':payment'] = $Filter4;
-    }
-
-    if (empty($payment_demanded)) {
-        $sql .= " AND payment_demanded = :payment_demanded";
-        $countSql .= " AND payment_demanded = :payment_demanded";
-        $params[':payment_demanded'] = $payment_demanded;
     }
 
     // Apply date range filter
@@ -148,7 +155,7 @@ try {
     $stmt->execute();
     $Expeditions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Get total records count
+    // Count matches after search and filters within the selected list.
     $countStmt = $pdo->prepare($countSql);
     foreach ($params as $key => &$val) {
         if ($key !== ':start' && $key !== ':length') {
@@ -156,9 +163,7 @@ try {
         }
     }
     $countStmt->execute();
-    $totalRecords = $countStmt->fetchColumn();
-
-    $filteredRecords = $totalRecords;
+    $filteredRecords = (int) $countStmt->fetchColumn();
 
     // Prepare data for DataTables
     $data = [];
@@ -170,20 +175,7 @@ try {
         $photoUrl = Cdn_URL_ . ($photo === '' || $photo === 'product.png'
             ? 'assets/img/avatars/product.png'
             : 'doc/Articles/' . rawurlencode($photo));
-        $dropdownItems = "";
-        if ($Expedition["statut"] == "Brouillon") {
-            $dropdownItems .= '<a class="dropdown-item waves-effect" href="javascript:void(0);" onclick="Coli_Enregistree(\'' . $Expedition['tracking_code'] . '\')">Enregistrée</a>';
-        }
-        if ($Expedition["statut"] == "Brouillon" || $Expedition["statut"] == "En Attente Ramassage" || $Expedition["statut"] == "En Attente") {
-            $dropdownItems .= '<a class="dropdown-item waves-effect" href="Modifier_Colis?id=' . $Expedition['tracking_code'] . '">Modifier</a>';
-        }
-        if ($Expedition["statut"] == "Retour Entrepot") {
-            $dropdownItems .= '<a class="dropdown-item waves-effect" href="javascript:void(0)" onclick="Statu_Retour(\'' . $Expedition['tracking_code'] . '\', \'Demande Retour\')">Demande Retour</a>';
-            $dropdownItems .= '<a href="javascript:void(0)" class="dropdown-item Relancer" data-id="' . $Expedition['tracking_code'] . '" data-bs-toggle="modal" data-bs-target="#Relancer">Relancer</a>';
-        }
-        if ($Expedition["statut"] == "Demande Retour") {
-            $dropdownItems .= '<a class="dropdown-item waves-effect" href="javascript:void(0)" onclick="Statu_Retour(\'' . $Expedition['tracking_code'] . '\', \'Retourné\')">Retourné</a>';
-        }
+        require __DIR__ . '/../../includes/Parcel_Row_Actions.php';
         
         $data[] = [
             $Expedition["photo"] ? '
@@ -212,25 +204,7 @@ try {
             </ul>',
             $escape(mb_strimwidth($comment, 0, 23, '…', 'UTF-8')),
             (new DateTime($Expedition['last_operation_date']))->format('d/m/Y H:i'),
-            '<div class="d-flex align-items-center">
-                <a href="javascript:void(0);" class="btn-historique btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill" data-bs-toggle="modal" data-bs-target="#editUser2" title="Activité d\'expédition" data-id="' . $Expedition['tracking_code'] . '"><i class="ti ti-eye ti-md"></i></a>
-                <div class="dropdown">
-                    <button class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-printer ti-md"></i></button>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="' . parcelText(valimexSellerLabelUrl('Etiquette_A4', ['id' => $Expedition['tracking_code']])) . '" target="_blank">Étiquettes A4</a>
-                        <a class="dropdown-item" href="' . parcelText(valimexSellerLabelUrl('Etiquette_10cm', ['id' => $Expedition['tracking_code']])) . '" target="_blank">Étiquettes 10cm * 7cm</a>
-                        <a class="dropdown-item" href="' . parcelText(valimexSellerLabelUrl('Etiquette_Carre', ['id' => $Expedition['tracking_code']])) . '" target="_blank">Étiquettes 10cm * 10cm</a>
-                    </div>
-                </div>
-                <div class="dropdown">
-                    <button class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical ti-md"></i></button>
-                    <div class="dropdown-menu">
-                        ' . $dropdownItems . '
-                        <a href="javascript:void(0)" class="dropdown-item Ajouter_Commentaire" data-id="' . htmlspecialchars($Expedition['tracking_code']) . '" data-bs-toggle="modal" data-bs-target="#Ajouter_Commentaire">Ajouter Un Commentaire</a>
-                        <a class="dropdown-item" href="Detail_Commande?id=' . htmlspecialchars($Expedition['tracking_code']) . '">Détails</a>
-                    </div>
-                </div>
-            </div>',
+            $rowActions,
             '<span class="d-none">' . ($Expedition["date_livraison"] ?? '') . '</span>',
             '<span class="d-none">' . ($Expedition["creation_date"] ?? '') . '</span>',
             '<span class="d-none">' . ($Expedition["last_operation_date"] ?? '') . '</span>',
