@@ -27,7 +27,7 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     $statusColor = $classList[$Ramassage["statu"]] ?? 'info';
 
     // 2. Récupération des Colis depuis la NOUVELLE table 'expeditions'
-    $sql_colis = "SELECT id, tracking_code, photo, title, prix, quantites, is_fragile, is_ouvrable, is_echange FROM expeditions WHERE bon_ramassage_ref = :bon_ramassage_ref AND vendeur_id = :vendeur_id ORDER BY id DESC";
+    $sql_colis = "SELECT id, tracking_code, photo, title, prix, quantites, is_fragile, is_ouvrable, is_echange FROM active_expeditions WHERE bon_ramassage_ref = :bon_ramassage_ref AND vendeur_id = :vendeur_id ORDER BY id DESC";
     $stmt_colis = $pdo->prepare($sql_colis);
     $stmt_colis->execute([':bon_ramassage_ref' => $ramassage_id, ':vendeur_id' => $user_id]);
     $Colis_List = $stmt_colis->fetchAll(PDO::FETCH_ASSOC);

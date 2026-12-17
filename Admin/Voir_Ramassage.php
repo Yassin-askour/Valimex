@@ -37,7 +37,7 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     }
 
     // 2. Récupération des Colis depuis la NOUVELLE table 'expeditions'
-    $sql_colis = "SELECT id, tracking_code, photo, title, prix, quantites, is_fragile, is_ouvrable, is_echange FROM expeditions WHERE bon_ramassage_id = :bon_ramassage_ref ORDER BY id DESC";
+    $sql_colis = "SELECT id, tracking_code, photo, title, prix, quantites, is_fragile, is_ouvrable, is_echange FROM active_expeditions WHERE bon_ramassage_id = :bon_ramassage_ref ORDER BY id DESC";
     $stmt_colis = $pdo->prepare($sql_colis);
     $stmt_colis->execute([':bon_ramassage_ref' => $ramassage_id]);
     $Colis_List = $stmt_colis->fetchAll(PDO::FETCH_ASSOC);

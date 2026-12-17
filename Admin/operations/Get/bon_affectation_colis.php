@@ -16,7 +16,7 @@ if (isset($_GET["bon_livraison"])) {
     try {
         // تحضير الاستعلام بشكل آمن
         $placeholders = implode(',', array_fill(0, count($ColisIds), '?')); // إنشاء قوالب الاستعلام
-        $stmt = $pdo->prepare("SELECT * FROM colis WHERE colis_id IN ($placeholders)");
+        $stmt = $pdo->prepare("SELECT * FROM active_legacy_parcels WHERE colis_id IN ($placeholders)");
         $stmt->execute($ColisIds); // تمرير القيم كمعاملات منفصلة
         $colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
         echo json_encode($colis);

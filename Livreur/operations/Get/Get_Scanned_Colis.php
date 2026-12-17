@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         client_ville, 
                         prix, 
                         statut, status_code 
-                    FROM expeditions 
+                    FROM active_expeditions
                     WHERE bon_distribution_id = :bon_id AND EXISTS (SELECT 1 FROM bon_distribution b WHERE b.id = :bon_id AND b.livreur_id = :courier) 
                     ORDER BY last_operation_date DESC";
             

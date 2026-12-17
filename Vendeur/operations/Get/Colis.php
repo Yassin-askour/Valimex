@@ -42,23 +42,18 @@ try {
     $dateRange = $_GET['dateRange'] ?? null;
 
     // Base query (Table expeditions)
-    $archivesAvailable = sellerParcelArchivesAvailable($pdo);
-    $archived = $archivesAvailable && sellerArchiveRequested();
-    $canArchive = $archivesAvailable && sellerCanArchiveParcels();
+    $canArchive = sellerCanArchiveParcels();
     $scope = 'WHERE vendeur_id = :vendeur_id';
-    if ($archivesAvailable) {
-        $scope .= ' AND ' . sellerArchiveListCondition($archived);
-    }
-    if (!$archived && (!is_string($Filter3) || parcelStatusCode($Filter3) !== 'import_edit')) {
+    if (!is_string($Filter3) || parcelStatusCode($Filter3) !== 'import_edit') {
         $scope .= " AND status_code <> 'import_edit'";
     }
-    if (!$archived && empty($payment_demanded)) {
+    if (empty($payment_demanded)) {
         $scope .= ' AND payment_demanded = 0';
     }
     $sql = "SELECT id, tracking_code, statut, status_code, photo, client_ville, prix, title, date_livraison,
             creation_date, last_operation_date, commentaire, client_phone, client_name, statut_paiement
-            FROM expeditions $scope";
-    $countSql = "SELECT COUNT(*) FROM expeditions $scope";
+            FROM active_expeditions $scope";
+    $countSql = "SELECT COUNT(*) FROM active_expeditions $scope";
     $totalStmt = $pdo->prepare($countSql);
     $totalStmt->execute([':vendeur_id' => $user_id]);
     $totalRecords = (int) $totalStmt->fetchColumn();

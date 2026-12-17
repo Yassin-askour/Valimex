@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($hub_id > 0) {
         try {
             $sql = 'SELECT e.tracking_code, e.client_name, e.client_phone, e.client_ville, e.prix, e.statut, e.status_code
-                FROM expeditions e JOIN hubs h ON h.id = e.hub_id
+                FROM active_expeditions e JOIN hubs h ON h.id = e.hub_id
                 WHERE e.hub_id = :hub_id AND COALESCE(e.livreur_id, 0) = 0 AND e.bon_distribution_id IS NULL AND '
                 . adminDispatchReadySql() . ' ORDER BY e.creation_date DESC';
 

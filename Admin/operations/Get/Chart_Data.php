@@ -13,7 +13,7 @@ try {
         SELECT DATE(creation_date) AS day, SUM(status_code = 'delivered') AS delivered,
             SUM(status_code = 'cancelled') AS cancelled, SUM(status_code = 'refused') AS refused,
             SUM(s.phase = 'return') AS returned
-        FROM expeditions e JOIN parcel_statuses s ON s.code = e.status_code
+        FROM active_expeditions e JOIN parcel_statuses s ON s.code = e.status_code
         WHERE creation_date >= CURDATE() - INTERVAL ? DAY GROUP BY DATE(creation_date)
     ), verification_counts AS (
         SELECT DATE(date_creation) AS day, SUM(num_colis_bon_verification) AS verified

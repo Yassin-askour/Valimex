@@ -10,18 +10,18 @@ $livreurs_list = $stmtLivreurs->fetchAll(PDO::FETCH_ASSOC);
 // On considère que les statuts de retour sont : Retour, Annulé, Refusé
 // Si tu as d'autres statuts, modifie la condition IN(...)
 $stmtColis = $pdo->prepare("SELECT e.id, e.tracking_code, e.client_name, e.client_phone, e.client_ville, e.livreur_name, e.livreur_id, e.bon_distribution_ref, e.prix, e.tarif, e.statut, e.creation_date, l.nom_complet as livreur_nom
-    FROM expeditions e LEFT JOIN livreurs l ON e.livreur_id = l.id WHERE e.statut IN ('Retour', 'Annulé', 'Refusé', 'Retour en stock') AND e.livreur_id IS NOT NULL AND bon_retour_livreur_id IS NOT NULL ORDER BY e.creation_date DESC
+    FROM active_expeditions e LEFT JOIN livreurs l ON e.livreur_id = l.id WHERE e.statut IN ('Retour', 'Annulé', 'Refusé', 'Retour en stock') AND e.livreur_id IS NOT NULL AND bon_retour_livreur_id IS NOT NULL ORDER BY e.creation_date DESC
 ");
 $stmtColis->execute();
 $colis_list = $stmtColis->fetchAll(PDO::FETCH_ASSOC);
 $total_retour = count($colis_list);
 
 // --- Stats : Annulé ---
-$stmtAnnule = $pdo->query("SELECT COUNT(*) FROM expeditions WHERE statut = 'Annulé' AND livreur_id IS NOT NULL AND bon_retour_livreur_id IS NOT NULL");
+$stmtAnnule = $pdo->query("SELECT COUNT(*) FROM active_expeditions WHERE statut = 'Annulé' AND livreur_id IS NOT NULL AND bon_retour_livreur_id IS NOT NULL");
 $total_annule = $stmtAnnule->fetchColumn();
 
 // --- Stats : Refusé ---
-$stmtRefuse = $pdo->query("SELECT COUNT(*) FROM expeditions WHERE statut = 'Refusé' AND livreur_id IS NOT NULL AND bon_retour_livreur_id IS NOT NULL");
+$stmtRefuse = $pdo->query("SELECT COUNT(*) FROM active_expeditions WHERE statut = 'Refusé' AND livreur_id IS NOT NULL AND bon_retour_livreur_id IS NOT NULL");
 $total_refuse = $stmtRefuse->fetchColumn();
 
 // Mapping des classes de badges selon le statut

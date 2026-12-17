@@ -26,7 +26,7 @@ $bon_id = (int)$bon['id'];
 $stmtColis = $pdo->prepare("
     SELECT id, tracking_code, client_name, client_phone, client_ville, livreur_name,
            prix, statut, status_code, creation_date
-    FROM expeditions
+    FROM active_expeditions
     WHERE bon_retour_livreur_id = :bon_id
       AND status_code IN ('cancelled', 'refused')
     ORDER BY creation_date DESC
@@ -38,7 +38,7 @@ $colis_list = $stmtColis->fetchAll(PDO::FETCH_ASSOC);
 $stmtDone = $pdo->prepare("
     SELECT id, tracking_code, client_name, client_phone, client_ville, livreur_name,
            prix, statut, status_code, creation_date
-    FROM expeditions
+    FROM active_expeditions
     WHERE bon_retour_livreur_id = :bon_id
       AND status_code NOT IN ('cancelled', 'refused')
     ORDER BY last_operation_date DESC

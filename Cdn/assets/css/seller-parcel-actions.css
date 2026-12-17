@@ -11,21 +11,28 @@
     justify-content: center;
 }
 
-.valimex-seller .seller-parcel-table .seller-parcel-menu-trigger {
+.seller-parcel-menu-trigger {
     width: 44px;
     height: 44px;
 }
 
 .seller-parcel-menu {
+    --row-menu-surface: var(--seller-panel, var(--admin-panel, #fff));
+    --row-menu-ink: var(--seller-ink, var(--admin-ink, #211a33));
+    --row-menu-border: var(--seller-line, var(--admin-line, #d7cbef));
+    --row-menu-accent: var(--seller-accent-ink, var(--admin-link, #5734ae));
+    --row-menu-muted: var(--seller-muted, var(--admin-muted, #59516a));
+    --row-menu-hover: var(--seller-accent-soft, var(--admin-accent-soft, #e8ddf8));
+    --row-menu-focus: var(--seller-focus, var(--admin-focus, #623db7));
     position: fixed;
     z-index: 1040;
     width: min(17rem, calc(100vw - 16px));
     padding: .35rem;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border: 1px solid var(--seller-line);
+    border: 1px solid var(--row-menu-border);
     border-radius: .75rem;
-    background: var(--seller-panel);
+    background: var(--row-menu-surface);
     box-shadow: 0 10px 30px rgba(32, 24, 45, .18);
 }
 
@@ -41,7 +48,7 @@
     border: 0;
     border-radius: .4rem;
     background: transparent;
-    color: var(--seller-ink);
+    color: var(--row-menu-ink);
     font: inherit;
     font-size: .875rem;
     line-height: 1.35;
@@ -54,26 +61,24 @@
 .seller-parcel-menu-item .ti { flex: 0 0 1.15rem; font-size: 1.1rem; }
 
 .seller-parcel-menu-item:is(:hover, :focus-visible) {
-    background: var(--seller-accent-soft);
-    color: var(--seller-accent-ink);
+    background: var(--row-menu-hover);
+    color: var(--row-menu-accent);
 }
 
 .seller-parcel-menu-item:focus-visible {
-    outline: 2px solid var(--seller-focus);
+    outline: 2px solid var(--row-menu-focus);
     outline-offset: -2px;
 }
 
 .seller-parcel-menu-group {
     margin-top: .25rem;
     padding-top: .25rem;
-    border-top: 1px solid var(--seller-line);
+    border-top: 1px solid var(--row-menu-border);
 }
 
 .seller-parcel-menu-label {
     padding: .35rem .6rem .1rem;
-    color: var(--seller-muted);
+    color: var(--row-menu-muted);
     font-size: .76rem;
     font-weight: 650;
 }
-
-.seller-parcel-menu-accent { color: var(--seller-accent-ink); }

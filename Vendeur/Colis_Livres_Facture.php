@@ -5,7 +5,7 @@ require 'operations/verify.php';
 // Fetch Facturés (Livrés & Facturés)
 $sql = "SELECT id, tracking_code, client_name, client_phone, client_ville, client_adresse, 
                prix, tarif, statut, statut_paiement, creation_date, commentaire 
-        FROM expeditions 
+        FROM active_expeditions
         WHERE vendeur_id = :vendeur_id 
         AND statut = 'Livré' 
         AND statut_paiement = 'Facturé' 

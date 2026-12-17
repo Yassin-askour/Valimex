@@ -19,8 +19,8 @@ try {
 
 
     // Base query
-    $sql = "SELECT * FROM colis WHERE payment = 'Non Payé' AND status_code = 'delivered'";
-    $countSql = "SELECT COUNT(*) FROM colis WHERE payment = 'Non Payé' AND status_code = 'delivered'";
+    $sql = "SELECT * FROM active_legacy_parcels WHERE payment = 'Non Payé' AND status_code = 'delivered'";
+    $countSql = "SELECT COUNT(*) FROM active_legacy_parcels WHERE payment = 'Non Payé' AND status_code = 'delivered'";
     
     // Apply column filters
     if (!empty($Filter1)) {

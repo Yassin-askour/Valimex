@@ -55,10 +55,11 @@ function Sauvegarder(
         $Vendeur_id = $seller['id'];
         $nom_store = $seller['nom_store'];
         $Vendeur_telephone = $seller['telephone'];
-        $lock = $pdo->prepare('SELECT tracking_code, status_code, vendeur_id FROM expeditions WHERE multi_colis_id = ? FOR UPDATE');
+        $lock = $pdo->prepare('SELECT tracking_code, status_code, vendeur_id, is_archive FROM expeditions WHERE multi_colis_id = ? FOR UPDATE');
         $lock->execute([$uniq_id]);
         $existing = [];
         foreach ($lock->fetchAll(PDO::FETCH_ASSOC) as $parcel) {
+            if ((int) $parcel['is_archive'] !== 0) throw new DomainException('Restaurez les colis archivés avant de modifier ce lot.');
             if ((int) $parcel['vendeur_id'] !== (int) $Vendeur_id || !in_array($parcel['status_code'], ['draft','import_edit'], true)) {
                 throw new DomainException('Un colis de ce lot a déjà quitté la préparation.');
             }
@@ -67,7 +68,7 @@ function Sauvegarder(
 
         // Si tous les colis ont été supprimés
         if ($CountColis == 0) {
-            $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ?")->execute([$uniq_id]);
+            $pdo->prepare("DELETE FROM expeditions WHERE is_archive = 0 AND multi_colis_id = ?")->execute([$uniq_id]);
             $pdo->prepare("DELETE FROM multi_colis WHERE uniq_id = ?")->execute([$uniq_id]);
             $pdo->commit();
             jsonResponse('redirect', "Tous les colis ont été supprimés. L'enregistrement a été complètement effacé.");
@@ -88,11 +89,11 @@ function Sauvegarder(
         // Supprimer les expéditions retirées (corbeille)
         if (!empty($submitted_ids)) {
             $placeholders = implode(',', array_fill(0, count($submitted_ids), '?'));
-            $stmtDel = $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ? AND tracking_code NOT IN ($placeholders)");
+            $stmtDel = $pdo->prepare("DELETE FROM expeditions WHERE is_archive = 0 AND multi_colis_id = ? AND tracking_code NOT IN ($placeholders)");
             $params = array_merge([$uniq_id], $submitted_ids);
             $stmtDel->execute($params);
         } else {
-            $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ?")->execute([$uniq_id]);
+            $pdo->prepare("DELETE FROM expeditions WHERE is_archive = 0 AND multi_colis_id = ?")->execute([$uniq_id]);
         }
 
         $cityMatches = valimexCityIndex(valimexCityCatalog($pdo));

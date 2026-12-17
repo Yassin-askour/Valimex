@@ -7,20 +7,20 @@ $startDate = date('Y-m-d H:i:s', strtotime("-$days days"));
 $endDate = date('Y-m-d H:i:s');
 
 // Livré =============================================================
-    $queryLivre = $pdo->prepare("SELECT last_operation_date FROM expeditions WHERE status_code = 'delivered' 
+    $queryLivre = $pdo->prepare("SELECT last_operation_date FROM active_expeditions WHERE status_code = 'delivered'
         AND vendeur_id = :vendeur_id AND last_operation_date BETWEEN :start AND :end");
     $queryLivre->execute([':vendeur_id' => $user_id, ':start' => $startDate, ':end' => $endDate]);
     $resultsLivre = $queryLivre->fetchAll(PDO::FETCH_COLUMN);
 
 // Annulé ==========================================================
-    $queryAnnule = $pdo->prepare("SELECT last_operation_date FROM expeditions WHERE status_code = 'cancelled' 
+    $queryAnnule = $pdo->prepare("SELECT last_operation_date FROM active_expeditions WHERE status_code = 'cancelled'
         AND vendeur_id = :vendeur_id AND last_operation_date BETWEEN :start AND :end");
     $queryAnnule->execute([':vendeur_id' => $user_id, ':start' => $startDate, ':end' => $endDate]);
     $resultsAnnule = $queryAnnule->fetchAll(PDO::FETCH_COLUMN);
 
 // Refusés =============================================================
     // ملاحظة: تم تصحيح 'Refuse' إلى 'Refusé' باش تطابق الطابل الجديدة
-    $queryRefuses = $pdo->prepare("SELECT last_operation_date FROM expeditions WHERE status_code = 'refused' 
+    $queryRefuses = $pdo->prepare("SELECT last_operation_date FROM active_expeditions WHERE status_code = 'refused'
         AND vendeur_id = :vendeur_id AND last_operation_date BETWEEN :start AND :end");
     $queryRefuses->execute([':vendeur_id' => $user_id, ':start' => $startDate, ':end' => $endDate]);
     $resultsRefuses = $queryRefuses->fetchAll(PDO::FETCH_COLUMN);

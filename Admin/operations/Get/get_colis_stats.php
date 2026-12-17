@@ -12,7 +12,7 @@ if (!isset($_SESSION['user_id'])) {
 $sql = "SELECT COUNT(*) as total_colis,
             SUM(CASE WHEN status_code = 'delivered' THEN 1 ELSE 0 END) as total_livre,
             SUM(CASE WHEN status_code IN ('cancelled','refused') THEN 1 ELSE 0 END) as total_annule,
-            SUM(CASE WHEN status_code = 'delivered' THEN frais_livreur ELSE 0 END) as total_revenu FROM colis";
+            SUM(CASE WHEN status_code = 'delivered' THEN frais_livreur ELSE 0 END) as total_revenu FROM active_legacy_parcels";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $result = $stmt->fetch(PDO::FETCH_ASSOC);

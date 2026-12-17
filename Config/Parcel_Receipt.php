@@ -215,7 +215,7 @@ function parcelReceiptScan(PDO $pdo, string $reference, string $tracking, string
             if ($saved['outcome'] !== 'added') return new ParcelReceiptScanError($saved['outcome'], $saved['reason']);
             $query->execute([$tracking]);
             $parcel = $query->fetch(PDO::FETCH_ASSOC);
-            if (!$parcel || (int) $parcel['bon_reception_id'] !== (int) $receipt['id']) {
+            if (!$parcel || (int) $parcel['is_archive'] !== 0 || (int) $parcel['bon_reception_id'] !== (int) $receipt['id']) {
                 return new ParcelReceiptScanError('obsolete', 'Cette tentative a déjà été traitée. Actualisez le bon.');
             }
             return parcelReceiptResult($parcel);
@@ -227,6 +227,7 @@ function parcelReceiptScan(PDO $pdo, string $reference, string $tracking, string
         $query->execute([$tracking]);
         $parcel = $query->fetch(PDO::FETCH_ASSOC);
         if (!$parcel) return $reject('not_found', 'Aucun colis ne correspond à ce code de suivi.');
+        if ((int) $parcel['is_archive'] !== 0) return $reject('ineligible', 'Ce colis est archivé. Un administrateur peut le restaurer.', $parcel);
 
         $claim = $pdo->prepare('SELECT bon_reception_id FROM bon_reception_colis WHERE open_colis_id = ? FOR UPDATE');
         $claim->execute([$parcel['id']]);

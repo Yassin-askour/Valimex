@@ -23,7 +23,7 @@ $search_id = $_GET["id"];
 
 try {
     // 1. Récupérer le colis depuis table expeditions
-    $stmt = $pdo->prepare("SELECT * FROM expeditions WHERE (id = ? OR tracking_code = ?) AND livreur_id = ? LIMIT 1");
+    $stmt = $pdo->prepare("SELECT * FROM active_expeditions WHERE (id = ? OR tracking_code = ?) AND livreur_id = ? LIMIT 1");
     $stmt->execute([$search_id, $search_id, $user_id]);
     $Colis = $stmt->fetch(PDO::FETCH_ASSOC);
 

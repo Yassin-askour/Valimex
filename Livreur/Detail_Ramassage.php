@@ -17,7 +17,7 @@ if (isset($_GET["id"])) {
 
     $colisList = array_map('trim', $colisList);
     $placeholders = implode(',', array_fill(0, count($colisList), '?'));
-    $sql = "SELECT * FROM colis WHERE colis_id IN ($placeholders) ORDER BY id DESC";
+    $sql = "SELECT * FROM active_legacy_parcels WHERE colis_id IN ($placeholders) ORDER BY id DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute($colisList);
     $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);

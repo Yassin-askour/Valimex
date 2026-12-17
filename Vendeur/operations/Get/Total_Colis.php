@@ -26,7 +26,7 @@ if ($statut) {
 }
 
 // ✅ الاستعلام الحالي (من طابل expeditions)
-$sqlCurrent = "SELECT COUNT(*) AS total FROM expeditions WHERE $whereClause";
+$sqlCurrent = "SELECT COUNT(*) AS total FROM active_expeditions WHERE $whereClause";
 $stmtCurrent = $pdo->prepare($sqlCurrent);
 
 $paramsCurrent = [
@@ -40,7 +40,7 @@ $stmtCurrent->execute($paramsCurrent);
 $currentTotal = $stmtCurrent->fetchColumn();
 
 // ✅ الاستعلام السابق (من طابل expeditions)
-$sqlPrevious = "SELECT COUNT(*) AS total FROM expeditions WHERE $whereClause";
+$sqlPrevious = "SELECT COUNT(*) AS total FROM active_expeditions WHERE $whereClause";
 $stmtPrevious = $pdo->prepare($sqlPrevious);
 
 $paramsPrevious = [

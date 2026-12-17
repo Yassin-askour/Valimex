@@ -16,8 +16,8 @@ $history = array_map(static function (array $event): array {
         'status_label' => parcelStatusView($event['status_code'], $event['statu'])['label'],
         'status_style' => parcelStatusStyle($event['status_code']),
         'date_text' => $event['date_text'], 'commentaire' => $event['description'],
-        'location' => $event['location'], 'fille' => null, 'action_par' => '',
+        'location' => $event['location'], 'fille' => null, 'action_par' => $event['action_par'],
     ];
-}, parcelTrackingTimeline($pdo, $parcel));
+}, parcelTrackingTimeline($pdo, $parcel, includeArchiveEvents: true));
 echo json_encode($history, JSON_INVALID_UTF8_SUBSTITUTE);
 

@@ -11,7 +11,7 @@ function findSellerParcel(PDO $pdo, $sellerId, string $code): ?array
             CASE WHEN is_echange THEN 'oui' ELSE 'no' END AS echange,
             CASE WHEN is_essayage THEN 'oui' ELSE 'no' END AS essayage,
             DATE_FORMAT(creation_date, '%d/%m/%Y %H:%i') AS creation_date_text
-        FROM expeditions WHERE tracking_code = :code AND vendeur_id = :seller");
+        FROM active_expeditions expeditions WHERE tracking_code = :code AND vendeur_id = :seller");
     $stmt->execute([':code' => $code, ':seller' => $sellerId]);
     $parcel = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -20,7 +20,7 @@ function findSellerParcel(PDO $pdo, $sellerId, string $code): ?array
         return $parcel;
     }
 
-    $stmt = $pdo->prepare('SELECT * FROM colis WHERE colis_id = :code AND vendeur_id = :seller');
+    $stmt = $pdo->prepare('SELECT * FROM active_legacy_parcels WHERE colis_id = :code AND vendeur_id = :seller');
     $stmt->execute([':code' => $code, ':seller' => $sellerId]);
     $parcel = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$parcel) {

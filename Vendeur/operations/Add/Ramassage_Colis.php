@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $placeholders = implode(',', array_fill(0, $Colis_Number, '?'));
         $details = $pdo->prepare("SELECT e.tracking_code, e.statut, e.zone_livraison_id, e.ville_livraison_id,
                 e.tarif_confirme_at, e.tarif, e.frais_retour, e.frais_refus, e.delai_min_confirme, e.delai_max_confirme
-            FROM expeditions e
+            FROM active_expeditions e
             WHERE e.vendeur_id = ? AND e.tracking_code IN ($placeholders)
             ORDER BY e.id FOR UPDATE");
         $details->execute(array_merge([$user_id], $tracking_codes));

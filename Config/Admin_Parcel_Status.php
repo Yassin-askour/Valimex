@@ -2,7 +2,7 @@
 
 function adminDispatchReadySql(): string
 {
-    return "e.status_code = 'at_hub' AND (e.ville_livraison_id = h.ville_id
+    return "e.is_archive = 0 AND e.status_code = 'at_hub' AND (e.ville_livraison_id = h.ville_id
         OR (COALESCE(e.ville_livraison_id, 0) = 0 AND e.statut = 'Reçu Ville'))
         AND NOT EXISTS (SELECT 1 FROM bon_reception_colis reception_claim WHERE reception_claim.open_colis_id = e.id)";
 }

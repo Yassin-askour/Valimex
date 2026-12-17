@@ -7,6 +7,7 @@ $adminMenu = [
         ['Colis', 'ti-package', [
             'Colis_Info' => 'Suivi d’un colis',
             'Liste_Colis' => 'Liste des colis',
+            'Archive_Colis' => 'Archive Colis',
             'Ajouter_Colis' => 'Ajouter un colis',
             'import_Colis' => 'Importer des colis',
         ]],
@@ -101,6 +102,7 @@ $adminActiveRoute = $adminChildPages[$adminRoute][0] ?? $adminRoute;
 $adminParcelMenuIcons = [
     'Colis_Info' => 'ti-list-search',
     'Liste_Colis' => 'ti-list-details',
+    'Archive_Colis' => 'ti-archive',
     'Ajouter_Colis' => 'ti-square-plus',
     'import_Colis' => 'ti-package-export',
 ];

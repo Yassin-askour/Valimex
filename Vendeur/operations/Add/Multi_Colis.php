@@ -159,8 +159,11 @@ function Sauvegarder(
             $pdo->rollBack();
             valimexDenyAccess();
         }
+        $archives = $pdo->prepare('SELECT id FROM expeditions WHERE multi_colis_id = ? AND is_archive <> 0 LIMIT 1 FOR UPDATE');
+        $archives->execute([$uniq_id]);
+        if ($archives->fetchColumn()) throw new DomainException('Ce lot contient des colis archivés. Contactez l’administration pour les restaurer.');
         $pdo->prepare('DELETE FROM multi_colis WHERE uniq_id = ? AND vendeur_id = ?')->execute([$uniq_id, $Vendeur_id]);
-        $pdo->prepare('DELETE FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ?')->execute([$uniq_id, $Vendeur_id]);
+        $pdo->prepare('DELETE FROM expeditions WHERE is_archive = 0 AND multi_colis_id = ? AND vendeur_id = ?')->execute([$uniq_id, $Vendeur_id]);
 
         // 2. Enregistrement dans multi_colis (Uniquement si en modification)
         if ($statut === "En Modification") {

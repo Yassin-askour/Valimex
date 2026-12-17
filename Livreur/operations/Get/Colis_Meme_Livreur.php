@@ -13,7 +13,7 @@ if (isset($_GET["bon_livraison"])) {
     $Bon = $stmt->fetch(PDO::FETCH_ASSOC);
 
 
-    $query = "SELECT * FROM colis WHERE livreur_id = :livreur_id AND bon_livraison_sous_livreur IS NULL";
+    $query = "SELECT * FROM active_legacy_parcels WHERE livreur_id = :livreur_id AND bon_livraison_sous_livreur IS NULL";
     $stmt = $pdo->prepare($query);
     $stmt->execute(['livreur_id' => $user_id]);
     $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);

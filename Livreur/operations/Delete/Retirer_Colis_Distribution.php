@@ -110,7 +110,7 @@ try {
     $stmtDispo = $pdo->prepare("
         SELECT COUNT(*)
         FROM expeditions
-        WHERE hub_id = ?
+        WHERE is_archive = 0 AND hub_id = ?
         AND statut = 'Reçu Ville'
         AND bon_distribution_id IS NULL
     ");

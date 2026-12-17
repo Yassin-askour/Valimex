@@ -13,15 +13,15 @@ function sellerDashboardData(PDO $pdo, int $sellerId, DateTimeImmutable $today, 
         $stmt->execute($params);
         return $stmt;
     };
-    $current = $run("SELECT status_code, COUNT(*) FROM expeditions WHERE $cohort GROUP BY status_code", $range)
+    $current = $run("SELECT status_code, COUNT(*) FROM active_expeditions WHERE $cohort GROUP BY status_code", $range)
         ->fetchAll(PDO::FETCH_KEY_PAIR);
-    $prior = $run("SELECT status_code, COUNT(*) FROM expeditions WHERE $cohort GROUP BY status_code",
+    $prior = $run("SELECT status_code, COUNT(*) FROM active_expeditions WHERE $cohort GROUP BY status_code",
         [$sellerId, $previous->format('Y-m-d'), $start->format('Y-m-d')])->fetchAll(PDO::FETCH_KEY_PAIR);
     $recent = $run("SELECT tracking_code, client_name, client_ville, status_code, statut, last_operation_date
-        FROM expeditions WHERE $cohort ORDER BY creation_date DESC, id DESC LIMIT 6", $range)->fetchAll();
-    $created = $run("SELECT DATE(creation_date), COUNT(*) FROM expeditions WHERE $cohort GROUP BY DATE(creation_date)", $range)
+        FROM active_expeditions WHERE $cohort ORDER BY creation_date DESC, id DESC LIMIT 6", $range)->fetchAll();
+    $created = $run("SELECT DATE(creation_date), COUNT(*) FROM active_expeditions WHERE $cohort GROUP BY DATE(creation_date)", $range)
         ->fetchAll(PDO::FETCH_KEY_PAIR);
-    $delivered = $run("SELECT DATE(date_livraison), COUNT(*) FROM expeditions WHERE $cohort
+    $delivered = $run("SELECT DATE(date_livraison), COUNT(*) FROM active_expeditions WHERE $cohort
         AND status_code = 'delivered' AND date_livraison >= ? AND date_livraison < ? GROUP BY DATE(date_livraison)",
         [...$range, $range[1], $range[2]])->fetchAll(PDO::FETCH_KEY_PAIR);
 

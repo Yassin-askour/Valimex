@@ -131,17 +131,20 @@ function parcelEventDescription(string $raw, string $kind): string
         'recipient_details' => 'Coordonnées de livraison mises à jour.',
         'rescheduled' => 'Nouvelle date de livraison enregistrée.',
         'document_change' => 'Référence opérationnelle modifiée.',
+        'archived' => 'Colis déplacé vers les archives.',
+        'restored' => 'Colis restauré dans les listes actives.',
     ];
     return $labels[$kind] ?? PARCEL_RECEIPT_LABELS[$raw] ?? parcelCatalog()['aliases'][parcelStatusKey($raw)]['event_label']
         ?? 'Activité enregistrée dans le suivi.';
 }
 
-function parcelTrackingTimeline(PDO $pdo, array $parcel, bool $staff = false): array
+function parcelTrackingTimeline(PDO $pdo, array $parcel, bool $staff = false, bool $includeArchiveEvents = false): array
 {
     $source = $parcel['source'] ?? 'expeditions';
     $tracking = $parcel['tracking_code'] ?? $parcel['colis_id'];
+    $visibility = $includeArchiveEvents ? "(customer_visible = 1 OR kind IN ('archived', 'restored'))" : 'customer_visible = 1';
     $stmt = $pdo->prepare('SELECT * FROM parcel_events WHERE parcel_source = ? AND parcel_id = ?'
-        . ($staff ? '' : ' AND customer_visible = 1') . ' ORDER BY happened_at DESC, id DESC');
+        . ($staff ? '' : ' AND ' . $visibility) . ' ORDER BY happened_at DESC, id DESC');
     $stmt->execute([$source, $parcel['id']]);
     $timeline = [];
     $seenStates = [];
@@ -149,7 +152,8 @@ function parcelTrackingTimeline(PDO $pdo, array $parcel, bool $staff = false): a
         $state = $row['status_code'];
         $raw = $row['legacy_status'];
         $occurred = $row['happened_at'];
-        $seenStates[parcelStatusKey($raw)][] = count($timeline);
+        $archiveEvent = in_array($row['kind'], ['archived', 'restored'], true);
+        if (!$archiveEvent) $seenStates[parcelStatusKey($raw)][] = count($timeline);
         $hasLocation = !empty($row['hub_id']) || in_array($state, ['out_for_delivery','postponed','delivery_issue','delivered','refused'], true);
         $row['date_text'] = date('d/m/Y H:i', strtotime($occurred));
         $row['statu'] = $raw;
@@ -158,6 +162,9 @@ function parcelTrackingTimeline(PDO $pdo, array $parcel, bool $staff = false): a
             : (!empty($row['hub_id']) && $row['city'] ? 'Dépôt de ' . $row['city'] : $row['city'])) : '';
         $row['commentaire'] = $staff ? ($row['note'] ?? '') : '';
         $row['action_par'] = $staff ? $row['actor_role'] . ($row['actor_id'] ? ' #' . $row['actor_id'] : '') : '';
+        if (!$staff && $archiveEvent) {
+            $row['action_par'] = $row['actor_role'] === 'admin' ? 'Administration' : 'Vendeur';
+        }
         $row['fille'] = null;
         $row['timestamp'] = strtotime($occurred);
         $timeline[] = $row;

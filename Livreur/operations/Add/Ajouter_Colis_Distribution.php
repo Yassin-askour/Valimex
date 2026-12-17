@@ -71,7 +71,7 @@ try {
                 SELECT 1 FROM bon_reception_colis m WHERE m.open_colis_id = e.id
             ) AS reception_open
             FROM expeditions e
-            WHERE e.tracking_code = :code
+            WHERE e.tracking_code = :code AND e.is_archive = 0
             LIMIT 1
             FOR UPDATE
         ");
@@ -143,7 +143,7 @@ try {
 
     $stmt_d = $pdo->prepare("
         SELECT COUNT(*) FROM expeditions 
-        WHERE hub_id = ? AND statut = 'Reçu Ville' 
+        WHERE is_archive = 0 AND hub_id = ? AND statut = 'Reçu Ville'
         AND (bon_distribution_id IS NULL OR bon_distribution_id != ?)
         AND NOT EXISTS (SELECT 1 FROM bon_reception_colis m WHERE m.open_colis_id = expeditions.id)
     ");

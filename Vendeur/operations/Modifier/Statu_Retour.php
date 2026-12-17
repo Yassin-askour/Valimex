@@ -28,7 +28,7 @@ if (!isset($previousStatus[$status])) {
 
 try {
     $pdo->beginTransaction();
-    $parcel = $pdo->prepare('SELECT statut FROM expeditions WHERE tracking_code = ? AND vendeur_id = ? FOR UPDATE');
+    $parcel = $pdo->prepare('SELECT statut FROM expeditions WHERE tracking_code = ? AND vendeur_id = ? AND is_archive = 0 FOR UPDATE');
     $parcel->execute([$code, $user_id]);
     $currentStatus = $parcel->fetchColumn();
 

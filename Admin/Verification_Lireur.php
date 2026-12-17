@@ -3,17 +3,17 @@ include "Config/config.php";
 require 'operations/verify.php';
 
 // Njibo ga3 les colis li 3endhom livreur (livreur_id != 0)
-$stmtColis = $pdo->prepare("SELECT id, tracking_code, client_name, client_phone, client_ville, livreur_name, livreur_id, bon_distribution_ref, prix, tarif, statut, status_code, creation_date FROM expeditions WHERE livreur_id != 0 ORDER BY creation_date DESC");
+$stmtColis = $pdo->prepare("SELECT id, tracking_code, client_name, client_phone, client_ville, livreur_name, livreur_id, bon_distribution_ref, prix, tarif, statut, status_code, creation_date FROM active_expeditions WHERE livreur_id != 0 ORDER BY creation_date DESC");
 $stmtColis->execute();
 $colis_list = $stmtColis->fetchAll(PDO::FETCH_ASSOC);
 $total_avec_livreur = count($colis_list);
 
 // N7esbo ch7al mn colis 3endhom distribution
-$stmtDist = $pdo->query("SELECT COUNT(*) FROM expeditions WHERE bon_distribution_id IS NOT NULL AND livreur_id != 0");
+$stmtDist = $pdo->query("SELECT COUNT(*) FROM active_expeditions WHERE bon_distribution_id IS NOT NULL AND livreur_id != 0");
 $total_en_distribution = $stmtDist->fetchColumn();
 
 // N7esbo ch7al mn colis en cours
-$stmtEncours = $pdo->query("SELECT COUNT(*) FROM expeditions WHERE status_code = 'out_for_delivery' AND livreur_id != 0");
+$stmtEncours = $pdo->query("SELECT COUNT(*) FROM active_expeditions WHERE status_code = 'out_for_delivery' AND livreur_id != 0");
 $total_encours = $stmtEncours->fetchColumn();
 ?>
 <!doctype html>

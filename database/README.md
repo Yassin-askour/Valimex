@@ -46,9 +46,13 @@ Hostinger’s Git deployment publishes the PHP files. Apply the database migrati
 
 Unrestricted Admins have access by default. Assign `vendors.impersonate` explicitly to managed Admins who need vendor-side action access. The old grant only allows listing vendors. The dashboard opens in a separate tab for up to ten minutes with the selected vendor’s existing permissions and ownership checks. Each browser can operate one impersonation session at a time. The single-use POST handoff expires after one minute. Open, action requests and explicit close are recorded in `account_admin_events`. Parcel events, legacy parcel history and support messages retain the acting Admin’s attribution. Returning from the vendor dashboard revokes its separate session. Admin logout also revokes the sessions it opened.
 
-### Seller parcel archives
+### Parcel archives
 
-Migration `025_seller_parcel_archives.sql` enables the seller archive view. Deployments can publish the parcel list before the migration. Archive controls appear when the table is available. A table-scoped web account needs `SELECT`, `INSERT` and `UPDATE` on `seller_parcel_archives`. For managed seller accounts, grant `parcels.archive` alongside `parcels.read` if the account should archive and restore its parcels.
+Apply pending migrations through `026_portal_parcel_archive.sql` before deploying the portal files. Migration 026 builds on `025_seller_parcel_archives.sql`, retains existing seller archive intervals, and activates the shared archive flags for their parcels. It also creates the active parcel views and the independent permanent-deletion audit.
+
+A table-scoped web account needs `SELECT` on `active_expeditions` and `active_legacy_parcels`, `SELECT` and `INSERT` on `parcel_permanent_deletions`, `INSERT` and `DELETE` on `parcel_events` in addition to its existing read grant, and `DELETE` on `seller_parcel_archives` alongside its existing read and write grants. The database trigger permits tracking deletions only within the audited Admin purge path.
+
+Managed sellers need `parcels.read` and `parcels.archive` to archive. Managed Admins need `parcels.archive.read` to open **Archive Colis**, and separate grants `parcels.restore` and `parcels.purge` for those actions. The Admin archive button on active lists requires `parcels.read` and `parcels.archive`.
 
 ## Admin account and background jobs
 

@@ -22,7 +22,7 @@ try {
     $claim = $pdo->prepare("UPDATE expeditions
         SET payment_demanded = 1, seller_payment_id = ?
         WHERE vendeur_id = ? AND statut_paiement = 'Facturé' AND statut = 'Livré'
-          AND payment_demanded = 0
+          AND payment_demanded = 0 AND is_archive = 0
           AND NOT EXISTS (SELECT 1 FROM seller_demo_parcels d
               WHERE d.tracking_code = expeditions.tracking_code AND d.vendeur_id = expeditions.vendeur_id)");
     $claim->execute([$paymentId, $user_id]);

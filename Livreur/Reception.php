@@ -31,9 +31,9 @@ $date_creation = date('Y-m-d H:i', strtotime($bon['date_creation']));
 $est_enregistre = ($bon['statut'] !== 'Nouveau');
 
 // 2. Njibo les colis li deja dakhlin f had l'bon bach n-affichiwhom f l'tableau
-// Modification : JOIN expeditions fi blast JOIN colis
+// Modification : JOIN active_expeditions fi blast JOIN active_legacy_parcels
 $stmtColis = $pdo->prepare("SELECT c.* FROM bon_reception_colis brc
-    JOIN expeditions c ON brc.colis_id = c.id
+    JOIN active_expeditions c ON brc.colis_id = c.id
     WHERE brc.bon_reception_id = ?
 ");
 $stmtColis->execute([$bon['id']]);

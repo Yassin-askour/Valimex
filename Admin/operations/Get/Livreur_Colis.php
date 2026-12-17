@@ -9,7 +9,7 @@ if (isset($_GET["Livreur"])) {
 
     try {
         // استخدام الاتصال PDO (المتغير $pdo)
-        $stmt = $pdo->prepare("SELECT * FROM colis WHERE livreur_id = ?");
+        $stmt = $pdo->prepare("SELECT * FROM active_legacy_parcels WHERE livreur_id = ?");
         $stmt->execute([$livreur_id]);
         $colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
         echo json_encode($colis);  // إرسال البيانات بصيغة JSON

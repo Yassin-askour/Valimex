@@ -18,7 +18,7 @@ $Colis = is_string($colisId) && $colisId !== '' ? findSellerParcel($pdo, $user_i
 if (!$Colis) {
     message('Colis introuvable.', 'List_Colis', 'error');
 }
-$Historiques = parcelTrackingTimeline($pdo, $Colis);
+$Historiques = parcelTrackingTimeline($pdo, $Colis, includeArchiveEvents: true);
 $labelCode = $Colis['colis_id'];
 $photoName = basename((string) $Colis['photo']);
 $productLines = [];
@@ -200,6 +200,9 @@ if ($Colis['source'] === 'expeditions') {
                                                             <small class="text-muted"><i class="ti ti-alarm ti-md" aria-hidden="true"></i> <?= $sellerEscape($Historique['date_text']) ?></small>
                                                         </div>
                                                         <p class="mt-2 mb-1"><?= $sellerEscape($Historique['description']) ?></p>
+                                                        <?php if (!empty($Historique['action_par'])): ?>
+                                                            <small class="text-muted"><?= $sellerEscape($Historique['action_par']) ?></small>
+                                                        <?php endif; ?>
                                                         <?php if (!empty($Historique['location'])): ?>
                                                             <small class="text-muted"><i class="ti ti-map-pin" aria-hidden="true"></i> <?= $sellerEscape($Historique['location']) ?></small>
                                                         <?php endif; ?>

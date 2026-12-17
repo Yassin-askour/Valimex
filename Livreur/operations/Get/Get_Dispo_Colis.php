@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         client_ville, 
                         prix, 
                         statut, status_code 
-                    FROM expeditions 
+                    FROM active_expeditions expeditions
                     WHERE hub_id = :hub_id AND hub_id = (SELECT hub_id FROM livreurs WHERE id = :courier) AND statut = 'Reçu Ville' 
                     AND NOT EXISTS (SELECT 1 FROM bon_reception_colis m WHERE m.open_colis_id = expeditions.id)
                     AND bon_distribution_id IS NULL

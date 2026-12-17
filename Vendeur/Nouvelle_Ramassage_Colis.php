@@ -7,7 +7,7 @@ $statut = "En Attente";
 
 // التعديل: قراءة من expeditions بـ الكولونات الجداد (tracking_code, statut)
 $sql = "SELECT id, title, photo, client_ville, tracking_code 
-        FROM expeditions 
+        FROM active_expeditions
         WHERE vendeur_id = :vendeur_id AND statut = :statut 
         ORDER BY id DESC";
         

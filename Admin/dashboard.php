@@ -16,7 +16,7 @@ $totals = $pdo->query("SELECT COUNT(*) AS total,
     COALESCE(SUM(status_code IN ('at_hub','out_for_delivery','delivery_issue','postponed')), 0) AS in_progress,
     COALESCE(SUM(status_code IN ('returned','refused','cancelled')), 0) AS ended,
     COALESCE(SUM(CASE WHEN status_code = 'delivered' THEN prix ELSE 0 END), 0) AS delivered_amount
-    FROM expeditions")->fetch(PDO::FETCH_ASSOC);
+    FROM active_expeditions")->fetch(PDO::FETCH_ASSOC);
 $activeCouriers = (int) $pdo->query("SELECT COUNT(*) FROM livreurs WHERE statut = 'Active'")->fetchColumn();
 $activeSellers = (int) $pdo->query("SELECT COUNT(*) FROM vendeurs WHERE statut_compte = 'actif'")->fetchColumn();
 $openTickets = (int) $pdo->query("SELECT COUNT(*) FROM tickets WHERE statut != 'Réclamation traitée'")->fetchColumn();
@@ -35,7 +35,7 @@ $activityEnd = $today->modify('+1 day')->format('Y-m-d');
 
 $chartQuery = $pdo->prepare("SELECT DATE_FORMAT(creation_date, '%Y-%m') AS month,
     SUM(status_code = 'delivered') AS delivered, SUM(status_code IN ('returned','refused')) AS returned
-    FROM expeditions WHERE creation_date >= ? AND creation_date < ?
+    FROM active_expeditions WHERE creation_date >= ? AND creation_date < ?
     GROUP BY DATE_FORMAT(creation_date, '%Y-%m')");
 $chartQuery->execute([$periodStart->format('Y-m-d'), $monthStart->modify('+1 month')->format('Y-m-d')]);
 $monthlyStats = $chartQuery->fetchAll(PDO::FETCH_UNIQUE | PDO::FETCH_ASSOC);
@@ -48,7 +48,7 @@ for ($month = $periodStart; $month <= $monthStart; $month = $month->modify('+1 m
     $chartReturned[] = (int) ($result['returned'] ?? 0);
 }
 
-$statusCounts = $pdo->query('SELECT status_code, COUNT(*) FROM expeditions GROUP BY status_code')->fetchAll(PDO::FETCH_KEY_PAIR);
+$statusCounts = $pdo->query('SELECT status_code, COUNT(*) FROM active_expeditions GROUP BY status_code')->fetchAll(PDO::FETCH_KEY_PAIR);
 $statusSummary = [];
 foreach (parcelCatalog()['statuses'] as $code => $state) {
     if (!isset($statusCounts[$code])) continue;
@@ -56,13 +56,13 @@ foreach (parcelCatalog()['statuses'] as $code => $state) {
 }
 
 $topZones = $pdo->query("SELECT COALESCE(MAX(z.name), MAX(NULLIF(e.zone_livraison, '')), CONCAT('Zone #', e.zone_livraison_id)) AS label,
-    COUNT(*) AS total FROM expeditions e LEFT JOIN zones z ON z.id = e.zone_livraison_id
+    COUNT(*) AS total FROM active_expeditions e LEFT JOIN zones z ON z.id = e.zone_livraison_id
     WHERE e.zone_livraison_id > 0 OR NULLIF(e.zone_livraison, '') IS NOT NULL
     GROUP BY NULLIF(e.zone_livraison_id, 0),
         CASE WHEN COALESCE(e.zone_livraison_id, 0) = 0 THEN e.zone_livraison END
     ORDER BY total DESC, label LIMIT 5")->fetchAll();
 $topCouriers = $pdo->query("SELECT COALESCE(MAX(l.nom_complet), NULLIF(MAX(e.livreur_name), ''), 'Livreur') AS label,
-    COUNT(*) AS total FROM expeditions e LEFT JOIN livreurs l ON l.id = e.livreur_id
+    COUNT(*) AS total FROM active_expeditions e LEFT JOIN livreurs l ON l.id = e.livreur_id
     WHERE e.status_code = 'delivered' AND e.livreur_id > 0 GROUP BY e.livreur_id ORDER BY total DESC, label LIMIT 5")->fetchAll();
 $recentTickets = $pdo->query("SELECT t.sujet, t.statut, v.nom_store AS store
     FROM tickets t LEFT JOIN vendeurs v ON v.id = t.vendeur_id ORDER BY t.created_at DESC, t.id DESC LIMIT 5")->fetchAll();
@@ -74,7 +74,7 @@ $ticketColors = [
     "En attente de réponse d'équipe" => 'bg-label-warning',
 ];
 
-$activityQuery = $pdo->prepare('SELECT COUNT(*) FROM expeditions WHERE last_operation_date >= ? AND last_operation_date < ?');
+$activityQuery = $pdo->prepare('SELECT COUNT(*) FROM active_expeditions WHERE last_operation_date >= ? AND last_operation_date < ?');
 $activityQuery->execute([$activityStart, $activityEnd]);
 $activityCount = (int) $activityQuery->fetchColumn();
 $pageSize = 10;
@@ -82,7 +82,7 @@ $pageCount = max(1, (int) ceil($activityCount / $pageSize));
 $page = min($pageCount, max(1, (int) filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT)));
 $activityQuery = $pdo->prepare("SELECT e.tracking_code, e.client_name, e.client_phone, e.client_ville, e.prix,
     e.status_code, e.statut, e.last_operation_date, COALESCE(v.nom_store, e.vendeur_name) AS store
-    FROM expeditions e LEFT JOIN vendeurs v ON v.id = e.vendeur_id
+    FROM active_expeditions e LEFT JOIN vendeurs v ON v.id = e.vendeur_id
     WHERE e.last_operation_date >= :start AND e.last_operation_date < :finish
     ORDER BY e.last_operation_date DESC, e.id DESC LIMIT :limit OFFSET :offset");
 $activityQuery->bindValue(':start', $activityStart);

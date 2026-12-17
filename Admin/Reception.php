@@ -39,7 +39,7 @@ if (($_GET['fragment'] ?? '') === 'history') {
     return;
 }
 $members = $pdo->prepare('SELECT e.*, m.received_status FROM bon_reception_colis m
-    JOIN expeditions e ON e.id=m.colis_id WHERE m.bon_reception_id=? ORDER BY m.id DESC');
+    JOIN active_expeditions e ON e.id=m.colis_id WHERE m.bon_reception_id=? ORDER BY m.id DESC');
 $members->execute([$receipt['id']]);
 $parcels = $members->fetchAll(PDO::FETCH_ASSOC);
 $receptionTitle = 'Réception des colis';

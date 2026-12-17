@@ -12,14 +12,14 @@ if (valimexManagedAccess('seller')) {
 }
 
 // --- 1. COLIS NON FACTURÉS (Livrés & En Cours de Facturation) ---
-$sqlNonFacture = "SELECT SUM(prix) as total_prix, SUM(tarif) as total_tarif FROM expeditions WHERE statut = 'Livré' AND statut_paiement = 'En Cours de Facturation' AND vendeur_id = :vendeur_id";
+$sqlNonFacture = "SELECT SUM(prix) as total_prix, SUM(tarif) as total_tarif FROM active_expeditions WHERE statut = 'Livré' AND statut_paiement = 'En Cours de Facturation' AND vendeur_id = :vendeur_id";
 $stmtNonFacture = $pdo->prepare($sqlNonFacture);
 $stmtNonFacture->execute([':vendeur_id' => $user_id]);
 $rsf = $stmtNonFacture->fetch(PDO::FETCH_ASSOC);
 $totalNonFacture = ($rsf['total_prix'] ?? 0) - ($rsf['total_tarif'] ?? 0);
 
 // --- 2. COLIS LIVRÉS FACTURÉS (Livrés & Facturés) ---
-$sqlFacture = "SELECT SUM(prix) as total_prix, SUM(tarif) as total_tarif FROM expeditions
+$sqlFacture = "SELECT SUM(prix) as total_prix, SUM(tarif) as total_tarif FROM active_expeditions expeditions
     WHERE statut = 'Livré' AND statut_paiement = 'Facturé' AND vendeur_id = :vendeur_id AND payment_demanded = 0
     AND NOT EXISTS (SELECT 1 FROM seller_demo_parcels d
         WHERE d.tracking_code = expeditions.tracking_code AND d.vendeur_id = expeditions.vendeur_id)";
@@ -29,7 +29,7 @@ $resultFacture = $stmtFacture->fetch(PDO::FETCH_ASSOC);
 $totalFacture = ($resultFacture['total_prix'] ?? 0) - ($resultFacture['total_tarif'] ?? 0);
 
 // --- 3. VENTES TOTALES (Livrés & Payés) ---
-$sqlVentes = "SELECT SUM(prix) as total_prix, SUM(tarif) as total_tarif FROM expeditions WHERE statut = 'Livré' AND statut_paiement = 'Payé' AND vendeur_id = :vendeur_id";
+$sqlVentes = "SELECT SUM(prix) as total_prix, SUM(tarif) as total_tarif FROM active_expeditions WHERE statut = 'Livré' AND statut_paiement = 'Payé' AND vendeur_id = :vendeur_id";
 $stmtVentes = $pdo->prepare($sqlVentes);
 $stmtVentes->execute([':vendeur_id' => $user_id]);
 $resultVentes = $stmtVentes->fetch(PDO::FETCH_ASSOC);
@@ -41,7 +41,7 @@ $totalRevenu  = $totalPrix - $totalFrait;
 $sql = "SELECT COUNT(*) AS total_colis, 
             SUM(CASE WHEN statut = 'Livré' THEN 1 ELSE 0 END) AS total_livres,
             SUM(CASE WHEN statut IN ('Retour Entrepot', 'Refusé', 'Demande Retour', 'Retourné', 'Retourné En Stock', 'Annulé') THEN 1 ELSE 0 END) AS total_retours 
-        FROM expeditions 
+        FROM active_expeditions
         WHERE vendeur_id = :vendeur_id 
         AND statut != 'En Modification'";
 $stmt = $pdo->prepare($sql);

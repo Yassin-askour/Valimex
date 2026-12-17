@@ -62,7 +62,7 @@ try {
     // 3. pas déjà dans un bon retour vendeur
     // ============================================================
 
-    $stmt = $pdo->prepare("SELECT id, status_code FROM expeditions WHERE vendeur_id = :vendeur_id AND status_code = 'return_received' AND bon_retour_id IS NULL FOR UPDATE");
+    $stmt = $pdo->prepare("SELECT id, status_code FROM active_expeditions WHERE vendeur_id = :vendeur_id AND status_code = 'return_received' AND bon_retour_id IS NULL FOR UPDATE");
 
     $stmt->execute([
         ':vendeur_id' => $vendeur_id

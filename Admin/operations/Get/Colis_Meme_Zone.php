@@ -13,7 +13,7 @@ header("Content-Type: application/json");
     // $Bon = $stmt->fetch(PDO::FETCH_ASSOC);
 
 
-    $query = "SELECT * FROM colis WHERE livreur_id = 0 AND bon_livraison IS NULL AND status_code NOT IN ('delivered','cancelled','refused','returned','return_requested','returned_to_stock','return_received')";
+    $query = "SELECT * FROM active_legacy_parcels WHERE livreur_id = 0 AND bon_livraison IS NULL AND status_code NOT IN ('delivered','cancelled','refused','returned','return_requested','returned_to_stock','return_received')";
     $stmt = $pdo->prepare($query);
     $stmt->execute();
     $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);

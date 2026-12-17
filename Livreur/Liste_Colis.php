@@ -13,7 +13,7 @@ if (valimexManagedAccess('courier')) {
 
 // Modification: Table expeditions, tracking_code, statut
 $sql = "SELECT id, tracking_code, title, prix, photo, client_name, client_phone, client_ville, client_quartier, commentaire, statut, status_code, last_operation_date, date_livraison, is_new 
-        FROM expeditions WHERE livreur_id = :livreur_id ORDER BY last_operation_date DESC";
+        FROM active_expeditions WHERE livreur_id = :livreur_id ORDER BY last_operation_date DESC";
 
 $stmt = $pdo->prepare($sql);
 $stmt->bindValue(':livreur_id', $user_id, PDO::PARAM_INT);

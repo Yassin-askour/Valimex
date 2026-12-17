@@ -1,13 +1,11 @@
 (() => {
-    const table = document.getElementById('Table');
-    const archiveModal = document.getElementById('seller-parcel-archive-modal');
-    const archiveForm = archiveModal?.querySelector('form');
+    const table = document.querySelector('#Table, #ListArticles');
+    const archiveModals = document.querySelectorAll('[data-parcel-archive-dialog]');
     const feedback = document.getElementById('seller-parcel-archive-feedback');
     const menuToggle = '[data-seller-parcel-menu-toggle]';
     let menu;
     let trigger;
     let modalOpener;
-    let activeRequest = false;
 
     function closeMenu(returnFocus = false) {
         if (!menu) return;
@@ -48,17 +46,14 @@
     }
 
     function confirmArchive(action, button, opener) {
+        const archiveModal = document.getElementById(`parcel-archive-${action}`);
+        const archiveForm = archiveModal?.querySelector('form');
         if (!archiveForm) return;
-        const restore = action === 'restore';
         modalOpener = opener;
+        archiveForm.reset();
         archiveForm.elements.expedition_id.value = button.dataset.parcelId;
-        archiveForm.elements.archive_action.value = action;
+        archiveForm.elements.parcel_source.value = button.dataset.parcelSource || 'expeditions';
         archiveModal.querySelector('[data-seller-archive-reference]').textContent = button.dataset.parcelCode;
-        archiveModal.querySelector('#seller-parcel-archive-title').textContent = restore ? 'Restaurer ce colis ?' : 'Archiver ce colis ?';
-        archiveModal.querySelector('#seller-parcel-archive-description').textContent = restore
-            ? 'Le colis revient dans vos expéditions avec son statut actuel.'
-            : 'Le colis sera déplacé vers « Colis archivés ». Vous pourrez le restaurer à tout moment. La livraison et le suivi continuent.';
-        archiveForm.querySelector('button[type="submit"]').textContent = restore ? 'Restaurer' : 'Archiver';
         archiveModal.querySelector('[data-seller-archive-error]').hidden = true;
         bootstrap.Modal.getOrCreateInstance(archiveModal).show();
     }
@@ -86,6 +81,7 @@
         if (sellerParcelAction === 'register') Coli_Enregistree(id);
         if (sellerParcelAction === 'request-return') Statu_Retour(id, 'Demande Retour');
         if (sellerParcelAction === 'confirm-return') Statu_Retour(id, 'Retourné');
+        if (sellerParcelAction === 'admin-history') loadHistorique(id);
     });
 
     document.addEventListener('pointerdown', event => {
@@ -120,45 +116,48 @@
     window.addEventListener('resize', () => closeMenu());
     if (table) window.jQuery(table).on('preDraw.dt', () => closeMenu());
 
-    if (!archiveForm) return;
-    archiveModal.addEventListener('shown.bs.modal', () => archiveForm.querySelector('.modal-footer [data-bs-dismiss]').focus());
-    archiveModal.addEventListener('hide.bs.modal', event => { if (activeRequest) event.preventDefault(); });
-    archiveModal.addEventListener('hidden.bs.modal', () => modalOpener?.focus({preventScroll: true}));
+    archiveModals.forEach(archiveModal => {
+        const archiveForm = archiveModal.querySelector('form');
+        let activeRequest = false;
+        archiveModal.addEventListener('shown.bs.modal', () => archiveForm.querySelector('.modal-footer [data-bs-dismiss]').focus());
+        archiveModal.addEventListener('hide.bs.modal', event => { if (activeRequest) event.preventDefault(); });
+        archiveModal.addEventListener('hidden.bs.modal', () => modalOpener?.focus({preventScroll: true}));
 
-    if (!table || !feedback) return;
-    archiveForm.addEventListener('submit', async event => {
-        event.preventDefault();
-        if (activeRequest) return;
-        activeRequest = true;
-        const submit = archiveForm.querySelector('button[type="submit"]');
-        const error = archiveModal.querySelector('[data-seller-archive-error]');
-        submit.disabled = true;
-        error.hidden = true;
-        try {
-            const response = await fetch(archiveForm.action, {
-                method: 'POST', headers: {Accept: 'application/json'}, body: new FormData(archiveForm),
-            });
-            const json = response.headers.get('Content-Type')?.includes('application/json') ? await response.json() : null;
-            if (!response.ok || !json?.success) {
-                throw new Error(json?.message || (response.status === 403 || response.redirected
-                    ? 'Votre session a expiré. Rechargez la page et réessayez.'
-                    : 'L’action a échoué. Veuillez réessayer.'));
+        if (!table || !feedback) return;
+        archiveForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (activeRequest) return;
+            activeRequest = true;
+            const submit = archiveForm.querySelector('button[type="submit"]');
+            const error = archiveModal.querySelector('[data-seller-archive-error]');
+            submit.disabled = true;
+            error.hidden = true;
+            try {
+                const response = await fetch(archiveForm.action, {
+                    method: 'POST', headers: {Accept: 'application/json'}, body: new FormData(archiveForm),
+                });
+                const json = response.headers.get('Content-Type')?.includes('application/json') ? await response.json() : null;
+                if (!response.ok || !json?.success) {
+                    throw new Error(json?.message || (response.status === 403 || response.redirected
+                        ? 'Votre session a expiré. Rechargez la page et réessayez.'
+                        : 'L’action a échoué. Veuillez réessayer.'));
+                }
+                activeRequest = false;
+                modalOpener = null;
+                archiveModal.addEventListener('hidden.bs.modal', () => {
+                    feedback.textContent = json.message;
+                    feedback.hidden = false;
+                    feedback.focus({preventScroll: true});
+                }, {once: true});
+                bootstrap.Modal.getInstance(archiveModal).hide();
+                window.jQuery(table).DataTable().ajax.reload();
+            } catch (failure) {
+                error.textContent = failure.message || 'L’action a échoué. Veuillez réessayer.';
+                error.hidden = false;
+            } finally {
+                activeRequest = false;
+                submit.disabled = false;
             }
-            activeRequest = false;
-            modalOpener = null;
-            archiveModal.addEventListener('hidden.bs.modal', () => {
-                feedback.textContent = json.message;
-                feedback.hidden = false;
-                feedback.focus({preventScroll: true});
-            }, {once: true});
-            bootstrap.Modal.getInstance(archiveModal).hide();
-            window.jQuery(table).DataTable().ajax.reload();
-        } catch (failure) {
-            error.textContent = failure.message || 'L’action a échoué. Veuillez réessayer.';
-            error.hidden = false;
-        } finally {
-            activeRequest = false;
-            submit.disabled = false;
-        }
+        });
     });
 })();

@@ -15,18 +15,27 @@ if (valimexManagedAccess('admin')) {
 if (isset($_POST['action']) && $_POST['action'] == 'scan_colis') {
     header('Content-Type: application/json');
     $code_suivi = valimexPostText('code_suivi');
+    $archiveLookup = ($_GET['archive'] ?? '') === '1';
+    if ($archiveLookup && !valimexCanRoute('admin', 'Archive_Colis')) valimexDenyAccess();
+    $isLegacyArchive = $archiveLookup && ($_GET['source'] ?? '') === 'colis';
+    $expeditionSource = $archiveLookup ? 'expeditions' : 'active_expeditions';
 
     // Jib l'info dyal Colis
-    $stmt = $pdo->prepare("SELECT * FROM expeditions WHERE tracking_code = ? LIMIT 1");
-    $stmt->execute([$code_suivi]);
-    $colis = $stmt->fetch(PDO::FETCH_ASSOC);
+    $colis = false;
+    if (!$isLegacyArchive) {
+        $stmt = $pdo->prepare("SELECT * FROM $expeditionSource WHERE tracking_code = ?"
+            . ($archiveLookup ? ' AND is_archive <> 0' : '') . ' LIMIT 1');
+        $stmt->execute([$code_suivi]);
+        $colis = $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 
-    if (!$colis) {
+    if (!$colis && (!$archiveLookup || $isLegacyArchive)) {
+        $legacySource = $archiveLookup ? 'colis' : 'active_legacy_parcels';
         $stmt = $pdo->prepare("SELECT c.*, 'colis' AS source, colis_id AS tracking_code, statu AS statut,
             old_statu AS old_statut, payment AS statut_paiement, fragile AS is_fragile,
             ouvrir AS is_ouvrable, echange AS is_echange, essayage AS is_essayage, stock AS stock_id,
             bon_livraison AS bon_distribution_ref, bon_livraison_sous_livreur AS bon_envoi_ref, ramassage_id AS bon_ramassage_ref
-            FROM colis c WHERE colis_id = ? LIMIT 1");
+            FROM $legacySource c WHERE colis_id = ?" . ($archiveLookup ? ' AND archive <> 0' : '') . ' LIMIT 1');
         $stmt->execute([$code_suivi]);
         $colis = $stmt->fetch(PDO::FETCH_ASSOC);
     }

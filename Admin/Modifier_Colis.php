@@ -11,7 +11,7 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 $colis_id = $_GET['id'];
 
 // Récupérer les données du colis
-$sql = "SELECT * FROM expeditions WHERE tracking_code = ?";
+$sql = "SELECT * FROM active_expeditions WHERE tracking_code = ?";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$colis_id]);
 $Colis = $stmt->fetch(PDO::FETCH_ASSOC);

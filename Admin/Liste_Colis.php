@@ -7,17 +7,11 @@ if (valimexManagedAccess('admin')) {
     $workspaceTitle = 'Liste des colis';
     $managedSection = 'parcels';
     $workspaceView = __DIR__ . '/../Config/Managed_Portal_View.php';
+    $workspaceScript = 'assets/js/seller-parcel-actions.js?v=2';
+    $workspaceStylesheet = 'assets/css/seller-parcel-actions.css?v=2';
     require __DIR__ . '/../Config/Portal_Workspace.php';
     exit;
 }
-
-// Tbdlat table l 'expeditions' w 'colis_id' l 'tracking_code' w 'statu' l 'statut'
-$sql = "SELECT id, tracking_code, title, prix, photo, client_name, client_phone, client_ville, vendeur_name, client_quartier, commentaire, statut, last_operation_date, date_livraison, livreur_name
-        FROM expeditions ORDER BY last_operation_date DESC";
-
-$stmt = $pdo->prepare($sql);
-$stmt->execute();
-$Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Jib les listes sghar li momkin ytloadaaw d9a w7da
 $zones = $pdo->query("SELECT id, COALESCE(delivery_source_name, name) AS name FROM zones ORDER BY name, id")->fetchAll(PDO::FETCH_ASSOC);
@@ -63,6 +57,7 @@ $etats_paiement = ['Payé', 'Non Payé', 'Facturé', 'En Cours de Facturation'];
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
 
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-parcel-actions.css?v=2">
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-admin-parcels.css?v=3">
 </head>
 
@@ -88,6 +83,7 @@ $etats_paiement = ['Payé', 'Non Payé', 'Facturé', 'En Cours de Facturation'];
                                                 <i class="ti ti-scan" aria-hidden="true"></i>
                                             </button>
                                         </div>
+                                        <div class="alert alert-success mx-3 mt-3" id="seller-parcel-archive-feedback" role="status" tabindex="-1" hidden></div>
                                         <div class="admin-parcel-card-body">
                                             <table id="ListArticles" class="table table-striped" style="width:100%">
                                                 <thead>
@@ -128,32 +124,11 @@ $etats_paiement = ['Payé', 'Non Payé', 'Facturé', 'En Cours de Facturation'];
                                 </div>
                             </div>
 
-                            <div class="modal fade" id="Archive_Colis" tabindex="-1" aria-hidden="true">
-                                <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="modalCenterTitle">Confirmer l'archivage du colis</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                                        </div>
-                                        <form id="archiveParcelForm" action="operations/Modifier/Archive_Colis" method="POST" enctype="multipart/form-data">
-                                            <div class="modal-body">
-                                                <input type="hidden" name="Archive_Colis_id" id="Archive_Colis_id" />
-                                                <p id="modalText">
-                                                    Êtes-vous sûr de vouloir archiver ce colis ?<br><br>
-                                                    Une fois archivé, ce colis ne sera plus visible dans la liste principale des colis.<br>
-                                                    Cependant, vous pourrez toujours le retrouver dans la liste des colis archivés.<br><br>
-                                                    Vous pourrez également consulter ses détails ou le modifier depuis la section d’archives.<br>
-                                                    Aucune information ne sera perdue — le colis sera simplement déplacé vers la liste d’archives.
-                                                </p>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Annuler</button>
-                                                <button type="submit" class="btn btn-warning">Confirmer l'archivage</button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
+                            <?php if (valimexCanRoute('admin', 'operations/Edit/Archive_Colis', 'POST')) {
+                                $archiveModalRole = 'admin';
+                                $archiveModalActions = ['archive'];
+                                require __DIR__ . '/../Config/Parcel_Archive_Modal.php';
+                            } ?>
 
                             <div id="scannerModal" class="modalS" role="dialog" aria-hidden="true">
                                 <div class="modalS-content">
@@ -199,11 +174,7 @@ $etats_paiement = ['Payé', 'Non Payé', 'Facturé', 'En Cours de Facturation'];
     <script src="<?= Cdn_URL_ ?>assets/js/loadHistorique.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/Liste_Colis_Req.js?v=5"></script>
 
-    <script>
-        function updateModal(id) {
-            document.getElementById("Archive_Colis_id").value = id;
-        }
-    </script>
+    <script defer src="<?= Cdn_URL_ ?>assets/js/seller-parcel-actions.js?v=2"></script>
 
     <script>
     // ============================================================

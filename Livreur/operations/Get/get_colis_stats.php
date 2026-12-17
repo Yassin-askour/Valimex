@@ -19,7 +19,7 @@ $sql = "SELECT
             SUM(CASE WHEN statut = 'Livré' THEN 1 ELSE 0 END) as total_livre,
             SUM(CASE WHEN statut IN ('Annulé', 'Refusé') THEN 1 ELSE 0 END) as total_annule,
             SUM(CASE WHEN statut = 'Livré' THEN frais_livreur ELSE 0 END) as total_revenu
-        FROM expeditions
+        FROM active_expeditions
         WHERE livreur_id = :livreur_id";
 
 // --- ملاحظة ---

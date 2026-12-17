@@ -13,7 +13,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $Stocks = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$sql = "SELECT * FROM colis WHERE vendeur_id = :vendeur_id AND statu IN ('Annule', 'Refuse')";
+$sql = "SELECT * FROM active_legacy_parcels WHERE vendeur_id = :vendeur_id AND statu IN ('Annule', 'Refuse')";
 $stmt = $pdo->prepare($sql);
 $stmt->bindParam(':vendeur_id', $user_id, PDO::PARAM_INT);
 $stmt->execute();

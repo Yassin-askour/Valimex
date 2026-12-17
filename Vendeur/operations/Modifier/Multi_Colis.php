@@ -148,10 +148,13 @@ function Sauvegarder(
             $pdo->rollBack();
             valimexDenyAccess();
         }
+        $archives = $pdo->prepare('SELECT id FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ? AND is_archive <> 0 LIMIT 1 FOR UPDATE');
+        $archives->execute([$uniq_id, $Vendeur_id]);
+        if ($archives->fetchColumn()) throw new DomainException('Ce lot contient des colis archivés. Contactez l’administration pour les restaurer.');
 
         // 🟢 Si tous les colis ont été supprimés manuellement depuis l'interface
         if ($CountColis == 0) {
-            $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ?")->execute([$uniq_id, $Vendeur_id]);
+            $pdo->prepare("DELETE FROM expeditions WHERE is_archive = 0 AND multi_colis_id = ? AND vendeur_id = ?")->execute([$uniq_id, $Vendeur_id]);
             $pdo->prepare("DELETE FROM multi_colis WHERE uniq_id = ? AND vendeur_id = ?")->execute([$uniq_id, $Vendeur_id]);
             $pdo->commit();
             jsonResponse('redirect', "Tous les colis ont été supprimés. L'enregistrement a été complètement effacé.");
@@ -168,11 +171,11 @@ function Sauvegarder(
         // Supprimer les expéditions qui ont été retirées (corbeille cliquée)
         if (!empty($submitted_ids)) {
             $placeholders = implode(',', array_fill(0, count($submitted_ids), '?'));
-            $stmtDel = $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ? AND tracking_code NOT IN ($placeholders)");
+            $stmtDel = $pdo->prepare("DELETE FROM expeditions WHERE is_archive = 0 AND multi_colis_id = ? AND vendeur_id = ? AND tracking_code NOT IN ($placeholders)");
             $params = array_merge([$uniq_id, $Vendeur_id], $submitted_ids);
             $stmtDel->execute($params);
         } else {
-            $pdo->prepare("DELETE FROM expeditions WHERE multi_colis_id = ? AND vendeur_id = ?")->execute([$uniq_id, $Vendeur_id]);
+            $pdo->prepare("DELETE FROM expeditions WHERE is_archive = 0 AND multi_colis_id = ? AND vendeur_id = ?")->execute([$uniq_id, $Vendeur_id]);
         }
 
         // 🟢 LA CORRECTION ICI: On supprime multi_colis si c'est "En Attente"

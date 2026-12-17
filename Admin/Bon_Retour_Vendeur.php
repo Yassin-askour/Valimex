@@ -65,7 +65,7 @@ $stmtColis = $pdo->prepare("
         statut, status_code,
         creation_date
 
-    FROM expeditions
+    FROM active_expeditions
 
     WHERE bon_retour_id = :bon_id
 
@@ -96,7 +96,7 @@ $stmtDone = $pdo->prepare("
         statut, status_code,
         creation_date
 
-    FROM expeditions
+    FROM active_expeditions
 
     WHERE bon_retour_id = :bon_id
 

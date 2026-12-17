@@ -23,14 +23,14 @@ $is_brouillon = ($bon['statu'] === 'Brouillon' || $bon['statu'] === 'Enregistrer
 $scanned_data_json = '[]';
 
 if ($is_brouillon) {
-    $stmt_count_s = $pdo->prepare("SELECT COUNT(*) FROM expeditions WHERE bon_distribution_id = :bon_id");
+    $stmt_count_s = $pdo->prepare("SELECT COUNT(*) FROM active_expeditions WHERE bon_distribution_id = :bon_id");
     $stmt_count_s->execute([':bon_id' => $bon['id']]);
     $count_scannes = $stmt_count_s->fetchColumn();
 
     $count_dispo = adminDispatchAvailability($pdo, (int) $hub_id);
 } else {
 
-    $stmt_count_s = $pdo->prepare("SELECT COUNT(*) FROM expeditions WHERE bon_distribution_ref = :reference AND bon_distribution_id = :bon_id");
+    $stmt_count_s = $pdo->prepare("SELECT COUNT(*) FROM active_expeditions WHERE bon_distribution_ref = :reference AND bon_distribution_id = :bon_id");
     $stmt_count_s->execute([
         ':reference' => $reference,
         ':bon_id'    => $bon['id']
@@ -39,7 +39,7 @@ if ($is_brouillon) {
 
     $count_dispo = 0;
 
-    $stmt_static = $pdo->prepare("SELECT tracking_code, client_name, client_phone, client_ville, prix, statut, status_code FROM expeditions WHERE bon_distribution_ref = :reference AND bon_distribution_id = :bon_id ORDER BY id ASC");
+    $stmt_static = $pdo->prepare("SELECT tracking_code, client_name, client_phone, client_ville, prix, statut, status_code FROM active_expeditions WHERE bon_distribution_ref = :reference AND bon_distribution_id = :bon_id ORDER BY id ASC");
     $stmt_static->execute([
         ':reference' => $reference,
         ':bon_id'    => $bon['id']

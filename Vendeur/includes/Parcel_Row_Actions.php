@@ -56,11 +56,10 @@ ob_start();
                 <i class="ti ti-message" aria-hidden="true"></i> Ajouter un commentaire
             </button>
             <?php if ($canArchive): ?>
-                <button type="button" class="seller-parcel-menu-item seller-parcel-menu-accent" role="menuitem"
-                    data-seller-parcel-archive="<?= $archived ? 'restore' : 'archive' ?>"
+                <button type="button" class="seller-parcel-menu-item text-danger" role="menuitem"
+                    data-seller-parcel-archive="archive"
                     data-parcel-id="<?= (int) $Expedition['id'] ?>" data-parcel-code="<?= $reference ?>">
-                    <i class="ti ti-<?= $archived ? 'arrow-back-up' : 'archive' ?>" aria-hidden="true"></i>
-                    <?= $archived ? 'Restaurer' : 'Archiver' ?>
+                    <i class="ti ti-archive" aria-hidden="true"></i> Supprimer
                 </button>
             <?php endif; ?>
         </div>

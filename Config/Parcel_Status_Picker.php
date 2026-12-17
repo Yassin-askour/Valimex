@@ -8,7 +8,7 @@ function parcelPickerLoad(PDO $pdo, int $id, string $role, bool $lock = false): 
     $stmt = $pdo->prepare('SELECT e.*,
         (SELECT COALESCE(MAX(p.id), 0) FROM parcel_events p
             WHERE p.parcel_source = \'expeditions\' AND p.parcel_id = e.id) AS status_version
-        FROM expeditions e WHERE e.id = ?' . ($role === 'courier' ? ' AND e.livreur_id = ?' : '')
+        FROM expeditions e WHERE e.id = ?' . ($role === 'courier' ? ' AND e.is_archive = 0 AND e.livreur_id = ?' : '')
         . ($lock ? ' FOR UPDATE' : ''));
     $stmt->execute($role === 'courier' ? [$id, (int) $_SESSION['user_id']] : [$id]);
     return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;

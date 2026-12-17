@@ -3,16 +3,15 @@ require "Config/config.php";
 require 'operations/verify.php';
 require __DIR__ . '/includes/Parcel_Archive.php';
 
-$archivesAvailable = sellerParcelArchivesAvailable($pdo);
-$sellerArchiveView = $archivesAvailable && sellerArchiveRequested();
-$canArchive = $archivesAvailable && sellerCanArchiveParcels();
+$canArchive = sellerCanArchiveParcels();
 
 if (valimexManagedAccess('seller')) {
     $workspaceRole = 'seller';
     $workspaceTitle = 'Liste des colis';
     $managedSection = 'parcels';
     $workspaceView = __DIR__ . '/../Config/Managed_Portal_View.php';
-    $workspaceScript = 'assets/js/seller-parcel-actions.js?v=1';
+    $workspaceScript = 'assets/js/seller-parcel-actions.js?v=2';
+    $workspaceStylesheet = 'assets/css/seller-parcel-actions.css?v=2';
     require __DIR__ . '/../Config/Portal_Workspace.php';
     exit;
 }
@@ -71,7 +70,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
         }
     </style>
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-parcel-actions.css?v=1">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-parcel-actions.css?v=2">
 </head>
 
 <body>
@@ -156,8 +155,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                                 <div class="col-12 col-lg-12">
                                     <div class="card mb-6 seller-parcels-card">
                                         <div class="card-header d-flex justify-content-between align-items-center flex-wrap pb-0">
-                                            <h5 class="mb-0"><?= $sellerArchiveView ? 'Colis archivés' : 'Expéditions' ?></h5>
-                                            <?php if ($archivesAvailable) require __DIR__ . '/includes/Parcel_Archive_Tabs.php'; ?>
+                                            <h5 class="mb-0">Expéditions</h5>
                                             <div class="seller-parcels-actions">
                                                 <div class="btn-group me-2 bulk-actions d-none">
                                                     <button type="button" class="btn btn-primary dropdown-toggle" id="bulkActionsDropdown" data-bs-toggle="dropdown">
@@ -202,7 +200,11 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                             </div>
 
                             <!-- Modals Section -->
-                            <?php if ($canArchive) require __DIR__ . '/includes/Parcel_Archive_Modal.php'; ?>
+                            <?php if ($canArchive) {
+                                $archiveModalRole = 'seller';
+                                $archiveModalActions = ['archive'];
+                                require __DIR__ . '/../Config/Parcel_Archive_Modal.php';
+                            } ?>
                             <div class="modal fade" id="editUser2" tabindex="-1" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-centered modal-lg">
                                     <div class="modal-content">
@@ -328,7 +330,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-select/bootstrap-select.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/List_Colis-f.js"></script>
-    <script defer src="<?= Cdn_URL_ ?>assets/js/seller-parcel-actions.js?v=1"></script>
+    <script defer src="<?= Cdn_URL_ ?>assets/js/seller-parcel-actions.js?v=2"></script>
 
     <!-- Custom JS Initialization -->
     <script>
@@ -381,7 +383,6 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                         d.Filter4 = $("#Filter4").val();
                         d.dateType = $("#Filter5").val();
                         d.dateRange = $("#Filter6").val();
-                        d.archived = <?= $sellerArchiveView ? '"1"' : '"0"' ?>;
                     },
                 },
                 displayLength: 10,
@@ -391,7 +392,7 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                         next: '<i class="ti ti-chevron-right ti-sm"></i>',
                         previous: '<i class="ti ti-chevron-left ti-sm"></i>',
                     },
-                    emptyTable: <?= json_encode($sellerArchiveView ? 'Aucun colis archivé.' : 'Aucun colis actif.', JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?>,
+                    emptyTable: 'Aucun colis actif.',
                 },
                 order: [[9, "desc"]],
                 columns: [
@@ -499,9 +500,9 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                             text.className = "mb-1 mt-2";
                             text.textContent = item.commentaire;
                             event.append(badge, time, text);
-                            if (item.location) {
+                            if (item.location || item.action_par) {
                                 const place = document.createElement("small");
-                                place.textContent = item.location;
+                                place.textContent = [item.action_par, item.location].filter(Boolean).join(' · ');
                                 event.append(place);
                             }
                             entry.append(event);

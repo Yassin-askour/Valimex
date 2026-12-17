@@ -8,11 +8,11 @@ if (!is_string($code) || $code === '') {
     echo json_encode(['error' => 'Code de suivi invalide.']);
     exit;
 }
-$stmt = $pdo->prepare('SELECT id, tracking_code, vendeur_id FROM expeditions WHERE tracking_code = ? AND livreur_id = ?');
+$stmt = $pdo->prepare('SELECT id, tracking_code, vendeur_id FROM active_expeditions WHERE tracking_code = ? AND livreur_id = ?');
 $stmt->execute([$code, $user_id]);
 $parcel = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$parcel) {
-    $stmt = $pdo->prepare('SELECT id, colis_id, vendeur_id FROM colis WHERE colis_id = ? AND livreur_id = ?');
+    $stmt = $pdo->prepare('SELECT id, colis_id, vendeur_id FROM active_legacy_parcels WHERE colis_id = ? AND livreur_id = ?');
     $stmt->execute([$code, $user_id]);
     $parcel = $stmt->fetch(PDO::FETCH_ASSOC);
     if ($parcel) {

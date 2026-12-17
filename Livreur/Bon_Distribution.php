@@ -22,18 +22,18 @@ $is_brouillon = ($bon['statu'] === 'Brouillon');
 $scanned_data_json = '[]';
 
 if ($is_brouillon) {
-    $stmt_count_s = $pdo->prepare("SELECT COUNT(*) FROM expeditions WHERE bon_distribution_id = :bon_id");
+    $stmt_count_s = $pdo->prepare("SELECT COUNT(*) FROM active_expeditions WHERE bon_distribution_id = :bon_id");
     $stmt_count_s->execute([':bon_id' => $bon['id']]);
     $count_scannes = $stmt_count_s->fetchColumn();
 
-    $stmt_count_d = $pdo->prepare("SELECT COUNT(*) FROM expeditions WHERE hub_id = :hub_id AND statut = 'Reçu Ville'
+    $stmt_count_d = $pdo->prepare("SELECT COUNT(*) FROM active_expeditions expeditions WHERE hub_id = :hub_id AND statut = 'Reçu Ville'
         AND bon_distribution_id IS NULL
         AND NOT EXISTS (SELECT 1 FROM bon_reception_colis m WHERE m.open_colis_id = expeditions.id)");
     $stmt_count_d->execute([':hub_id' => $bon['hub_id']]);
     $count_dispo = $stmt_count_d->fetchColumn();
 } else {
 
-    $stmt_count_s = $pdo->prepare("SELECT COUNT(*) FROM expeditions WHERE bon_distribution_ref = :reference AND bon_distribution_id = :bon_id");
+    $stmt_count_s = $pdo->prepare("SELECT COUNT(*) FROM active_expeditions WHERE bon_distribution_ref = :reference AND bon_distribution_id = :bon_id");
     $stmt_count_s->execute([
         ':reference' => $reference,
         ':bon_id'    => $bon['id']
@@ -42,7 +42,7 @@ if ($is_brouillon) {
 
     $count_dispo = 0;
 
-    $stmt_static = $pdo->prepare("SELECT tracking_code, client_name, client_phone, client_ville, prix, statut, status_code FROM expeditions WHERE bon_distribution_ref = :reference AND bon_distribution_id = :bon_id ORDER BY id ASC");
+    $stmt_static = $pdo->prepare("SELECT tracking_code, client_name, client_phone, client_ville, prix, statut, status_code FROM active_expeditions WHERE bon_distribution_ref = :reference AND bon_distribution_id = :bon_id ORDER BY id ASC");
     $stmt_static->execute([
         ':reference' => $reference,
         ':bon_id'    => $bon['id']

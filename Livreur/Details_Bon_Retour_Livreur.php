@@ -27,7 +27,7 @@ if (!empty($colisIds)) {
                client_ville, client_quartier, client_adresse, title, 
                prix, frais_livreur, statut, statut_paiement, 
                date_livraison, last_operation_date 
-        FROM expeditions 
+        FROM active_expeditions
         WHERE id IN ({$placeholders}) 
         ORDER BY last_operation_date DESC, id DESC
     ");

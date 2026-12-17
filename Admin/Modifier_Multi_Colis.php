@@ -15,7 +15,7 @@ if (isset($_GET["id"])) {
 
     // 🔴 التعديل هنا: قراءة البيانات من table expeditions بالكولونات الجداد
     $sql = "SELECT tracking_code, client_ville, prix, quantites, title, client_phone, client_name, tarif, client_adresse, client_quartier, commentaire, is_essayage, is_fragile, is_echange, is_ouvrable 
-            FROM expeditions 
+            FROM active_expeditions
             WHERE multi_colis_id = :multi_colis_id";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([':multi_colis_id' => $multi_colis_id]);

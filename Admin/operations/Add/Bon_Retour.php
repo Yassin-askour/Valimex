@@ -40,7 +40,7 @@ try {
     // Récupération des colis : livreur_id choisi + statut Annulé / Refusé
     // (bla ma ykouno deja dakhelin f un bon retour, bach ma ytkrarouch)
     // ======================================================================
-    $stmt = $pdo->prepare("SELECT id, status_code FROM expeditions WHERE livreur_id = :livreur_id AND status_code IN ('cancelled', 'refused') AND bon_retour_livreur_id IS NULL ORDER BY id FOR UPDATE");
+    $stmt = $pdo->prepare("SELECT id, status_code FROM active_expeditions WHERE livreur_id = :livreur_id AND status_code IN ('cancelled', 'refused') AND bon_retour_livreur_id IS NULL ORDER BY id FOR UPDATE");
     $stmt->execute([':livreur_id' => $livreur_id]);
     $colis_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

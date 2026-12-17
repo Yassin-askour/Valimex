@@ -25,6 +25,7 @@ ob_start();
         <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-account.css">
     <?php else: require $workspaceDir . 'Workspace_Head.php'; endif; ?>
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-users.css">
+    <?php if (isset($workspaceStylesheet)): ?><link rel="stylesheet" href="<?= Cdn_URL_ . $workspaceStylesheet ?>"><?php endif; ?>
     <?php if (isset($workspaceScript)): ?><script defer src="<?= Cdn_URL_ . $workspaceScript ?>"></script><?php endif; ?>
 </head>
 <body>

@@ -28,7 +28,7 @@ try {
 
     $lookup = $pdo->prepare('SELECT e.id, e.bon_distribution_id, e.livreur_id, e.hub_id,
         (' . adminDispatchReadySql() . ') AS dispatch_ready
-        FROM expeditions e LEFT JOIN hubs h ON h.id = e.hub_id WHERE e.tracking_code = ? FOR UPDATE');
+        FROM expeditions e LEFT JOIN hubs h ON h.id = e.hub_id WHERE e.tracking_code = ? AND e.is_archive = 0 FOR UPDATE');
     $assign = $pdo->prepare("UPDATE expeditions SET bon_distribution_id = ?, bon_distribution_ref = ?,
         livreur_id = ?, livreur_name = ?, livreur_phone = ?, is_encours = 1, is_new = 1,
         statut = 'En Cours de Livraison' WHERE id = ?");

@@ -12,7 +12,7 @@ $sql = "SELECT
             DATE(creation_date) AS date, 
             COUNT(*) AS total_colis, 
             SUM(CASE WHEN status_code = 'delivered' THEN 1 ELSE 0 END) AS livre_colis 
-        FROM expeditions 
+        FROM active_expeditions
         WHERE vendeur_id = :vendeur_id 
         AND creation_date >= CURDATE() - INTERVAL 6 DAY 
         GROUP BY DATE(creation_date) 

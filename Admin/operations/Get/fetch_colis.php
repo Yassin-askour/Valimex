@@ -9,7 +9,7 @@ $length = max(1, min(500, (int) ($_POST['length'] ?? 10)));
 $searchValue = $_POST['search']['value'] ?? '';
 
 // 3. Préparer la requête de base
-$sqlBase = "FROM expeditions";
+$sqlBase = "FROM active_expeditions expeditions";
 $where = " WHERE 1=1";
 $params = [];
 
@@ -65,7 +65,7 @@ if (!empty($searchValue)) {
 }
 
 // 5. Calculer le nombre total des records (Sans filtre)
-$totalRecords = $pdo->query("SELECT COUNT(id) FROM expeditions")->fetchColumn();
+$totalRecords = $pdo->query("SELECT COUNT(id) FROM active_expeditions")->fetchColumn();
 
 // 6. Calculer le nombre des records (Avec filtre de recherche)
 $stmtCount = $pdo->prepare("SELECT COUNT(id) " . $sqlBase . $where);
@@ -81,6 +81,7 @@ $colisList = $stmtData->fetchAll(PDO::FETCH_ASSOC);
 
 // 8. Construire les données en format JSON pour DataTables
 $data = [];
+$canArchive = valimexCanRoute('admin', 'Liste_Colis') && valimexCanRoute('admin', 'operations/Edit/Archive_Colis', 'POST');
 foreach ($colisList as $Coli) {
     // Troncature du titre à 25 caractères max
     $fullTitle = htmlspecialchars($Coli["title"]);
@@ -132,31 +133,8 @@ foreach ($colisList as $Coli) {
             </ul>
         </div>';
 
-    // --- Colonne Action ---
-    $actionHTML = '
-        <div class="admin-parcel-row-actions">
-            <button type="button" class="btn btn-icon" data-bs-toggle="modal" data-bs-target="#editUser2" aria-label="Activité d’expédition" data-admin-tooltip onclick="loadHistorique(\''.parcelText(addslashes($Coli['tracking_code'])).'\')">
-                <i class="ti ti-history" aria-hidden="true"></i>
-            </button>
-            <div class="dropdown">
-                <button type="button" class="btn btn-icon dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Imprimer une étiquette" data-admin-tooltip><i class="ti ti-printer" aria-hidden="true"></i></button>
-                <div class="dropdown-menu">
-                    <a class="dropdown-item" href="' . Cdn_URL_ . 'PDF/Etiquette_Carre?id='.htmlspecialchars($Coli['tracking_code']).'" target="_blank">Carre</a>
-                    <a class="dropdown-item" href="' . Cdn_URL_ . 'PDF/Etiquette_A4?id='.htmlspecialchars($Coli['tracking_code']).'" target="_blank">A4</a>
-                    <a class="dropdown-item" href="' . Cdn_URL_ . 'PDF/Etiquette_10cm?id='.htmlspecialchars($Coli['tracking_code']).'" target="_blank">10cm</a>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button type="button" class="btn btn-icon dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Afficher les actions" data-admin-tooltip><i class="ti ti-dots-vertical" aria-hidden="true"></i></button>
-                <div class="dropdown-menu">
-                    <a class="dropdown-item" href="Modifier_Colis?id='.htmlspecialchars($Coli['tracking_code']).'">Modifier</a>
-                    <a class="dropdown-item" href="Colis_Info?id='.htmlspecialchars($Coli['tracking_code']).'" target="_blank">Détails</a>
-                    <a class="dropdown-item text-danger" href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#Archive_Colis" onclick="updateModal(\''.addslashes($Coli['tracking_code']).'\')">Archive</a>
-                </div>
-            </div>
-        </div>';
+    require __DIR__ . '/../../includes/Parcel_Row_Actions.php';
 
-    // Insérer dans la ligne
     $data[] = [
         "produit" => $produitHTML,
         "livreur" => !empty($Coli['livreur_name']) ? htmlspecialchars($Coli['livreur_name']) : 'Entrepôt',

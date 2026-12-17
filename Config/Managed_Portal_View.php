@@ -31,9 +31,9 @@ $conditions = [];
 $params = [];
 $query = isset($_GET['q']) && is_string($_GET['q']) ? mb_substr(trim($_GET['q']), 0, 100) : '';
 $statusFilter = '';
-$sellerParcelList = false;
+$canArchive = false;
 if ($managedSection === 'parcels') {
-    $source = 'expeditions';
+    $source = 'active_expeditions';
     $columns = ['tracking_code' => 'Référence', 'client_name' => 'Destinataire', 'client_ville' => 'Ville',
         'status_code' => 'Statut', 'creation_date' => 'Date de création'];
     $searchColumn = 'tracking_code';
@@ -45,21 +45,26 @@ if ($managedSection === 'parcels') {
         $detail = is_string($_GET['id'] ?? null) ? trim($_GET['id']) : '';
         $conditions[] = 'tracking_code = ?';
         $params[] = $detail;
+        if ($workspaceRole === 'admin' && ($_GET['archive'] ?? '') === '1' && valimexCanRoute('admin', 'Archive_Colis')) {
+            if (($_GET['source'] ?? '') === 'colis') {
+                $source = '(SELECT id, colis_id AS tracking_code, client_name, client_ville, statu AS statut,
+                    status_code, creation_date FROM colis WHERE archive <> 0) archived_legacy';
+            } else {
+                $source = 'expeditions';
+                $conditions[] = 'is_archive <> 0';
+            }
+        }
     } elseif ($workspaceRole === 'seller') {
         require_once __DIR__ . '/../Vendeur/includes/Parcel_Archive.php';
-        $sellerParcelList = true;
-        $archivesAvailable = sellerParcelArchivesAvailable($pdo);
-        $sellerArchiveView = $archivesAvailable && sellerArchiveRequested();
-        $canArchive = $archivesAvailable && sellerCanArchiveParcels();
-        if ($archivesAvailable) {
-            $conditions[] = sellerArchiveListCondition($sellerArchiveView);
-        }
+        $canArchive = sellerCanArchiveParcels();
         if (is_string($_GET['statu'] ?? null) && $_GET['statu'] !== '') {
             $statusFilter = mb_substr($_GET['statu'], 0, 60);
             $filterValues = [];
             $conditions[] = substr(preg_replace('/:\w+/', '?', parcelStatusFilter($statusFilter, $filterValues)), 5);
             array_push($params, ...array_values($filterValues));
         }
+    } elseif ($workspaceRole === 'admin') {
+        $canArchive = valimexCanRoute('admin', 'operations/Edit/Archive_Colis', 'POST');
     }
 } elseif ($managedSection === 'pickups') {
     $source = 'ramassage';
@@ -95,7 +100,7 @@ $total = (int) $count->fetchColumn();
 $pages = max(1, (int) ceil($total / 20));
 $page = max(1, min($pages, filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT) ?: 1));
 $offset = ($page - 1) * 20;
-$sql = 'SELECT ' . implode(', ', array_keys($columns)) . ($sellerParcelList ? ', id' : '')
+$sql = 'SELECT ' . implode(', ', array_keys($columns)) . ($canArchive ? ', id' : '')
     . " FROM $source$where ORDER BY id DESC LIMIT 20 OFFSET $offset";
 $statement = $pdo->prepare($sql);
 $statement->execute($params);
@@ -106,21 +111,17 @@ if ($detail !== '' && !$items) {
 $detailRoute = $workspaceRole === 'admin' ? 'Colis_Info' : 'Detail_Commande';
 ?>
 <div class="card directory-panel">
-    <?php if ($sellerParcelList && $archivesAvailable): ?>
-        <?php require __DIR__ . '/../Vendeur/includes/Parcel_Archive_Tabs.php'; ?>
-    <?php endif; ?>
     <?php if ($detail === ''): ?>
         <form class="directory-filters" method="get">
             <label>Rechercher par référence ou nom<input class="form-control" name="q" value="<?= parcelText($query) ?>" type="search" maxlength="100"></label>
             <?php if ($statusFilter !== ''): ?><input type="hidden" name="statu" value="<?= parcelText($statusFilter) ?>"><?php endif; ?>
-            <?php if ($sellerParcelList && $sellerArchiveView): ?><input type="hidden" name="archived" value="1"><?php endif; ?>
             <button class="btn btn-outline-primary" type="submit">Rechercher</button>
         </form>
     <?php endif; ?>
     <div class="table-responsive">
         <table class="table directory-table">
             <thead><tr><?php foreach ($columns as $label): ?><th scope="col"><?= parcelText($label) ?></th><?php endforeach; ?>
-                <?php if ($sellerParcelList && $canArchive): ?><th scope="col">Action</th><?php endif; ?>
+                <?php if ($canArchive): ?><th scope="col">Action</th><?php endif; ?>
             </tr></thead>
             <tbody>
             <?php foreach ($items as $item): ?>
@@ -136,13 +137,26 @@ $detailRoute = $workspaceRole === 'admin' ? 'Colis_Info' : 'Detail_Commande';
                             <?php endif; ?>
                         </td>
                     <?php endforeach; ?>
-                    <?php if ($sellerParcelList && $canArchive): ?>
+                    <?php if ($canArchive): ?>
+                        <?php $managedMenuId = 'managed-parcel-menu-' . (int) $item['id']; ?>
                         <td data-label="Action">
-                            <button type="button" class="btn btn-outline-primary btn-sm"
-                                data-seller-parcel-archive="<?= $sellerArchiveView ? 'restore' : 'archive' ?>"
-                                data-parcel-id="<?= (int) $item['id'] ?>" data-parcel-code="<?= parcelText($item['tracking_code']) ?>">
-                                <?= $sellerArchiveView ? 'Restaurer' : 'Archiver' ?>
-                            </button>
+                            <div class="seller-parcel-row-actions">
+                                <button type="button" class="btn btn-icon btn-text-secondary rounded-pill seller-parcel-menu-trigger"
+                                    data-seller-parcel-menu-toggle aria-controls="<?= $managedMenuId ?>" aria-haspopup="menu"
+                                    aria-expanded="false" aria-label="Actions du colis <?= parcelText($item['tracking_code']) ?>">
+                                    <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+                                </button>
+                                <div id="<?= $managedMenuId ?>" class="seller-parcel-menu" role="menu" hidden
+                                    aria-label="Actions du colis <?= parcelText($item['tracking_code']) ?>">
+                                    <a class="seller-parcel-menu-item" role="menuitem" href="<?= $path ?><?= $detailRoute ?>?id=<?= rawurlencode($item['tracking_code']) ?>">
+                                        <i class="ti ti-file-description" aria-hidden="true"></i> Voir les détails
+                                    </a>
+                                    <button class="seller-parcel-menu-item text-danger" role="menuitem" type="button" data-seller-parcel-archive="archive"
+                                        data-parcel-id="<?= (int) $item['id'] ?>" data-parcel-code="<?= parcelText($item['tracking_code']) ?>">
+                                        <i class="ti ti-archive" aria-hidden="true"></i> Supprimer
+                                    </button>
+                                </div>
+                            </div>
                         </td>
                     <?php endif; ?>
                 </tr>
@@ -156,7 +170,7 @@ $detailRoute = $workspaceRole === 'admin' ? 'Colis_Info' : 'Detail_Commande';
         <a class="btn btn-outline-primary" href="<?= $path ?>Modifier_Colis?id=<?= rawurlencode($detail) ?>">Modifier le colis</a>
     <?php endif; ?>
     <?php if ($pages > 1): ?>
-        <?php $listFilters = array_filter(['q' => $query, 'statu' => $statusFilter, 'archived' => $sellerParcelList && $sellerArchiveView ? 1 : null]); ?>
+        <?php $listFilters = array_filter(['q' => $query, 'statu' => $statusFilter]); ?>
         <nav class="directory-pages" aria-label="Pagination">
             <?php if ($page > 1): ?><a href="?<?= parcelText(http_build_query($listFilters + ['page' => $page - 1])) ?>">Précédent</a><?php endif; ?>
             <span>Page <?= $page ?> sur <?= $pages ?></span>
@@ -164,4 +178,8 @@ $detailRoute = $workspaceRole === 'admin' ? 'Colis_Info' : 'Detail_Commande';
         </nav>
     <?php endif; ?>
 </div>
-<?php if ($sellerParcelList && $canArchive) require __DIR__ . '/../Vendeur/includes/Parcel_Archive_Modal.php'; ?>
+<?php if ($canArchive) {
+    $archiveModalRole = $workspaceRole;
+    $archiveModalActions = ['archive'];
+    require __DIR__ . '/Parcel_Archive_Modal.php';
+} ?>
