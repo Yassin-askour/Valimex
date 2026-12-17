@@ -2,6 +2,10 @@
 $parcels = 'List_Colis';
 $pickups = 'List_Ramassage';
 $stock = 'List_Stock';
+$parcelLinks = [];
+foreach (sellerParcelCategories() as $category => [$label, $icon]) {
+    $parcelLinks[] = [$label, $parcels, $icon, 'category' => $category];
+}
 
 $sellerMenu = [
     '' => [
@@ -9,15 +13,7 @@ $sellerMenu = [
     ],
     'Opérations' => [
         ['Ajouter un colis', 'Nouvelle_Colis', 'ti-package-export'],
-        ['Liste des colis', [
-            ['Tous les colis', $parcels],
-            ['Brouillons', $parcels, '', 'Brouillon'],
-            ['Créés', $parcels, '', 'En Attente'],
-            ['En cours de livraison', $parcels, '', 'En Cours Livraison'],
-            ['Livrés', $parcels, '', 'Livré'],
-            ['Annulés', $parcels, '', 'Annulé'],
-            ['Refusés', $parcels, '', 'Refusé'],
-        ], 'ti-packages'],
+        ['Liste des colis', $parcelLinks, 'ti-package'],
         ['VALIMEX Excel', [
             ['Importer un fichier', 'Importer_Colis'],
             ['Créer un lot', 'Multi_Colis'],
@@ -50,13 +46,6 @@ $sellerMenu = [
             ['Demandes de paiement', 'Demande_Paiement'],
             ['Liste des factures', 'Liste_Factures'],
         ], 'ti-wallet'],
-        ['Gestion des retours', [
-            ['Tous les retours', $parcels, '', 'Retour_Tout'],
-            ['Retours reçus au dépôt', $parcels, '', 'Retour Entrepot'],
-            ['En attente de retour', $parcels, '', 'Demande Retour'],
-            ['Retournés au vendeur', $parcels, '', 'Retourné'],
-            ['Retournés en stock', $parcels, '', 'Retourné En Stock'],
-        ], 'ti-arrow-back-up'],
     ],
     'Compte et assistance' => [
         ['Documentation', 'Documentation', 'ti-book-2'],
@@ -78,7 +67,7 @@ if (valimexManagedAccess('seller')) {
     $sellerMenu = array_filter(array_map(static fn ($items) => array_values(array_filter(array_map($visibleItem, $items))), $sellerMenu));
 }
 
-$isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sellerRoute, $sellerParent, $sellerStatus): bool {
+$isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sellerRoute, $sellerParent, $sellerStatus, $sellerActiveParcelCategory): bool {
     $target = $item[1];
     if (is_array($target)) {
         foreach ($target as $child) {
@@ -86,28 +75,27 @@ $isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sell
                 return true;
             }
         }
-        return $item[0] === 'Liste des colis' && $sellerRoute === 'List_Colis' && $sellerStatus !== 'Retour_Tout'
-            && !str_starts_with(parcelStatusCode($sellerStatus), 'return_')
-            && !in_array(parcelStatusCode($sellerStatus), ['returned', 'returned_to_stock'], true);
+        return false;
+    }
+    if (isset($item['category'])) {
+        return ($target === $sellerRoute && $item['category'] === $sellerActiveParcelCategory)
+            || ($target === $sellerParent && $item['category'] === 'tous');
     }
 
     $status = $item[3] ?? '';
-    $parcels = $target === 'List_Colis' && $sellerRoute === $target;
-    $sameStatus = $status === $sellerStatus || ($parcels && $status !== '' && $sellerStatus !== ''
-        && $status !== 'Retour_Tout' && parcelStatusCode($status) !== 'legacy'
-        && parcelStatusCode($status) === parcelStatusCode($sellerStatus));
-    return ($target === $sellerRoute && $sameStatus)
+    return ($target === $sellerRoute && $status === $sellerStatus)
         || ($target === $sellerParent && $status === '');
 };
 
 $sellerMenuIndex = 0;
-$renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$sellerMenuIndex, $isSellerMenuItem, $sellerRoute, $sellerStatus, $sellerEscape): void {
+$renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$sellerMenuIndex, $isSellerMenuItem, $sellerRoute, $sellerEscape): void {
     foreach ($items as $item):
         [$label, $target] = $item;
         $icon = $item[2] ?? '';
+        $category = $item['category'] ?? null;
         $selected = $isSellerMenuItem($item);
         $hasChildren = is_array($target);
-        $current = !$hasChildren && $target === $sellerRoute && ($item[3] ?? '') === $sellerStatus;
+        $current = !$hasChildren && $target === $sellerRoute && $selected;
         ?>
         <li class="menu-item<?= $selected ? ($hasChildren ? ' open seller-menu-current' : ' active') : '' ?>">
             <?php if ($hasChildren): $menuId = 'seller-menu-section-' . ++$sellerMenuIndex; ?>
@@ -117,9 +105,17 @@ $renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$se
                     <i class="ti ti-chevron-down seller-menu-chevron" aria-hidden="true"></i>
                 </a>
                 <ul class="menu-sub" id="<?= $menuId ?>"><?php $renderSellerMenu($target); ?></ul>
-            <?php else: $href = $target . (isset($item[3]) ? '?statu=' . rawurlencode($item[3]) : ''); ?>
+            <?php else:
+                $href = $target;
+                if ($category !== null && $category !== 'tous') $href .= '?categorie=' . rawurlencode($category);
+                if (!empty($item[3])) $href .= '?statu=' . rawurlencode($item[3]);
+                ?>
                 <a href="<?= $sellerEscape($href) ?>" class="menu-link<?= $target === 'operations/logout' ? ' seller-menu-exit' : '' ?>" aria-label="<?= $sellerEscape($label) ?>"<?= $current ? ' aria-current="page"' : '' ?>>
-                    <?php if ($icon !== ''): ?><i class="menu-icon ti <?= $sellerEscape($icon) ?>" aria-hidden="true"></i><?php endif; ?>
+                    <?php if ($category === 'livres'): ?>
+                        <i class="menu-icon ti <?= $sellerEscape($icon) ?> seller-delivered-icon" aria-hidden="true"><i class="ti ti-check"></i></i>
+                    <?php elseif ($icon !== ''): ?>
+                        <i class="menu-icon ti <?= $sellerEscape($icon) ?>" aria-hidden="true"></i>
+                    <?php endif; ?>
                     <span class="seller-menu-label"><?= $sellerEscape($label) ?></span>
                 </a>
             <?php endif; ?>

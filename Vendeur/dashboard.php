@@ -240,7 +240,7 @@ $dashboardToolbar = static function () use ($dashboard, $periods, $days): void {
                                                     <th scope="row"><a href="Detail_Commande?id=<?= rawurlencode($parcel['tracking_code']) ?>"><?= parcelText($parcel['tracking_code']) ?></a></th>
                                                     <td><?= parcelText($parcel['client_name'] ?? '—') ?></td>
                                                     <td><i class="ti ti-map-pin" aria-hidden="true"></i> <?= parcelText($parcel['client_ville'] ?? '—') ?></td>
-                                                    <td><?= parcelStatusBadge($parcel['status_code'], $parcel['statut']) ?></td>
+                                                    <td><?= sellerParcelStatusBadge($parcel['status_code'], $parcel['statut']) ?></td>
                                                     <td><?php $updated = new DateTimeImmutable($parcel['last_operation_date']); ?><time datetime="<?= $updated->format('Y-m-d\TH:i:s') ?>"><?= parcelText(sellerDashboardDate($updated->format('Y-m-d')) . ' à ' . $updated->format('H:i')) ?></time></td>
                                                 </tr>
                                             <?php endforeach; ?>

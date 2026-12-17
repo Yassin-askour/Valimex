@@ -12,6 +12,7 @@ require "../../Config/config.php";
 require '../verify.php';
 require __DIR__ . '/../../includes/Payment_Status.php';
 require __DIR__ . '/../../includes/Parcel_Archive.php';
+require __DIR__ . '/../../includes/Parcel_Categories.php';
 
 try {
     function utf8ize($mixed)
@@ -35,31 +36,24 @@ try {
 
     // Get custom filters
     $Filter2 = $_GET['Filter2'] ?? null; // Ville du client
-    $Filter3 = $_GET['Filter3'] ?? null; // statut
+    [$category, $status] = sellerParcelListSelection($_GET['categorie'] ?? null, $_GET['Filter3'] ?? null);
     $Filter4 = $_GET['Filter4'] ?? null; // Etat paiement
-    $payment_demanded = $_GET['payment_demanded'] ?? 0; 
     $dateType = $_GET['dateType'] ?? null;
     $dateRange = $_GET['dateRange'] ?? null;
 
     // Base query (Table expeditions)
     $canArchive = sellerCanArchiveParcels();
-    $scope = 'WHERE vendeur_id = :vendeur_id';
-    if (!is_string($Filter3) || parcelStatusCode($Filter3) !== 'import_edit') {
-        $scope .= " AND status_code <> 'import_edit'";
-    }
-    if (empty($payment_demanded)) {
-        $scope .= ' AND payment_demanded = 0';
-    }
+    $params = [':vendeur_id' => $user_id];
+    $scope = 'WHERE vendeur_id = :vendeur_id' . sellerParcelCategoryFilter($category, $params);
     $sql = "SELECT id, tracking_code, statut, status_code, photo, client_ville, prix, title, date_livraison,
             creation_date, last_operation_date, commentaire, client_phone, client_name, statut_paiement
             FROM active_expeditions $scope";
     $countSql = "SELECT COUNT(*) FROM active_expeditions $scope";
     $totalStmt = $pdo->prepare($countSql);
-    $totalStmt->execute([':vendeur_id' => $user_id]);
+    $totalStmt->execute($params);
     $totalRecords = (int) $totalStmt->fetchColumn();
 
     // Add search conditions
-    $params = [':vendeur_id' => $user_id];
 
     if (!empty($Filter2)) {
         $sql .= " AND client_ville = :ville";
@@ -67,8 +61,8 @@ try {
         $params[':ville'] = $Filter2;
     }
     
-    if (is_string($Filter3) && $Filter3 !== '') {
-        $condition = parcelStatusFilter($Filter3, $params);
+    if ($status !== '') {
+        $condition = parcelStatusFilter($status, $params);
         $sql .= $condition;
         $countSql .= $condition;
     }
@@ -187,7 +181,7 @@ try {
                 </div>' : '',
             htmlspecialchars($Expedition["tracking_code"]),
             $escape($Expedition["client_ville"]),
-            parcelStatusBadge($Expedition['status_code'], $Expedition['statut']),
+            sellerParcelStatusBadge($Expedition['status_code'], $Expedition['statut']),
             sellerPaymentBadge($Expedition['statut_paiement']),
             $escape($Expedition["client_name"]),
             '<span class="badge bg-label-primary btn dropdown-toggle hide-arrow" data-bs-toggle="dropdown">

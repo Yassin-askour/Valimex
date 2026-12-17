@@ -76,11 +76,13 @@ function parcelTransitionAllowed(PDO $pdo, string $role, string $from, string $t
     return (bool) $stmt->fetchColumn();
 }
 
-function parcelStatusBadge(string $status, string $legacy = '', string $classes = ''): string
+function parcelStatusBadge(string $status, string $legacy = '', string $classes = '', string $icon = ''): string
 {
     $view = parcelStatusView($status, $legacy);
     return '<span class="badge ' . parcelText($classes) . '" data-parcel-status="' . parcelText($view['code'])
-        . '" style="' . parcelText(parcelStatusStyle($view['code'])) . '">' . parcelText($view['label']) . '</span>';
+        . '" style="' . parcelText(parcelStatusStyle($view['code'])) . '">'
+        . ($icon === '' ? '' : '<i class="ti ' . parcelText($icon) . '" aria-hidden="true"></i>')
+        . parcelText($view['label']) . '</span>';
 }
 
 function parcelStatusOptions(?string $selected, bool $includeReturns = true): string

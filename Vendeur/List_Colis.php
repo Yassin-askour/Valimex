@@ -19,8 +19,6 @@ if (valimexManagedAccess('seller')) {
 // Récupération des villes
 $Villes = valimexCityCatalog($pdo);
 
-// Récupération du statut depuis l'URL s'il existe
-$statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
 ?>
 <!doctype html>
 <html lang="fr" class="valimex-seller light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
@@ -76,7 +74,6 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                             
                             <!-- Filtres Section -->
                             <div class="row">
-                                <input type="hidden" id="hidden_statu" value="<?= $statu_url ?>">
                                 <div class="col-12 mb-4">
                                     <section class="card seller-filter-panel" aria-labelledby="seller-parcel-filters">
                                         <div class="card-header pb-2">
@@ -105,15 +102,13 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                                                     </select>
                                                 </div>
 
-                                                <?php if (empty($statu_url)) : ?>
                                                     <div class="col-md-3 col-sm-6">
                                                         <label class="form-label" for="Filter3">Statut</label>
                                                         <select id="Filter3" class="selectpicker w-100" data-style="btn-default" data-live-search="true" title="Statut ( TOUT )">
                                                             <option value="">Statut ( TOUT )</option>
-                                                            <?= parcelStatusOptions(null) ?>
+                                                            <?= sellerParcelStatusOptions($parcelCategory, $parcelListStatus) ?>
                                                         </select>
                                                     </div>
-                                                <?php endif; ?>
 
                                                 <div class="col-md-2 col-sm-6">
                                                     <label class="form-label" for="Filter5">Date de référence</label>
@@ -368,9 +363,9 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                     url: "operations/Get/Colis.php",
                     type: "GET",
                     data: function(d) {
-                        var hiddenStatu = $("#hidden_statu").val();
                         d.Filter2 = $("#Filter2").val();
-                        d.Filter3 = hiddenStatu !== "" ? hiddenStatu : $("#Filter3").val();
+                        d.categorie = <?= json_encode($parcelCategory) ?>;
+                        d.Filter3 = $("#Filter3").val();
                         d.Filter4 = $("#Filter4").val();
                         d.dateType = $("#Filter5").val();
                         d.dateRange = $("#Filter6").val();
@@ -483,7 +478,11 @@ $statu_url = isset($_GET['statu']) ? htmlspecialchars($_GET['statu']) : '';
                             const badge = document.createElement("span");
                             badge.className = "badge";
                             badge.style.cssText = item.status_style;
-                            badge.textContent = item.status_label;
+                            const icon = document.createElement("i");
+                            icon.className = 'ti ' + item.status_icon;
+                            icon.setAttribute("aria-hidden", "true");
+                            badge.setAttribute("data-parcel-status", "");
+                            badge.append(icon, document.createTextNode(item.status_label));
                             const time = document.createElement("small");
                             time.className = "text-muted ms-2";
                             time.textContent = item.date_text;

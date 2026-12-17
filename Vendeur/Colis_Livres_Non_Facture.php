@@ -196,7 +196,7 @@ $statusColors = [
                                                 <td><?= number_format($colis['tarif'], 2) ?> Dh</td>
                                                 <td><span class="text-success fw-semibold"><?= number_format($net, 2) ?> Dh</span></td>
                                                 <td>
-                                                <?= parcelStatusBadge($colis['statut'], '', 'badge-lg') ?>
+                                                <?= sellerParcelStatusBadge($colis['statut'], '', 'badge-lg') ?>
                                                 </td>
                                                 <td><small class="text-muted"><?= date('d/m/Y H:i', strtotime($colis['creation_date'])) ?></small></td>
                                             </tr>

@@ -75,7 +75,7 @@ if ($Colis['source'] === 'expeditions') {
                             <div class="d-flex flex-column justify-content-center">
                                 <div class="mb-1">
                                     <span class="h5"><?= $sellerEscape($Colis["colis_id"]) ?></span>
-                                    <?= parcelStatusBadge($Colis['status_code'], $Colis['statu']) ?>
+                                    <?= sellerParcelStatusBadge($Colis['status_code'], $Colis['statu']) ?>
                                     <?= sellerPaymentBadge($Colis['payment']) ?>
                                 </div>
                                 <p class="mb-0"><?= $Colis["creation_date_text"] ?></p>
@@ -194,7 +194,7 @@ if ($Colis['source'] === 'expeditions') {
                                                     <div class="timeline-event">
                                                         <div class="timeline-header">
                                                             <h6 class="mb-0">
-                                                                <?= parcelStatusBadge($Historique['status_code'], $Historique['statu']) ?>
+                                                                <?= sellerParcelStatusBadge($Historique['status_code'], $Historique['statu']) ?>
                                                                 <?php if ($index === 0): ?><small class="ms-2 text-muted">Dernier événement</small><?php endif; ?>
                                                             </h6>
                                                             <small class="text-muted"><i class="ti ti-alarm ti-md" aria-hidden="true"></i> <?= $sellerEscape($Historique['date_text']) ?></small>

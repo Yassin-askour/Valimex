@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/Parcel_Categories.php';
 $sellerRoute = pathinfo($_SERVER['SCRIPT_NAME'] ?? '', PATHINFO_FILENAME);
 $sellerStatus = $_GET['statu'] ?? '';
 $sellerStatus = is_string($sellerStatus) ? $sellerStatus : '';
@@ -61,8 +62,19 @@ $sellerStatusTitles = [
 
 $sellerPage = $sellerPages[$sellerRoute] ?? ['Espace vendeur'];
 $sellerPageTitle = $sellerStatusTitles[$sellerRoute][$sellerStatus] ?? $sellerPage[0];
-if ($sellerRoute === 'List_Colis' && isset(parcelCatalog()['statuses'][$sellerStatus])) {
-    $sellerPageTitle = 'Colis · ' . parcelStatusView($sellerStatus)['label'];
+$sellerActiveParcelCategory = 'tous';
+if ($sellerRoute === 'List_Colis') {
+    [$parcelCategory, $parcelListStatus] = sellerParcelListSelection($_GET['categorie'] ?? null, $sellerStatus);
+    $sellerActiveParcelCategory = $parcelCategory;
+    if ($parcelCategory === 'tous' && $parcelListStatus !== '') {
+        $sellerActiveParcelCategory = sellerParcelStatusCategory(parcelStatusCode($parcelListStatus), $parcelListStatus);
+    }
+    if ($parcelCategory !== 'tous' && $parcelListStatus === '') {
+        $sellerPageTitle = sellerParcelCategories()[$parcelCategory][0];
+    }
+    if ($parcelListStatus !== '' && isset(parcelCatalog()['statuses'][$parcelListStatus])) {
+        $sellerPageTitle = 'Colis · ' . parcelStatusView($parcelListStatus)['label'];
+    }
 }
 $sellerParent = $sellerPage[1] ?? null;
 $sellerEscape = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
