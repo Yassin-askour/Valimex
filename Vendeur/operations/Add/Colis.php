@@ -57,13 +57,13 @@ $fail = static function (array $errors, array $extra = []) use ($asJson, $json, 
 };
 
 $action = $text('parcel_action', 'create');
-$continue = $asJson && $text('save') === 'continue';
-$success = static function (string $code) use ($pdo, $asJson, $json, $continue, $user_id): never {
+$continue = $text('save') === 'continue';
+$success = static function (string $code) use ($pdo, $asJson, $json, $continue, $user_id, $formUrl): never {
     $location = Vendeur_URL_ . 'Detail_Commande?id=' . rawurlencode($code);
-    if (!$continue) {
+    if (!$asJson || !$continue) {
         $_SESSION['success'] = parcelEntryText("L'expédition a été ajoutée avec succès.");
         if ($asJson) $json(['location' => $location]);
-        header('Location: ' . $location, true, 303);
+        header('Location: ' . ($continue ? $formUrl : $location), true, 303);
         exit;
     }
 
@@ -97,9 +97,13 @@ if ($asJson && $action === 'finish') {
         $pdo->beginTransaction();
         sellerSeriesLock($pdo, $user_id);
         $series = sellerSeriesRead($pdo, $user_id);
-        if (!$series['items'] || !hash_equals($series['version'], $text('version'))) {
+        if (!$series['items']) {
             $pdo->rollBack();
-            $fail(['form' => 'La série a changé. Vérifiez son contenu avant de la terminer.'],
+            $json(['series' => sellerSeriesPanel($series)]);
+        }
+        if (!hash_equals($series['version'], $text('version'))) {
+            $pdo->rollBack();
+            $fail(['form' => 'La série a changé. Vérifiez son contenu avant de la réinitialiser.'],
                 ['series' => sellerSeriesPanel($series)]);
         }
         $pdo->prepare('DELETE FROM seller_parcel_series_items WHERE seller_id = ?')->execute([$user_id]);
@@ -108,7 +112,7 @@ if ($asJson && $action === 'finish') {
     } catch (Throwable $error) {
         if ($pdo->inTransaction()) $pdo->rollBack();
         error_log('VALIMEX seller series close failed (' . $error->getCode() . ').');
-        $fail(['form' => 'Impossible de terminer la série. Réessayez.']);
+        $fail(['form' => 'Impossible de réinitialiser la série. Réessayez.']);
     }
     $json(['series' => sellerSeriesPanel(sellerSeriesRead($pdo, $user_id))]);
 }

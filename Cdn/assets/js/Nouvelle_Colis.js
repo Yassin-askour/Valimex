@@ -8,18 +8,18 @@
     const retryRate = get('parcel-rate-retry');
     const rateCards = form.querySelectorAll('[data-rate-case]');
     const save = get('parcel-create');
-    const more = get('parcel-continue');
     const panel = get('parcel-series');
+    const seriesContent = get('series-content');
+    const seriesFeedback = get('series-feedback');
     const pickup = get('series-pickup');
     const confirmed = get('parcel-confirmed');
     const check = get('parcel-check');
     const translations = JSON.parse(get('parcel-language').textContent);
     const t = message => translations[message] ?? message;
     const controls = form.elements;
-    let uncertain = null;
-    let closing = false;
-    more.hidden = false;
-    if (/Mac|iPhone|iPad/.test(navigator.platform)) more.querySelector('kbd').textContent = '⌘ ↵';
+    let uncertain = false;
+    let resetting = false;
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) save.querySelector('kbd').textContent = '⌘ ↵';
     const money = new Intl.NumberFormat('fr-MA', {maximumFractionDigits: 2});
     const stock = get('parcel-stock');
     const manual = get('parcel-manual');
@@ -95,10 +95,12 @@
     }
 
     function updateSave() {
-        const blocked = submitting || closing || uncertain !== null;
-        save.disabled = more.disabled = blocked || (Boolean(city.value) && !rateReady);
+        const blocked = submitting || resetting || uncertain;
+        save.disabled = blocked || (Boolean(city.value) && !rateReady);
+        const reset = get('series-reset');
+        if (reset) reset.disabled = blocked;
         check.disabled = submitting;
-        form.querySelector('.parcel-layout').inert = submitting || uncertain !== null;
+        form.querySelector('.parcel-layout').inert = submitting || uncertain;
         get('parcel-progress').hidden = !submitting;
         form.setAttribute('aria-busy', String(submitting));
     }
@@ -355,7 +357,7 @@
         Object.entries(errors).forEach(([field, message]) => fieldError(field, message));
         errorBanner.querySelector('span').textContent = errors.form || t('Vérifiez les champs indiqués pour enregistrer le colis.');
         errorBanner.hidden = false;
-        check.hidden = uncertain === null;
+        check.hidden = !uncertain;
         if (errors.client_ville && city.value) refreshRates();
         focusError();
     }
@@ -389,19 +391,23 @@
         (stock.disabled ? controls.title : search).focus();
     });
 
+    function updatePickup(count) {
+        if (pickup) {
+            pickup.hidden = !count;
+            pickup.querySelector('span').textContent = count;
+        }
+    }
+
     function renderSeries(series) {
-        // The same escaped PHP fragment is used on initial load and after a commit.
-        panel.innerHTML = series.html;
+        seriesContent.innerHTML = series.html;
         panel.dataset.version = series.version;
         controls.parcel_series.value = series.number;
-        if (pickup) {
-            pickup.hidden = !series.count;
-            pickup.querySelector('span').textContent = series.count;
-        }
+        updatePickup(series.count);
     }
 
     function nextRecipient(result) {
         clearErrors();
+        seriesFeedback.textContent = '';
         renderSeries(result.series);
         controls.parcel_request.value = result.next;
         controls.parcel_signature.value = result.signature;
@@ -442,13 +448,13 @@
         recipient.addEventListener('blur', () => window.visualViewport?.removeEventListener('resize', positionRecipient), {once: true});
     }
 
-    function actionBody(action, mode) {
+    function actionBody(action) {
         const body = new FormData();
         for (const name of ['parcel_csrf', 'parcel_request', 'parcel_signature', 'lang']) {
             body.set(name, controls.namedItem(name).value);
         }
         body.set('parcel_action', action);
-        body.set('save', mode);
+        body.set('save', 'continue');
         return body;
     }
 
@@ -470,8 +476,8 @@
         }
     }
 
-    async function createParcel(mode, verifyOnly = false) {
-        if (submitting || closing) return;
+    async function createParcel(verifyOnly = false) {
+        if (submitting || resetting) return;
         submitting = true;
         clearErrors();
         confirmed.hidden = true;
@@ -480,24 +486,24 @@
         try {
             if (!verifyOnly) {
                 const body = new FormData(form);
-                body.set('save', mode);
+                body.set('save', save.value);
                 result = await send(body).catch(() => null);
             }
             // A lost response is not a failed order. Check first, never repeat the write automatically.
-            if (!result?.errors && !result?.code && !result?.location) {
-                uncertain = mode;
-                result = await send(actionBody('check', mode));
+            if (!result?.errors && !result?.code) {
+                uncertain = true;
+                result = await send(actionBody('check'));
             }
             if (result.found === false) {
-                uncertain = null;
+                uncertain = false;
                 result = {errors: {form: t('Aucune création confirmée. Vos champs sont conservés. Réessayez.')}};
-            } else if (mode === 'continue' ? result.code && result.series && result.next && result.signature : result.location) {
-                uncertain = null;
+            } else if (result.code && result.series && result.next && result.signature) {
+                uncertain = false;
             } else if (!result.errors) {
                 throw new Error('Missing confirmation');
             }
         } catch {
-            uncertain = mode;
+            uncertain = true;
             result = {errors: {form: t('Résultat incertain. Vérifiez la création avant de réessayer.')}};
         } finally {
             submitting = false;
@@ -506,25 +512,17 @@
         if (result.errors) {
             if (result.series) renderSeries(result.series);
             showErrors(result.errors);
-        } else if (mode === 'continue') {
-            nextRecipient(result);
         } else {
-            submitting = true;
-            updateSave();
-            // Returning from the detail page must not restore a consumed key or the previous recipient.
-            window.addEventListener('pageshow', event => {
-                if (event.persisted) window.location.reload();
-            }, {once: true});
-            window.location.assign(result.location);
+            nextRecipient(result);
         }
     }
 
     check.addEventListener('click', () => {
-        if (uncertain) createParcel(uncertain, true);
+        if (uncertain) createParcel(true);
     });
     form.addEventListener('submit', event => {
         event.preventDefault();
-        if (submitting || closing || uncertain || (city.value && !rateReady)) return;
+        if (save.disabled) return;
         clearErrors();
         const valid = form.checkValidity();
         if (!stock.disabled && !selected.size) fieldError('stock_qty', t('Ajoutez de 1 à 50 produits du stock.'));
@@ -532,57 +530,58 @@
             focusError();
             return;
         }
-        createParcel(event.submitter === more ? 'continue' : '1');
+        createParcel();
     });
     form.addEventListener('keydown', event => {
         if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey ||
             event.repeat || event.isComposing || event.defaultPrevented || event.target.closest('button, a, select, [role="combobox"], .select2-container') ||
-            document.querySelector('.select2-container--open') || more.disabled) return;
+            document.querySelector('.select2-container--open') || save.disabled) return;
         event.preventDefault();
-        form.requestSubmit(more);
+        form.requestSubmit(save);
     });
 
-    const dialog = get('series-dialog');
-    const closeButton = get('series-close');
-    const closeError = get('series-error');
-    dialog.addEventListener('shown.bs.modal', () => {
-        closeError.hidden = true;
-        dialog.querySelector('.modal-footer [data-bs-dismiss]').focus();
-    });
-    dialog.addEventListener('hide.bs.modal', event => {
-        if (closing) event.preventDefault();
-    });
-    dialog.addEventListener('hidden.bs.modal', () => {
-        (get('series-finish') || get('recipient-name')).focus();
-    });
-    closeButton.addEventListener('click', async () => {
-        if (submitting || closing || uncertain) return;
-        const body = actionBody('finish', '');
+    panel.addEventListener('click', async event => {
+        if (!event.target.closest('#series-reset') || submitting || resetting || uncertain) return;
+        const body = actionBody('finish');
         body.set('version', panel.dataset.version);
-        closing = closeButton.disabled = true;
-        closeError.hidden = true;
+        const previousContent = seriesContent.innerHTML;
+        const previousCount = pickup?.querySelector('span').textContent;
+        let message;
+        let failed = false;
+
+        resetting = true;
+        panel.focus({preventScroll: true});
+        seriesContent.replaceChildren(get('series-empty-template').content.cloneNode(true));
+        updatePickup(0);
+        seriesFeedback.dataset.state = 'pending';
+        seriesFeedback.textContent = t('Réinitialisation en cours…');
         updateSave();
         try {
-            const result = await send(body);
+            // The same version can safely be retried if the reset was committed but its response was lost.
+            const result = await send(body).catch(() => send(body));
             if (result.series) renderSeries(result.series);
             if (result.errors || !result.series) {
-                closeError.textContent = result.errors?.form || t('Impossible de terminer la série. Réessayez.');
-                closeError.hidden = false;
-                return;
+                if (!result.series) {
+                    seriesContent.innerHTML = previousContent;
+                    updatePickup(Number(previousCount));
+                }
+                failed = true;
+                message = result.errors?.form || t('Impossible de réinitialiser la série. Réessayez.');
+            } else {
+                message = t('Série réinitialisée.');
             }
-            confirmed.hidden = true;
-            closing = false;
-            bootstrap.Modal.getInstance(dialog).hide();
         } catch {
-            closeError.textContent = t('Connexion interrompue. Vérifiez la série avant de réessayer.');
-            closeError.hidden = false;
+            seriesContent.innerHTML = previousContent;
+            updatePickup(Number(previousCount));
+            failed = true;
+            message = t('Connexion interrompue. Vérifiez la série avant de réessayer.');
         } finally {
-            closing = false;
-            closeButton.disabled = !closeError.hidden && body.get('version') !== panel.dataset.version;
+            resetting = false;
+            seriesFeedback.dataset.state = failed ? 'error' : 'success';
+            seriesFeedback.textContent = message;
             updateSave();
         }
     });
-    dialog.addEventListener('show.bs.modal', () => { closeButton.disabled = false; });
 
     JSON.parse(get('parcel-stock-initial').textContent).forEach(item => addProduct(item, item.quantity));
     changeMode();

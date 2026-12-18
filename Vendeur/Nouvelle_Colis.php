@@ -9,6 +9,7 @@ require __DIR__ . '/includes/Parcel_Series.php';
 $series = sellerSeriesRead($pdo, $user_id);
 if (isset($_GET['labels'])) sellerSeriesPrint($series);
 $panel = sellerSeriesPanel($series);
+$emptyPanel = $series['items'] ? sellerSeriesPanel(array_replace($series, ['items' => []])) : $panel;
 $t = 'parcelEntryText';
 $entryLang = parcelEntryArabic() ? 'ar' : 'fr';
 $entryDir = parcelEntryArabic() ? 'rtl' : 'ltr';
@@ -55,7 +56,7 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/parcel-entry.css?v=5">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/parcel-entry.css?v=6">
 </head>
 <body>
 <div class="layout-wrapper layout-content-navbar">
@@ -68,7 +69,7 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
                 if (!valimexCanRoute('seller', 'Nouvelle_Ramassage_Colis')) return;
                 ?>
                 <a id="series-pickup" href="<?= parcelText(Vendeur_URL_ . 'Nouvelle_Ramassage_Colis') ?>"
-                    class="btn btn-primary" lang="<?= $entryLang ?>" dir="<?= $entryDir ?>" <?= $panel['count'] ? '' : 'hidden' ?>>
+                    class="btn" lang="<?= $entryLang ?>" dir="<?= $entryDir ?>" <?= $panel['count'] ? '' : 'hidden' ?>>
                     <i class="ti ti-truck-delivery" aria-hidden="true"></i><?= $t('Demander un ramassage') ?>
                     <span><?= $panel['count'] ?></span>
                 </a>
@@ -265,8 +266,10 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
                                     <p class="parcel-hint" id="parcel-comment-help"><?= $t('Requis si l’ouverture ou l’essayage est désactivé.') ?></p>
                                     <?php $err('commentaire'); ?>
                                 </section>
-                                <section class="parcel-card parcel-series" id="parcel-series" aria-labelledby="series-title" data-version="<?= $panel['version'] ?>">
-                                    <?= $panel['html'] ?>
+                                <section class="parcel-card parcel-series" id="parcel-series" aria-labelledby="series-title" tabindex="-1" data-version="<?= $panel['version'] ?>">
+                                    <div id="series-content"><?= $panel['html'] ?></div>
+                                    <p class="series-feedback" id="series-feedback" role="status"></p>
+                                    <template id="series-empty-template"><?= $emptyPanel['html'] ?></template>
                                 </section>
                             </div>
                         </div>
@@ -275,11 +278,8 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
                                 <a href="<?= $e(Vendeur_URL_ . 'List_Colis') ?>"><?= $t('Liste des colis') ?></a>
                             <?php endif; ?>
                             <span id="parcel-progress" role="status" hidden><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> <?= $t('Création en cours…') ?></span>
-                            <button class="btn btn-primary" type="submit" name="save" value="1" id="parcel-create">
-                                <i class="ti ti-check" aria-hidden="true"></i><?= $t('Créer le colis') ?>
-                            </button>
-                            <button class="btn btn-outline-primary" type="submit" name="save" value="continue" id="parcel-continue" aria-keyshortcuts="Control+Enter Meta+Enter" hidden>
-                                <i class="ti ti-plus" aria-hidden="true"></i><?= $t('Créer et continuer') ?><kbd dir="ltr">Ctrl ↵</kbd>
+                            <button class="btn btn-primary" type="submit" name="save" value="continue" id="parcel-create" aria-keyshortcuts="Control+Enter Meta+Enter">
+                                <i class="ti ti-plus" aria-hidden="true"></i><?= $t('Ajouter le colis') ?><kbd dir="ltr">Ctrl ↵</kbd>
                             </button>
                         </div>
                     </form>
@@ -292,25 +292,6 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
     <div class="layout-overlay layout-menu-toggle"></div>
     <div class="drag-target"></div>
 </div>
-<div class="modal" id="series-dialog" tabindex="-1" aria-hidden="true" aria-labelledby="series-dialog-title"
-    aria-describedby="series-description" lang="<?= $entryLang ?>" dir="<?= $entryDir ?>">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title h5" id="series-dialog-title"><?= $t('Terminer la série ?') ?></h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= $t('Fermer') ?>"></button>
-            </div>
-            <div class="modal-body">
-                <p id="series-description"><?= $t('Une nouvelle série vide s’ouvrira. Vos colis resteront dans la liste, avec leur statut et leur historique.') ?></p>
-                <div class="alert alert-danger" id="series-error" role="alert" hidden></div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><?= $t('Annuler') ?></button>
-                <button type="button" class="btn btn-primary" id="series-close"><?= $t('Terminer la série') ?></button>
-            </div>
-        </div>
-    </div>
-</div>
 <script src="<?= Cdn_URL_ ?>assets/vendor/libs/jquery/jquery.js"></script>
 <script src="<?= Cdn_URL_ ?>assets/vendor/libs/popper/popper.js"></script>
 <script src="<?= Cdn_URL_ ?>assets/vendor/js/bootstrap.js"></script>
@@ -319,6 +300,6 @@ $invalid = static fn (string $field): string => empty($errors[$field]) ? 'false'
 <script src="<?= Cdn_URL_ ?>assets/vendor/js/menu.js"></script>
 <script src="<?= Cdn_URL_ ?>assets/vendor/libs/select2/select2.js"></script>
 <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
-<script defer src="<?= Cdn_URL_ ?>assets/js/Nouvelle_Colis.js?v=9"></script>
+<script defer src="<?= Cdn_URL_ ?>assets/js/Nouvelle_Colis.js?v=10"></script>
 </body>
 </html>

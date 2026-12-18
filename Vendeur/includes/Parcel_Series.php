@@ -67,6 +67,12 @@ function sellerSeriesPanel(array $series): array
         <span class="parcel-section-icon"><i class="ti ti-stack-2" aria-hidden="true"></i></span>
         <h2 id="series-title"><?= $t('Ma série') ?></h2>
         <span class="series-count"><?= count($items) ?> <?= $t('colis') ?></span>
+        <?php if ($items): ?>
+            <button type="button" class="btn series-reset" id="series-reset" aria-label="<?= $t('Réinitialiser la série') ?>">
+                <i class="ti ti-rotate" aria-hidden="true"></i>
+                <span class="series-reset-tooltip" aria-hidden="true"><?= $t('Réinitialiser la série') ?></span>
+            </button>
+        <?php endif; ?>
     </header>
     <dl class="series-totals">
         <div><dt><?= $t('À encaisser') ?></dt><dd><?= $money($first['gross'] ?? 0) ?></dd></div>
@@ -101,20 +107,17 @@ function sellerSeriesPanel(array $series): array
                 </li>
             <?php endforeach; ?>
         </ol>
-        <div class="series-actions">
-            <?php if ($canRead): ?>
+        <?php if ($canRead): ?>
+            <div class="series-actions">
                 <a class="btn parcel-secondary" target="_blank" rel="noopener" href="<?= parcelText(Vendeur_URL_ . 'Nouvelle_Colis?labels=' . $series['version'] . (parcelEntryArabic() ? '&lang=ar' : '')) ?>">
                     <i class="ti ti-printer" aria-hidden="true"></i><?= $t('Imprimer les étiquettes') ?>
                 </a>
-            <?php endif; ?>
-            <button type="button" class="btn btn-text-primary" id="series-finish" data-bs-toggle="modal" data-bs-target="#series-dialog">
-                <i class="ti ti-flag-check" aria-hidden="true"></i><?= $t('Terminer la série') ?>
-            </button>
-        </div>
+            </div>
+        <?php endif; ?>
     <?php else: ?>
         <div class="series-empty">
             <i class="ti ti-package" aria-hidden="true"></i>
-            <p><?= $t('Vos colis confirmés apparaîtront ici. La série reste disponible jusqu’à sa clôture.') ?></p>
+            <p><?= $t('Vos colis confirmés apparaîtront ici.') ?></p>
         </div>
     <?php endif; ?>
     <?php
