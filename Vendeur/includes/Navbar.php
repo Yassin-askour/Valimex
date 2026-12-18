@@ -112,6 +112,7 @@ $sellerUnreadCount = array_sum($sellerUnread ?? []);
         <?php $dashboardToolbar(); ?>
     <?php else: ?>
         <h1 id="seller-workspace-title" tabindex="-1"><?= $sellerEscape($sellerPageTitle) ?></h1>
+        <?php if (isset($parcelEntryToolbar)) $parcelEntryToolbar(); ?>
     <?php endif; ?>
 </header>
 <?php if (!empty($message)): ?>

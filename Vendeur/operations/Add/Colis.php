@@ -1,9 +1,10 @@
 <?php
 require __DIR__ . '/../../Config/config.php';
 require __DIR__ . '/../verify.php';
-require __DIR__ . '/../../includes/Parcel_Pricing.php';
+require __DIR__ . '/../../includes/Parcel_Entry_Language.php';
+require __DIR__ . '/../../includes/Parcel_Series.php';
 
-$formUrl = Vendeur_URL_ . 'Nouvelle_Colis';
+$formUrl = Vendeur_URL_ . 'Nouvelle_Colis' . (parcelEntryArabic() ? '?lang=ar' : '');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ' . $formUrl);
     exit;
@@ -31,47 +32,94 @@ $old = [
     'essayage' => $text('essayage') === 'oui',
 ];
 $key = $text('parcel_request');
+$validIntent = preg_match('/^[a-f0-9]{32}$/D', $key)
+    && hash_equals(sellerParcelIntent($key, $user_id), $text('parcel_signature'));
 $quantities = [];
 $photoPath = null;
 $errors = [];
 
-$fail = static function (array $errors) use ($asJson, $formUrl, &$old, &$quantities, $key): void {
+$json = static function (array $data, int $status = 200): never {
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    exit(json_encode($data, JSON_INVALID_UTF8_SUBSTITUTE));
+};
+$fail = static function (array $errors, array $extra = []) use ($asJson, $json, $formUrl, &$old, &$quantities, $key, $validIntent): never {
+    $errors = array_map('parcelEntryText', $errors);
     if ($asJson) {
-        http_response_code(422);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['errors' => $errors], JSON_INVALID_UTF8_SUBSTITUTE);
-        exit;
+        $json(['errors' => $errors] + $extra, 422);
     }
     $_SESSION['parcel_form'] = [
         'old' => array_map(static fn ($value) => is_string($value) ? mb_substr($value, 0, 5000) : $value, $old),
-        'items' => $quantities, 'key' => $key, 'errors' => $errors,
+        'items' => $quantities, 'key' => $validIntent ? $key : null, 'errors' => $errors,
     ];
     header('Location: ' . $formUrl, true, 303);
     exit;
 };
 
-$success = static function (string $code) use ($asJson): void {
+$action = $text('parcel_action', 'create');
+$continue = $asJson && $text('save') === 'continue';
+$success = static function (string $code) use ($pdo, $asJson, $json, $continue, $user_id): never {
     $location = Vendeur_URL_ . 'Detail_Commande?id=' . rawurlencode($code);
-    $_SESSION['success'] = "L'expédition a été ajoutée avec succès.";
-    if ($asJson) {
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['location' => $location]);
+    if (!$continue) {
+        $_SESSION['success'] = parcelEntryText("L'expédition a été ajoutée avec succès.");
+        if ($asJson) $json(['location' => $location]);
+        header('Location: ' . $location, true, 303);
         exit;
     }
-    header('Location: ' . $location, true, 303);
-    exit;
+
+    // Read only after COMMIT. A failed response can always be rebuilt with the same request key.
+    $details = $pdo->prepare("SELECT e.client_ville, i.stock_item_id,
+        CASE WHEN st.statu = 'Valide' THEN st.quantites_disponibles ELSE 0 END AS available
+        FROM expeditions e LEFT JOIN expedition_stock_items i ON i.expedition_id = e.id
+        LEFT JOIN stock st ON st.id = i.stock_item_id AND st.vendeur_id = e.vendeur_id
+        WHERE e.vendeur_id = ? AND e.tracking_code = ?");
+    $details->execute([$user_id, $code]);
+    $rows = $details->fetchAll(PDO::FETCH_ASSOC);
+    $remaining = [];
+    foreach ($rows as $row) {
+        if ($row['stock_item_id'] !== null) $remaining[$row['stock_item_id']] = (int) $row['available'];
+    }
+    $next = bin2hex(random_bytes(16));
+    $json([
+        'code' => $code, 'city' => $rows[0]['client_ville'] ?? '',
+        'location' => valimexCanRoute('seller', 'Detail_Commande') ? $location : null,
+        'remaining' => $remaining, 'next' => $next, 'signature' => sellerParcelIntent($next, $user_id),
+        'series' => sellerSeriesPanel(sellerSeriesRead($pdo, $user_id)),
+    ]);
 };
 
-if (!isset($_SESSION['parcel_csrf']) || !hash_equals($_SESSION['parcel_csrf'], $text('parcel_csrf'))
-    || !preg_match('/^[a-f0-9]{32}$/D', $key)) {
+if (!$validIntent || !isset($_SESSION['parcel_csrf']) || !hash_equals($_SESSION['parcel_csrf'], $text('parcel_csrf'))) {
     $fail(['form' => 'La session du formulaire a expiré. Rechargez la page puis réessayez.']);
 }
 
+if ($asJson && $action === 'finish') {
+    try {
+        $pdo->beginTransaction();
+        sellerSeriesLock($pdo, $user_id);
+        $series = sellerSeriesRead($pdo, $user_id);
+        if (!$series['items'] || !hash_equals($series['version'], $text('version'))) {
+            $pdo->rollBack();
+            $fail(['form' => 'La série a changé. Vérifiez son contenu avant de la terminer.'],
+                ['series' => sellerSeriesPanel($series)]);
+        }
+        $pdo->prepare('DELETE FROM seller_parcel_series_items WHERE seller_id = ?')->execute([$user_id]);
+        $pdo->prepare('UPDATE seller_parcel_series SET generation = generation + 1 WHERE seller_id = ?')->execute([$user_id]);
+        $pdo->commit();
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        error_log('VALIMEX seller series close failed (' . $error->getCode() . ').');
+        $fail(['form' => 'Impossible de terminer la série. Réessayez.']);
+    }
+    $json(['series' => sellerSeriesPanel(sellerSeriesRead($pdo, $user_id))]);
+}
+
+if ($action !== 'create' && !($asJson && $action === 'check')) {
+    $fail(['form' => 'Action inconnue.']);
+}
 $existing = $pdo->prepare('SELECT tracking_code FROM expeditions WHERE vendeur_id = ? AND seller_request_key = ?');
 $existing->execute([$user_id, $key]);
-if ($code = $existing->fetchColumn()) {
-    $success($code);
-}
+if ($code = $existing->fetchColumn()) $success($code);
+if ($action === 'check') $json(['found' => false]);
 
 foreach ([
     'client_name' => [150, 'Saisissez le nom du destinataire.'],
@@ -151,6 +199,18 @@ if ($errors) {
 
 try {
     $pdo->beginTransaction();
+    $generation = sellerSeriesLock($pdo, $user_id);
+    // Serialize even simultaneous requests from different sessions of this seller.
+    $existing->execute([$user_id, $key]);
+    if ($code = $existing->fetchColumn()) {
+        $pdo->rollBack();
+        $success($code);
+    }
+    if (!$draft && (string) $generation !== $text('parcel_series')) {
+        $pdo->rollBack();
+        $fail(['form' => 'La série précédente est terminée. Vérifiez les champs et confirmez dans la nouvelle série.'],
+            ['series' => sellerSeriesPanel(sellerSeriesRead($pdo, $user_id))]);
+    }
     $quote = valimexCityDeliveryQuote($pdo, (int) $user_id, $cityId, true);
     $rate = $quote['rate'];
     if ($rate === null) {
@@ -181,12 +241,7 @@ try {
             $errors['stock_qty'] = 'La quantité totale dépasse la limite autorisée.';
         }
         if ($errors) {
-            // A separate request can have committed the same key while waiting for the stock locks.
             $pdo->rollBack();
-            $existing->execute([$user_id, $key]);
-            if ($code = $existing->fetchColumn()) {
-                $success($code);
-            }
             $fail($errors);
         }
         $title = mb_substr(implode(' + ', array_column($stock, 'title')), 0, 255);
@@ -209,6 +264,10 @@ try {
         $rate['refus'], $rate['delai_min'], $rate['delai_max'], $key,
     ]);
     $parcelId = (int) $pdo->lastInsertId();
+    if (!$draft) {
+        $pdo->prepare('INSERT INTO seller_parcel_series_items (seller_id, expedition_id) VALUES (?, ?)')
+            ->execute([$user_id, $parcelId]);
+    }
     $formatter = new IntlDateFormatter('fr_FR', IntlDateFormatter::FULL, IntlDateFormatter::SHORT);
     $formatter->setPattern('EEEE d MMMM y, à HH:mm');
     $dateText = ucfirst($formatter->format(new DateTime()));
@@ -243,21 +302,15 @@ try {
         $photoPath = $path;
     }
     $pdo->commit();
-    $success($code);
 } catch (Throwable $error) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    if ($photoPath !== null) {
-        unlink($photoPath);
-    }
-    if ($error instanceof PDOException && in_array($error->getCode(), ['23000', '40001'], true)) {
-        $existing->execute([$user_id, $key]);
-        if ($code = $existing->fetchColumn()) {
-            $success($code);
-        }
-    }
+    // Check the committed outcome before cleaning up an upload, even if COMMIT lost its reply.
+    $existing->execute([$user_id, $key]);
+    if ($code = $existing->fetchColumn()) $success($code);
+    if ($photoPath !== null) unlink($photoPath);
     error_log('VALIMEX seller parcel creation failed (' . $error->getCode() . ').');
     $fail(['form' => 'Le colis n’a pas pu être enregistré. Vos données sont conservées. Réessayez.']);
 }
-
+$success($code);

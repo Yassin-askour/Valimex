@@ -54,6 +54,12 @@ A table-scoped web account needs `SELECT` on `active_expeditions` and `active_le
 
 Managed sellers need `parcels.read` and `parcels.archive` to archive. Managed Admins need `parcels.archive.read` to open **Archive Colis**, and separate grants `parcels.restore` and `parcels.purge` for those actions. The Admin archive button on active lists requires `parcels.read` and `parcels.archive`.
 
+### Seller parcel entry series
+
+Run `php database/migrate.php` with migration credentials through `027_seller_parcel_series.sql` before switching the application files. The web account needs `SELECT`, `INSERT`, `UPDATE` on `seller_parcel_series` and `SELECT`, `INSERT`, `DELETE` on `seller_parcel_series_items`. Preserve the existing grants for parcel creation, stock, history, labels and the active parcel view.
+
+Both actions in `Nouvelle_Colis` add confirmed orders to one open series per seller. Closing a series clears its memberships and advances its generation. The parcel data stays in `expeditions`. The A4 generator reads the current seller’s confirmed tracking codes. The pickup page builds its own eligible list. Use `Nouvelle_Colis?lang=ar` for Arabic entry.
+
 ## Admin account and background jobs
 
 To bootstrap an administrator, set `VALIMEX_ADMIN_PASSWORD` in the PowerShell process environment, run the following with your own account details, then clear the variable.
