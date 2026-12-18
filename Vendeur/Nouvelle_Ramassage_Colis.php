@@ -1,24 +1,26 @@
 <?php
-require "Config/config.php";
-require 'operations/verify.php';
+require __DIR__ . '/Config/config.php';
+require __DIR__ . '/operations/verify.php';
+require_once __DIR__ . '/includes/Parcel_Pickup.php';
+require_once __DIR__ . '/includes/Parcel_Pickup_View.php';
 
-// التعديل: statut بلاصة statu
-$statut = "En Attente";
+$seller = (int) $user_id;
+if (($_GET['pickup'] ?? null) === 'count') {
+    sellerPickupJson(['eligible' => sellerPickupEligibleCount($pdo, $seller)]);
+}
 
-// التعديل: قراءة من expeditions بـ الكولونات الجداد (tracking_code, statut)
-$sql = "SELECT id, title, photo, client_ville, tracking_code 
-        FROM active_expeditions
-        WHERE vendeur_id = :vendeur_id AND statut = :statut 
-        ORDER BY id DESC";
-        
-$stmt = $pdo->prepare($sql);
-$stmt->bindParam(':vendeur_id', $user_id, PDO::PARAM_INT);
-$stmt->bindParam(':statut', $statut);
-$stmt->execute();
-$Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-$Villes = valimexCityCatalog($pdo);
-
+$pickupView = sellerPickupView($pdo, $seller);
+$input = $_SESSION['pickup_input'] ?? [];
+unset($_SESSION['pickup_input']);
+$markup = sellerPickupMarkup($pickupView, $input['codes'] ?? []);
+$canCreate = valimexCanRoute('seller', 'operations/Add/Ramassage_Colis', 'POST');
+if ($canCreate) {
+    $cities = valimexCityCatalog($pdo);
+    $address = $pdo->prepare('SELECT adresse_complete FROM vendeurs WHERE id = ?');
+    $address->execute([$seller]);
+    $savedAddress = $input['address'] ?? htmlspecialchars_decode((string) $address->fetchColumn(), ENT_QUOTES);
+    $savedCity = (string) ($input['city'] ?? $_SESSION['ville'] ?? '');
+}
 ?>
 <!doctype html>
 <html lang="fr" class="valimex-seller light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
@@ -29,21 +31,17 @@ $Villes = valimexCityCatalog($pdo);
     <meta name="description" content="" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/fontawesome.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/flag-icons.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/tagify/tagify.css " />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-select/bootstrap-select.css" />
 
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/select2/select2.css">
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-pickup.css?v=1">
 </head>
 
 <body>
@@ -53,59 +51,74 @@ $Villes = valimexCityCatalog($pdo);
             <div class="layout-page">
                 <?php include 'includes/Navbar.php'; ?>
                 <div class="content-wrapper">
-                    <div class="flex-grow-1 container-p-y container-fluid">
-                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-6 row-gap-4">
-                            <div class="d-flex flex-column justify-content-center">
-                                <h4 class="mb-1">Nouvelle demande de ramassage</h4>
-                                <p class="mb-0"></p>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="card mb-6">
-                                    <h5 class="card-header"></h5>
-                                    <div class="card-body">
-                                        <form action="operations/Add/Ramassage_Colis" method="POST">
-                                            <div class="row">
-                                                <div class="col-12 mb-4">
-                                                    <label for="TagifyUserList" class="form-label">Colis List</label>
-                                                    <input id="TagifyUserList" name="Colis_List" class="form-control" placeholder="Choisir Colis" required />
-                                                </div>
-                                                <div class="mb-4 col-md-6">
-                                                    <label for="Select_Ville" class="form-label">Ville/Quartier du ramassage</label>
-                                                    <select id="Select_Ville" name="ville" class="selectpicker w-100" data-style="btn-default" data-live-search="true" data-live-search-normalize="true" required>
-                                                        <option value="">Sélectionnez Ville</option>
-                                                        <?php foreach ($Villes as $Ville): ?>
-                                                            <?php $savedCity = (string) ($_SESSION['ville'] ?? ''); ?>
-                                                            <option data-tokens="<?= parcelText(implode(' ', $Ville['search_names'])) ?>" value="<?= (int) $Ville['id'] ?>" <?= $savedCity === (string) $Ville['id'] || $savedCity === $Ville['name'] ? 'selected' : '' ?>>
-                                                                <?= htmlspecialchars($Ville['city_label'], ENT_QUOTES, 'UTF-8') ?>
-                                                            </option>
-                                                        <?php endforeach; ?>
-                                                    </select>
-                                                </div>
-
-                                                <div class="col-md-6 mb-4">
-                                                    <label class="form-label" for="Adresse">Adresse</button> </label>
-                                                    <input type="text" class="form-control" id="Adresse" placeholder="Adresse" name="Adresse" value="<?= $_SESSION['adresse'] ?? '' ?>" required />
-                                                </div>
-                                                <div class="col-md-12 mb-4">
-                                                    <div class="">
-                                                        <label class="col-sm-3 col-form-label text-sm-start" for="Commentaire" style="width: 100%;">Commentaire</label>
-                                                        <textarea id="Commentaire" rows="3" class="form-control" spellcheck="false" name="Commentaire" style="overflow: hidden; overflow-wrap: break-word; resize: none; text-align: start; height: 87px;"></textarea>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex align-content-center flex-wrap gap-4 justify-content-end">
-                                                    <div class="d-flex gap-4">
-                                                        <button type="submit" class="btn btn-primary">Enregistrer</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </form>
-                                    </div>
+                    <main class="flex-grow-1 container-fluid container-p-y seller-pickup">
+                        <?php if ($canCreate): ?>
+                            <section class="card pickup-card" aria-labelledby="pickup-form-title">
+                                <div class="pickup-heading">
+                                    <span class="pickup-icon"><i class="ti ti-truck-loading" aria-hidden="true"></i></span>
+                                    <h2 id="pickup-form-title">Nouvelle demande</h2>
+                                    <span class="pickup-count" id="pickup-eligible-count"><?= $markup['eligible'] ?> éligibles</span>
                                 </div>
+                                <form id="pickup-form" action="<?= parcelText(Vendeur_URL_ . 'operations/Add/Ramassage_Colis') ?>" method="post">
+                                    <?= valimexFormTokenField('seller-pickup') ?>
+                                    <p id="pickup-feedback" class="pickup-feedback" role="status" tabindex="-1" hidden></p>
+                                    <fieldset class="pickup-parcels">
+                                        <legend>Colis à ramasser</legend>
+                                        <div id="pickup-selector" <?= $markup['eligible'] ? '' : 'hidden' ?>>
+                                            <label class="visually-hidden" for="pickup-search">Rechercher un colis</label>
+                                            <input id="pickup-search" class="form-control" type="search" placeholder="Référence, produit ou ville" autocomplete="off" hidden>
+                                            <button type="button" id="pickup-select-visible" class="btn btn-sm pickup-detail mt-2" hidden>Sélectionner les résultats</button>
+                                            <div id="pickup-choices" class="pickup-choices"><?= $markup['choices'] ?></div>
+                                            <p id="pickup-no-results" class="pickup-meta" hidden>Aucun colis ne correspond à la recherche.</p>
+                                            <p id="pickup-selection" class="pickup-meta" aria-live="polite" hidden></p>
+                                        </div>
+                                        <p id="pickup-empty" class="pickup-empty" <?= $markup['eligible'] ? 'hidden' : '' ?>>
+                                            <i class="ti ti-package" aria-hidden="true"></i>Aucun colis éligible au ramassage.
+                                        </p>
+                                    </fieldset>
+                                    <div class="pickup-fields">
+                                        <div>
+                                            <label class="form-label" for="Select_Ville">Ville/Quartier du ramassage *</label>
+                                            <select class="form-select" id="Select_Ville" name="ville" required>
+                                                <option value="">Sélectionnez une ville</option>
+                                                <?php foreach ($cities as $city): ?>
+                                                    <option value="<?= (int) $city['id'] ?>" data-tokens="<?= parcelText(implode(' ', $city['search_names'])) ?>"
+                                                        <?= $savedCity === (string) $city['id'] || $savedCity === $city['name'] ? 'selected' : '' ?>><?= parcelText($city['city_label']) ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="form-label" for="Adresse">Adresse *</label>
+                                            <input class="form-control" id="Adresse" name="Adresse" value="<?= parcelText($savedAddress) ?>" maxlength="255" required>
+                                        </div>
+                                    </div>
+                                    <label class="form-label" for="Commentaire">Commentaire</label>
+                                    <textarea class="form-control" id="Commentaire" name="Commentaire" rows="3" maxlength="255"><?= parcelText($input['comment'] ?? '') ?></textarea>
+                                    <div class="pickup-actions">
+                                        <button class="btn btn-primary" id="pickup-submit" type="submit" <?= $markup['eligible'] ? '' : 'disabled' ?>>
+                                            <i class="ti ti-check" aria-hidden="true"></i>Enregistrer la demande
+                                        </button>
+                                    </div>
+                                </form>
+                            </section>
+                        <?php endif; ?>
+                        <section class="card pickup-card" aria-labelledby="pickup-pending-title">
+                            <div class="pickup-heading">
+                                <span class="pickup-icon pickup-icon-pending"><i class="ti ti-calendar-time" aria-hidden="true"></i></span>
+                                <h2 id="pickup-pending-title">Demandes de ramassage en attente</h2>
+                                <span class="pickup-count pickup-status" id="pickup-pending-count"><?= $markup['pending'] ?></span>
                             </div>
-                        </div>
-                    </div>
+                            <div id="pickup-requests"><?= $markup['requests'] ?></div>
+                            <div class="pickup-links">
+                                <?php if (valimexCanRoute('seller', 'List_Ramassage')): ?>
+                                    <a href="<?= parcelText(Vendeur_URL_ . 'List_Ramassage') ?>">Historique des ramassages</a>
+                                <?php endif; ?>
+                                <?php if (valimexCanRoute('seller', 'Nouvelle_Ramassage_Stock')): ?>
+                                    <a href="<?= parcelText(Vendeur_URL_ . 'Nouvelle_Ramassage_Stock') ?>">Demander un ramassage de stock</a>
+                                <?php endif; ?>
+                            </div>
+                        </section>
+                    </main>
                     <?php include 'includes/Footer.php'; ?>
                     <div class="content-backdrop fade"></div>
                 </div>
@@ -117,28 +130,12 @@ $Villes = valimexCityCatalog($pdo);
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/jquery/jquery.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/popper/popper.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/bootstrap.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/hammer/hammer.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/menu.js"></script>
     <!-- Main JS -->
     <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/tagify/tagify.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-select/bootstrap-select.js"></script>
-    <script>
-        const usersList = <?php echo json_encode(array_map(function ($item) {
-                                // التعديل هنا: قرينا tracking_code ولكن سميناها ColiId باش نضمنو الجافاسكريبت يبقى خدام
-                                return [
-                                    'value' => $item['id'], 
-                                    'name' => $item['title'], 
-                                    'avatar' => $item['photo'], 
-                                    'ville' => $item['client_ville'], 
-                                    'ColiId' => $item['tracking_code']
-                                ];
-                            }, $Colis)); ?>;
-        window.CDN_URL = "<?= Cdn_URL_ ?>";
-    </script>
-    <script src="<?= Cdn_URL_ ?>assets/js/Nouvelle_Ramassage_Colis.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/select2/select2.js"></script>
+    <script defer src="<?= Cdn_URL_ ?>assets/js/Nouvelle_Ramassage_Colis.js?v=2"></script>
 </body>
-
 </html>

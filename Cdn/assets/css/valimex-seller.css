@@ -1,4 +1,15 @@
 /* Vendeur-only layouts and extensions of the shared workspace. */
+.valimex-seller .seller-menu .seller-pickup-badge {
+    margin-inline-start: auto;
+    flex: none;
+    padding: .12rem .42rem;
+    border-radius: .85rem;
+    background: var(--admin-amber-bg);
+    color: var(--admin-amber);
+    font-size: .73rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
 .valimex-seller {
     --seller-bg: var(--admin-bg);
     --seller-panel: var(--admin-panel);

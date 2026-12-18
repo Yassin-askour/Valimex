@@ -6,5 +6,5 @@
 <link rel="preload" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler/tabler-icons.woff2?v3.4.0" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/parcel-status.css">
 <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-workspace.css?v=1">
-<link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-seller.css?v=7">
-<script defer src="<?= Cdn_URL_ ?>assets/js/valimex-seller.js?v=4"></script>
+<link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-seller.css?v=8">
+<script defer src="<?= Cdn_URL_ ?>assets/js/valimex-seller.js?v=5"></script>

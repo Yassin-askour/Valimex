@@ -45,7 +45,7 @@ function valimexPermissionCatalog(string $role): array
                 'operations/Get/Parcel_Options']],
             'parcels.edit' => ['Colis', 'Modifier ses colis admissibles', ['Modifier_Colis', '*operations/Modifier/Colis']],
             'parcels.archive' => ['Colis', 'Archiver ses colis', ['*operations/Modifier/Parcel_Archive']],
-            'pickups.read' => ['Ramassages', 'Consulter ses ramassages', ['List_Ramassage', 'Detail_Ramassage']],
+            'pickups.read' => ['Ramassages', 'Consulter ses ramassages', ['List_Ramassage', 'Detail_Ramassage', 'Nouvelle_Ramassage_Colis']],
             'stock.read' => ['Stock', 'Consulter son stock', ['List_Stock']],
             'stock.create' => ['Stock', 'Déposer du stock', ['Nouveau_Stock', '*operations/Add/Stock']],
             'payments.read' => ['Paiements', 'Consulter ses paiements', ['Demande_Paiement', 'Liste_Factures']],

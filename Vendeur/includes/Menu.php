@@ -1,6 +1,10 @@
 <?php
 $parcels = 'List_Colis';
-$pickups = 'List_Ramassage';
+require_once __DIR__ . '/Parcel_Pickup.php';
+$pickupRoute = 'Nouvelle_Ramassage_Colis';
+$pickupCount = valimexCanRoute('seller', $pickupRoute)
+    ? (isset($pickupView) ? count($pickupView['parcels']) : sellerPickupEligibleCount($pdo, (int) $user_id))
+    : 0;
 $stock = 'List_Stock';
 $parcelLinks = [];
 foreach (sellerParcelCategories() as $category => [$label, $icon]) {
@@ -19,20 +23,7 @@ $sellerMenu = [
             ['Créer un lot', 'Multi_Colis'],
             ['Lots Excel', 'Multi_Colis_List'],
         ], 'ti-file-spreadsheet'],
-        ['Ramassage', [
-            ['Demander un ramassage', [
-                ['Colis', 'Nouvelle_Ramassage_Colis'],
-                ['Stock', 'Nouvelle_Ramassage_Stock'],
-            ]],
-            ['Liste des ramassages', [
-                ['Tous les ramassages', $pickups],
-                ['En attente', $pickups, '', 'En Attente Ramassage'],
-                ['En cours', $pickups, '', 'Ramassage En Cour'],
-                ['Ramassés', $pickups, '', 'Ramassé'],
-                ['En entrepôt', $pickups, '', 'Entrepote'],
-                ['Annulés', $pickups, '', 'Annulé'],
-            ]],
-        ], 'ti-truck-loading'],
+        ['Demande de ramassage', $pickupRoute, 'ti-truck-loading'],
         ['Gestion de stock', [
             ['Ajouter du stock', 'Nouveau_Stock'],
             ['Liste des stocks', [
@@ -67,7 +58,7 @@ if (valimexManagedAccess('seller')) {
     $sellerMenu = array_filter(array_map(static fn ($items) => array_values(array_filter(array_map($visibleItem, $items))), $sellerMenu));
 }
 
-$isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sellerRoute, $sellerParent, $sellerStatus, $sellerActiveParcelCategory): bool {
+$isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sellerRoute, $sellerParent, $sellerStatus, $sellerActiveParcelCategory, $pickupRoute): bool {
     $target = $item[1];
     if (is_array($target)) {
         foreach ($target as $child) {
@@ -81,6 +72,9 @@ $isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sell
         return ($target === $sellerRoute && $item['category'] === $sellerActiveParcelCategory)
             || ($target === $sellerParent && $item['category'] === 'tous');
     }
+    if ($target === $pickupRoute) {
+        return in_array($sellerRoute, [$pickupRoute, 'List_Ramassage', 'Detail_Ramassage', 'Nouvelle_Ramassage_Stock'], true);
+    }
 
     $status = $item[3] ?? '';
     return ($target === $sellerRoute && $status === $sellerStatus)
@@ -88,7 +82,7 @@ $isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sell
 };
 
 $sellerMenuIndex = 0;
-$renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$sellerMenuIndex, $isSellerMenuItem, $sellerRoute, $sellerEscape): void {
+$renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$sellerMenuIndex, $isSellerMenuItem, $sellerRoute, $sellerEscape, $pickupRoute, $pickupCount): void {
     foreach ($items as $item):
         [$label, $target] = $item;
         $icon = $item[2] ?? '';
@@ -106,17 +100,21 @@ $renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$se
                 </a>
                 <ul class="menu-sub" id="<?= $menuId ?>"><?php $renderSellerMenu($target); ?></ul>
             <?php else:
-                $href = $target;
+                $href = $target === $pickupRoute ? Vendeur_URL_ . $target : $target;
                 if ($category !== null && $category !== 'tous') $href .= '?categorie=' . rawurlencode($category);
                 if (!empty($item[3])) $href .= '?statu=' . rawurlencode($item[3]);
                 ?>
-                <a href="<?= $sellerEscape($href) ?>" class="menu-link<?= $target === 'operations/logout' ? ' seller-menu-exit' : '' ?>" aria-label="<?= $sellerEscape($label) ?>"<?= $current ? ' aria-current="page"' : '' ?>>
+                <a href="<?= $sellerEscape($href) ?>" class="menu-link<?= $target === 'operations/logout' ? ' seller-menu-exit' : '' ?>" aria-label="<?= $sellerEscape($label) ?>"<?= $current ? ' aria-current="page"' : '' ?><?= $target === $pickupRoute ? ' aria-describedby="seller-pickup-count-description"' : '' ?>>
                     <?php if ($category === 'livres'): ?>
                         <i class="menu-icon ti <?= $sellerEscape($icon) ?> seller-delivered-icon" aria-hidden="true"><i class="ti ti-check"></i></i>
                     <?php elseif ($icon !== ''): ?>
                         <i class="menu-icon ti <?= $sellerEscape($icon) ?>" aria-hidden="true"></i>
                     <?php endif; ?>
                     <span class="seller-menu-label"><?= $sellerEscape($label) ?></span>
+                    <?php if ($target === $pickupRoute): ?>
+                        <span class="seller-pickup-badge" data-seller-pickup-count aria-hidden="true"><?= $pickupCount ?></span>
+                        <span class="visually-hidden" id="seller-pickup-count-description"><?= $pickupCount ?> colis éligibles</span>
+                    <?php endif; ?>
                 </a>
             <?php endif; ?>
         </li>

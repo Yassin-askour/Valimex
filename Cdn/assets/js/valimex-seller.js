@@ -8,6 +8,37 @@
     const mobile = window.matchMedia('(max-width: 1199.98px)');
     const themeToggle = document.querySelector('[data-seller-theme-toggle]');
 
+    const pickupBadge = menu?.querySelector('[data-seller-pickup-count]');
+    if (pickupBadge) {
+        const endpoint = new URL(pickupBadge.closest('a').href);
+        endpoint.searchParams.set('pickup', 'count');
+        let revision = 0;
+        const updatePickupCount = count => {
+            if (!Number.isInteger(count) || count < 0) return;
+            pickupBadge.textContent = count;
+            document.getElementById('seller-pickup-count-description').textContent = count + ' colis éligibles';
+        };
+        document.addEventListener('seller:pickup-count', event => {
+            revision++;
+            updatePickupCount(event.detail);
+        });
+        async function refreshPickupCount() {
+            if (document.hidden) return;
+            const requestRevision = ++revision;
+            try {
+                const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+                if (!response.ok || response.redirected) return;
+                const { eligible } = await response.json();
+                if (revision === requestRevision) updatePickupCount(eligible);
+            } catch {
+                // Keep the last known count until the next refresh.
+            }
+        }
+        window.addEventListener('pageshow', event => { if (event.persisted) refreshPickupCount(); });
+        document.addEventListener('visibilitychange', refreshPickupCount);
+        setInterval(refreshPickupCount, 20000);
+    }
+
     if (themeToggle && window.templateCustomizer) {
         const dark = window.templateCustomizer.settings.style === 'dark';
         themeToggle.hidden = false;
