@@ -10,11 +10,17 @@ header("Content-Security-Policy: sandbox; default-src 'none'");
 
 $kind = is_string($_GET['kind'] ?? null) ? strtolower($_GET['kind']) : '';
 $name = $_GET['name'] ?? null;
-$directories = ['cin' => 'doc/CIN', 'rib' => 'doc/RIB', 'contrat' => 'doc/contrat',
+$directories = ['cin' => 'doc/CIN', 'rib' => 'doc/RIB', 'contrat' => 'doc/contrat', 'auto-entrepreneur' => 'doc/Auto Entrepreneur',
     'reclamations' => 'doc/reclamations', 'historique' => 'Storage/historique', 'paiements' => '../Admin/Storage/paiements'];
 if (!isset($directories[$kind]) || !is_string($name) || strlen($name) > 255
     || !preg_match('/^[\p{L}\p{M}\p{N}_. -]+\.[a-zA-Z0-9]{2,5}$/uD', $name) || str_contains($name, '..')) {
     http_response_code(404);
+    exit;
+}
+
+if ($kind === 'auto-entrepreneur' && empty($adminCourierDocument)) {
+    // Le sous-domaine d’administration est le seul à recevoir son cookie de session.
+    header('Location: ' . Admin_URL_ . 'operations/Get/Courier_Entrepreneur_Document.php?name=' . rawurlencode($name), true, 303);
     exit;
 }
 

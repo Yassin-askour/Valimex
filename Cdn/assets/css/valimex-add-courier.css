@@ -1,0 +1,196 @@
+.valimex-add-courier-page.light-style body {
+    background: linear-gradient(115deg, #eae9f0, #e4e8f0);
+}
+
+.courier-create {
+    --courier-paper: #f4f4f8;
+    --courier-field: #fafafd;
+    --courier-line: #d5d4e0;
+    --courier-border: #aaa8ba;
+    --courier-info: #353a88;
+    --courier-info-bg: #e6e8fc;
+    --courier-error: #892b3e;
+    --courier-error-bg: #fbe6eb;
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding: clamp(1rem, 2.5vw, 2rem) var(--admin-gutter) 2rem;
+}
+
+.dark-style .courier-create {
+    --courier-paper: #252831;
+    --courier-field: var(--admin-field);
+    --courier-line: var(--admin-line);
+    --courier-border: var(--admin-input);
+    --courier-info: #ced3ff;
+    --courier-info-bg: #303758;
+    --courier-error: #ffc2ca;
+    --courier-error-bg: #452c39;
+}
+
+.courier-page-heading {
+    display: grid;
+    gap: 1rem;
+    margin-block-end: 1.35rem;
+}
+
+.courier-back {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: .45rem;
+    min-block-size: 2.5rem;
+    color: var(--admin-link);
+    font-weight: 650;
+}
+
+.courier-back:hover { text-decoration: underline; }
+
+.courier-title, .courier-card-heading {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    min-inline-size: 0;
+}
+
+.courier-title h1, .courier-card-heading h2 {
+    margin: 0;
+    color: var(--admin-ink);
+    font-weight: 750;
+}
+
+.courier-title h1 { font-size: clamp(1.65rem, 2.7vw, 2.2rem); letter-spacing: -.035em; }
+.courier-card-heading h2 { font-size: 1.05rem; line-height: 1.35; }
+.courier-title p, .courier-card-heading p { margin: .25rem 0 0; color: var(--admin-muted); }
+.courier-card-heading p { font-size: .82rem; }
+
+.courier-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: .8rem;
+    background: var(--admin-accent-soft);
+    color: var(--admin-link);
+    font-size: 1.33rem;
+}
+
+.courier-title .courier-icon { inline-size: 3.25rem; block-size: 3.25rem; font-size: 1.55rem; }
+.courier-icon-info { background: var(--courier-info-bg); color: var(--courier-info); }
+.courier-icon-green { background: var(--admin-green-bg); color: var(--admin-green); }
+.courier-icon-amber { background: var(--admin-amber-bg); color: var(--admin-amber); }
+
+.courier-form-grid, .courier-form-column { display: grid; align-content: start; gap: 1rem; min-inline-size: 0; }
+.courier-form-grid { grid-template-columns: minmax(0, 1fr); }
+
+.courier-card {
+    min-inline-size: 0;
+    padding: clamp(1rem, 1.7vw, 1.35rem);
+    border: 1px solid var(--courier-line);
+    border-radius: var(--admin-radius);
+    background: var(--courier-paper);
+    box-shadow: var(--admin-shadow);
+}
+
+.courier-card-heading {
+    padding-block-end: .9rem;
+    margin-block-end: 1rem;
+    border-block-end: 1px solid var(--courier-line);
+}
+
+.courier-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.courier-fields > div { min-inline-size: 0; }
+.courier-fields-single { grid-template-columns: minmax(0, 1fr); }
+.courier-field-wide { grid-column: 1 / -1; }
+.courier-create .form-label { display: block; color: var(--admin-ink); font-size: .85rem; font-weight: 650; }
+.courier-required, .courier-field-error { color: var(--courier-error); }
+
+.valimex-admin .courier-create :is(.form-control, .form-select, .bootstrap-select > .dropdown-toggle) {
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    border-color: var(--courier-border);
+    background-color: var(--courier-field);
+}
+
+.valimex-admin .courier-create :is(.form-control, .form-select, .bootstrap-select > .dropdown-toggle):focus {
+    border-color: var(--admin-focus);
+    box-shadow: 0 0 0 .18rem color-mix(in srgb, var(--admin-focus) 24%, transparent);
+}
+
+.valimex-admin .courier-create :is(.form-control, .form-select).is-invalid,
+.valimex-admin .courier-create .bootstrap-select:has(select.is-invalid) > .dropdown-toggle {
+    border-color: var(--courier-error);
+}
+
+.courier-create .bootstrap-select .dropdown-menu { max-inline-size: 100%; }
+.courier-create .bootstrap-select .dropdown-menu li a { white-space: normal; overflow-wrap: anywhere; }
+.courier-create .bootstrap-select .filter-option-inner-inner { overflow: hidden; text-overflow: ellipsis; }
+.courier-create textarea { resize: vertical; }
+.courier-create input[type="file"] { padding-inline-end: .55rem; }
+.courier-create input[type="file"]::file-selector-button { font-size: .79rem; padding-inline: .55rem; }
+
+.courier-password { position: relative; }
+.courier-password input { padding-inline-end: 3rem; background-image: none !important; }
+.courier-password-toggle {
+    position: absolute;
+    inset-block: 1px;
+    inset-inline-end: 1px;
+    inline-size: 2.7rem;
+    border: 0;
+    border-radius: .45rem;
+    background: transparent;
+    color: var(--admin-link);
+    font-size: 1.15rem;
+}
+
+.courier-create :is(a, button):focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 2px; }
+.courier-hint, .courier-field-error { margin: .35rem 0 0; font-size: .8rem; overflow-wrap: anywhere; }
+.courier-hint { color: var(--admin-muted); }
+.courier-hub-hint { color: var(--courier-info); }
+.courier-hub-warning { color: var(--admin-amber); }
+
+.courier-notice {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-block-end: 1rem;
+    padding: .8rem 1rem;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: .8rem;
+    font-weight: 600;
+}
+
+.courier-notice i { flex: none; font-size: 1.3rem; }
+.courier-notice-success { color: var(--admin-green); background: var(--admin-green-bg); }
+.courier-notice-warning { color: var(--admin-amber); background: var(--admin-amber-bg); }
+.courier-notice-error { color: var(--courier-error); background: var(--courier-error-bg); }
+
+.courier-actions, .courier-actions > div, .courier-submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+}
+
+.courier-actions { margin-top: 1.1rem; justify-content: space-between; }
+.courier-actions p { margin: 0; color: var(--admin-muted); }
+.courier-actions .btn { min-height: 2.75rem; justify-content: center; }
+.valimex-admin .courier-reset { color: var(--admin-link); border-color: var(--courier-border); background: var(--courier-paper); }
+.valimex-admin .courier-submit:disabled { opacity: .8; }
+.courier-submit:disabled .ti { animation: courier-spin 1s linear infinite; }
+
+@keyframes courier-spin { to { transform: rotate(360deg); } }
+
+@media (min-width: 1280px) {
+    .courier-form-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .courier-fields { grid-template-columns: minmax(0, 1fr); }
+    .courier-actions > div { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+    .courier-submit { order: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .courier-submit:disabled .ti { animation: none; }
+}

@@ -6,8 +6,9 @@ function valimexLogin(PDO $pdo, string $role): never
     $identity = valimexPostText('email-username');
     $password = valimexPostText('password');
     $loginUrl = $role === 'admin' ? Admin_URL_ . 'Connecter' : '../Connecter';
-    $fail = static function (string $text) use ($loginUrl): never {
-        $_SESSION['error'] = urlencode($text);
+    $flashKey = $role === 'admin' ? 'admin_login_error' : 'error';
+    $fail = static function (string $text) use ($loginUrl, $flashKey): never {
+        $_SESSION[$flashKey] = urlencode($text);
         header('Location: ' . $loginUrl, true, 303);
         exit;
     };
@@ -15,7 +16,7 @@ function valimexLogin(PDO $pdo, string $role): never
         $fail('Veuillez remplir tous les champs.');
     }
     if (strlen($identity) > 255 || strlen($password) > 1024 || str_contains($password, "\0")) {
-        $fail('Identifiant ou mot de passe invalide.');
+        $fail($role === 'admin' ? 'Vérifiez le format des identifiants saisis.' : 'Identifiant ou mot de passe invalide.');
     }
 
     $phone = $role === 'courier' && !str_contains($identity, '@') ? valimexMoroccanPhone($identity) : null;
@@ -41,7 +42,7 @@ function valimexLogin(PDO $pdo, string $role): never
     $user = count($rows) === 1 ? $rows[0] : null;
     $hash = $user[$role === 'courier' ? 'mot_de_passe' : 'password'] ?? '$2y$12$C2QYMJXqCnUj/2dzvyQ1z.rQIkOgPMgdtC8eIztdUqAvFf8cEyiWK';
     if (!password_verify($password, $hash) || $user === null) {
-        $fail('Identifiant ou mot de passe invalide.');
+        $fail($role === 'admin' ? 'L’e-mail ou le mot de passe est invalide.' : 'Identifiant ou mot de passe invalide.');
     }
     if ((int) $user['setup_pending'] === 1) {
         $fail('Ouvrez votre invitation VALIMEX pour configurer votre accès.');

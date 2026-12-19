@@ -9,6 +9,7 @@ RewriteEngine On
 
 RewriteRule ^XXvendor(?:/|$) - [F,L,NC]
 RewriteRule ^(?:doc|Storage)/.*\.(?:php[0-9]*|phtml|phar|cgi|pl|shtml)(?:[./]|$) - [F,L,NC]
+RewriteRule "^doc/Auto Entrepreneur/([^/]+)$" Private_Document.php?kind=auto-entrepreneur&name=$1 [B,END,NC]
 RewriteRule ^doc/(cin|rib|contrat|reclamations)/([^/]+)$ Private_Document.php?kind=$1&name=$2 [B,END,NC]
 RewriteRule ^Storage/(historique|paiements)/([^/]+)$ Private_Document.php?kind=$1&name=$2 [B,END,NC]
 

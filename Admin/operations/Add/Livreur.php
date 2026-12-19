@@ -1,104 +1,160 @@
 <?php
-include "../../Config/config.php";
-include "../verify.php";
+require __DIR__ . '/../../Config/config.php';
+$adminUsesPageFlash = true;
+require __DIR__ . '/../verify.php';
 require_once __DIR__ . '/../../../Config/Upload_Security.php';
 require_once __DIR__ . '/../../../Config/Public_Auth.php';
-require_once __DIR__ . '/../../../Config/Locations.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $nom_complet = isset($_POST['nom_complet']) ? trim($_POST['nom_complet']) : null;
-    $telephone = valimexMoroccanPhone(valimexPostText('telephone'));
-    $email = valimexPostText('email');
-    $mot_de_passe = valimexPostText('mot_de_passe');
-    $zone_id = valimexLocationId($_POST['zone_id'] ?? null);
-    $hub_id = valimexLocationId($_POST['hub_id'] ?? null);
-    $adresse = isset($_POST['adresse']) ? trim($_POST['adresse']) : null;
-    $cin = strtoupper(valimexPostText('cin'));
-    $ice = isset($_POST['ice']) ? trim($_POST['ice']) : null;
-    $nom_banque = isset($_POST['nom_banque']) ? trim($_POST['nom_banque']) : null;
-    $rib = isset($_POST['rib']) ? trim($_POST['rib']) : null;
+header('Content-Type: text/html; charset=UTF-8');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    header('Allow: POST');
+    exit('Cette action nécessite l’envoi du formulaire.');
+}
+valimexRequireFormToken('admin-add-courier');
 
-    if ($nom_complet && $telephone && $email && $mot_de_passe && $zone_id && $hub_id) {
-        
-        try {
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !valimexNewPasswordValid($mot_de_passe)) {
-                message("L?e-mail ou le mot de passe est invalide.", $Prev_Page, "error");
-            }
-            valimexLockCourierIdentity($pdo);
-            if (!valimexCourierIdentityAvailable($pdo, $email, $telephone, $cin, 0)) {
-                message("L?e-mail, le t?l?phone ou le CIN est d?j? utilis?.", $Prev_Page, "error");
-            }
-            $pdo->beginTransaction();
-            valimexRequireActiveHub($pdo, $hub_id, $zone_id);
-            $hashed_password = password_hash($mot_de_passe, PASSWORD_DEFAULT);
-            $base_upload_path = defined('Cdn_Path_') ? Cdn_Path_ : "../../";
-            $dir_avatar  = $base_upload_path . "doc/avatars/";
-            $dir_cin     = $base_upload_path . "doc/CIN/";
-            $dir_contrat = $base_upload_path . "doc/contrat/";
-            $fichier_auto_entrepreneur = $base_upload_path . "doc/Auto Entrepreneur/";
-            function uploadFile($fileInputName, $dir, $prefix) {
-                if (isset($_FILES[$fileInputName]) && $_FILES[$fileInputName]['error'] === UPLOAD_ERR_OK) {
-                    if (!is_dir($dir)) {
-                        mkdir($dir, 0755, true);
-                    }
-                    $tmp_name = $_FILES[$fileInputName]["tmp_name"];
-                    $formats = $fileInputName === 'photo_profil' ? ['jpg', 'jpeg', 'png', 'gif'] : ['jpg', 'jpeg', 'png', 'pdf'];
-                    $ext = valimexUploadExtension($_FILES[$fileInputName], $formats);
-                    if ($ext === null) {
-                        throw new DomainException("Fichier import? invalide.");
-                    }
-                    $name = $prefix . "_" . bin2hex(random_bytes(16)) . "." . $ext;
-                    if (move_uploaded_file($tmp_name, $dir . $name)) {
-                        return $name;
-                    }
-                }
-                return null;
-            }
-            $photo_profil = uploadFile('photo_profil', $dir_avatar, 'avatar');
-            $fichier_cin = uploadFile('fichier_cin', $dir_cin, 'cin');
-            $fichier_contrat = uploadFile('fichier_contrat', $dir_contrat, 'contrat');
-            // This legacy upload is not linked to an account column.
-            $sql = "INSERT INTO livreurs 
-                    (nom_complet, telephone, email, mot_de_passe, zone_id, hub_id, adresse, cin, ice, nom_banque, rib, photo_profil, fichier_cin, fichier_contrat, type, statut) 
-                    VALUES 
-                    (:nom_complet, :telephone, :email, :mot_de_passe, :zone_id, :hub_id, :adresse, :cin, :ice, :nom_banque, :rib, :photo_profil, :fichier_cin, :fichier_contrat, 'Livreur', 'Active')";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindParam(':nom_complet', $nom_complet);
-            $stmt->bindParam(':telephone', $telephone);
-            $stmt->bindParam(':email', $email);
-            $stmt->bindParam(':mot_de_passe', $hashed_password);
-            $stmt->bindParam(':zone_id', $zone_id, PDO::PARAM_INT);
-            $stmt->bindParam(':hub_id', $hub_id, PDO::PARAM_INT);
-            $stmt->bindParam(':adresse', $adresse);
-            $stmt->bindParam(':cin', $cin);
-            $stmt->bindParam(':ice', $ice);
-            $stmt->bindParam(':nom_banque', $nom_banque);
-            $stmt->bindParam(':rib', $rib);
-            $stmt->bindParam(':photo_profil', $photo_profil);
-            $stmt->bindParam(':fichier_cin', $fichier_cin);
-            $stmt->bindParam(':fichier_contrat', $fichier_contrat);
-            $stmt->execute();
-            $update_zone = $pdo->prepare("UPDATE zones SET livreurs = (SELECT COUNT(*) FROM livreurs WHERE zone_id = ?) WHERE id = ?");
-            $update_zone->execute([$zone_id, $zone_id]);
-            $pdo->commit();
-            message("Le livreur a été ajouté avec succès.", "../../Livreurs.php", "success");
-        } catch (RuntimeException | DomainException $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            if ($e instanceof DomainException) {
-                message($e->getMessage(), $Prev_Page, 'error');
-            }
-            if ($e->getCode() == 23000) { 
-                message("Cette adresse email est déjà utilisée.", $Prev_Page, "error");
-            } else {
-                message("Une erreur est survenue lors de l'ajout.", $Prev_Page, "error");
+$values = [];
+foreach (['nom_complet', 'telephone', 'email', 'adresse', 'cin', 'ice', 'nom_banque', 'rib', 'zone_id', 'hub_id'] as $field) {
+    $values[$field] = valimexPostText($field);
+}
+$password = valimexPostText('mot_de_passe');
+$phone = valimexMoroccanPhone($values['telephone']);
+$cin = strtoupper($values['cin']);
+$zoneId = valimexLocationId($values['zone_id']);
+$hubId = valimexLocationId($values['hub_id']);
+
+$errors = [];
+foreach ([
+    'nom_complet' => ['Nom complet', 255, true],
+    'cin' => ['CIN', 20, true],
+    'ice' => ['ICE', 50, false],
+    'nom_banque' => ['Banque', 100, false],
+    'rib' => ['RIB', 24, false],
+] as $field => [$label, $limit, $required]) {
+    if ($required && $values[$field] === '') {
+        $errors[$field] = 'Ce champ est obligatoire.';
+    } elseif (!mb_check_encoding($values[$field], 'UTF-8') || mb_strlen($values[$field], 'UTF-8') > $limit) {
+        $errors[$field] = "$label doit contenir au maximum $limit caractères valides.";
+    }
+}
+if ($phone === null) {
+    $errors['telephone'] = 'Saisissez un numéro de téléphone marocain valide.';
+}
+if (strlen($values['email']) > 254 || !filter_var($values['email'], FILTER_VALIDATE_EMAIL)) {
+    $errors['email'] = 'Saisissez une adresse e-mail valide.';
+}
+if (!valimexNewPasswordValid($password)) {
+    $errors['mot_de_passe'] = 'Le mot de passe doit avoir une longueur de 8 à 72 octets.';
+}
+if ($values['adresse'] === '' || !mb_check_encoding($values['adresse'], 'UTF-8') || strlen($values['adresse']) > 65535) {
+    $errors['adresse'] = 'Saisissez une adresse valide.';
+}
+if ($zoneId === 0) {
+    $errors['zone_id'] = 'Choisissez une zone d’affectation.';
+}
+if ($hubId === 0) {
+    $errors['hub_id'] = 'Choisissez un hub actif dans cette zone.';
+}
+
+$uploads = [];
+$files = [
+    'photo_profil' => ['avatars', 'avatar', ['jpg', 'jpeg', 'png', 'gif']],
+    'fichier_cin' => ['CIN', 'cin', ['jpg', 'jpeg', 'png', 'pdf']],
+    'fichier_contrat' => ['contrat', 'contrat', ['jpg', 'jpeg', 'png', 'pdf']],
+    'fichier_auto_entrepreneur' => ['Auto Entrepreneur', 'auto_entrepreneur', ['pdf']],
+];
+foreach ($files as $field => [$folder, $prefix, $formats]) {
+    $file = $_FILES[$field] ?? null;
+    if ($file === null || ($file['error'] ?? null) === UPLOAD_ERR_NO_FILE) {
+        continue;
+    }
+    $extension = valimexUploadExtension($file, $formats);
+    if ($extension === null) {
+        $errors[$field] = 'Vérifiez le format du fichier et sa taille (10 Mo maximum).';
+        continue;
+    }
+    $uploads[$field] = [$file['tmp_name'], Cdn_Path_ . 'doc/' . $folder, $prefix, $extension];
+}
+
+$notice = null;
+$saved = false;
+if (!$errors) {
+    $documents = array_fill_keys(array_keys($files), null);
+    $moved = [];
+    try {
+        valimexLockCourierIdentity($pdo);
+        $duplicate = $pdo->prepare('SELECT
+            EXISTS(SELECT 1 FROM livreurs WHERE email = ?) AS email,
+            EXISTS(SELECT 1 FROM livreurs WHERE telephone = ?) AS telephone,
+            EXISTS(SELECT 1 FROM livreurs WHERE cin = ?) AS cin');
+        $duplicate->execute([$values['email'], $phone, $cin]);
+        $conflicts = $duplicate->fetch(PDO::FETCH_ASSOC);
+        foreach ([
+            'email' => 'Cette adresse e-mail est déjà utilisée par un livreur.',
+            'telephone' => 'Ce numéro de téléphone est déjà utilisé par un livreur.',
+            'cin' => 'Ce CIN est déjà utilisé par un livreur.',
+        ] as $field => $text) {
+            if ($conflicts[$field]) {
+                $errors[$field] = $text;
             }
         }
-    } else {
-        message("Veuillez remplir tous les champs obligatoires.", $Prev_Page, "error");
+
+        if (!$errors) {
+            $pdo->beginTransaction();
+            valimexRequireActiveHub($pdo, $hubId, $zoneId);
+            foreach ($uploads as $field => [$temporary, $directory, $prefix, $extension]) {
+                $filename = $prefix . '_' . bin2hex(random_bytes(16)) . '.' . $extension;
+                $path = $directory . '/' . $filename;
+                if ((!is_dir($directory) && !@mkdir($directory, 0755, true) && !is_dir($directory))
+                    || !@move_uploaded_file($temporary, $path)) {
+                    $errors[$field] = 'Le fichier n’a pas pu être enregistré. Ajoutez-le de nouveau et réessayez.';
+                    throw new RuntimeException('Courier file storage failed.');
+                }
+                $moved[] = $path;
+                $documents[$field] = $filename;
+            }
+            $insert = $pdo->prepare("INSERT INTO livreurs
+                (nom_complet, telephone, email, mot_de_passe, zone_id, hub_id, adresse, cin, ice, nom_banque, rib,
+                 photo_profil, fichier_cin, fichier_contrat, fichier_auto_entrepreneur, type, statut)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Livreur', 'Active')");
+            $insert->execute([
+                $values['nom_complet'], $phone, $values['email'], password_hash($password, PASSWORD_DEFAULT),
+                $zoneId, $hubId, $values['adresse'], $cin, $values['ice'], $values['nom_banque'], $values['rib'],
+                $documents['photo_profil'], $documents['fichier_cin'], $documents['fichier_contrat'],
+                $documents['fichier_auto_entrepreneur'],
+            ]);
+            $updateZone = $pdo->prepare('UPDATE zones SET livreurs = (SELECT COUNT(*) FROM livreurs WHERE zone_id = ?) WHERE id = ?');
+            $updateZone->execute([$zoneId, $zoneId]);
+            $pdo->commit();
+            $saved = true;
+        }
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        foreach ($moved as $path) {
+            if (!@unlink($path)) {
+                error_log('VALIMEX courier creation: could not remove a staged document.');
+            }
+        }
+        if ($error instanceof DomainException) {
+            $errors['hub_id'] = $error->getMessage();
+        } elseif ($error instanceof PDOException && (int) ($error->errorInfo[1] ?? 0) === 1062) {
+            $errors['email'] = 'Cette adresse e-mail est déjà utilisée par un livreur.';
+        } else {
+            error_log('VALIMEX courier creation: ' . get_class($error) . ' at line ' . $error->getLine() . ' (' . $error->getCode() . ')');
+            if (!$errors) {
+                $notice = 'Le compte n’a pas pu être enregistré. Réessayez dans quelques instants.';
+            }
+        }
     }
-} else {
-    message("Requête non autorisée.", "../../Livreurs.php", "error");
 }
-?>
+
+$_SESSION['admin_courier_creation'] = $saved ? ['saved' => true] : [
+    'errors' => $errors,
+    'notice' => $notice,
+    'values' => $values,
+    'reselect_files' => (bool) $uploads,
+];
+header('Location: ' . Admin_URL_ . 'Ajouter_Livreur', true, 303);
+exit;

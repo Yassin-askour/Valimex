@@ -22,12 +22,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($id > 0 && $nom_complet && $telephone && $email && $zone_id && $hub_id) {
         
         try {
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || ($mot_de_passe !== '' && !valimexNewPasswordValid($mot_de_passe))) {
-                message("L?e-mail ou le mot de passe est invalide.", $Prev_Page, "error");
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                message('Saisissez une adresse e-mail valide.', $Prev_Page, 'error');
+            }
+            if ($mot_de_passe !== '' && !valimexNewPasswordValid($mot_de_passe)) {
+                message('Le mot de passe doit avoir une longueur de 8 à 72 octets.', $Prev_Page, 'error');
             }
             valimexLockCourierIdentity($pdo);
             if (!valimexCourierIdentityAvailable($pdo, $email, $telephone, $cin, $id)) {
-                message("L?e-mail, le t?l?phone ou le CIN est d?j? utilis?.", $Prev_Page, "error");
+                message('L’e-mail, le téléphone ou le CIN est déjà utilisé.', $Prev_Page, 'error');
             }
             $pdo->beginTransaction();
             valimexRequireActiveHub($pdo, $hub_id, $zone_id);
@@ -55,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $formats = $fileInputName === 'photo_profil' ? ['jpg', 'jpeg', 'png', 'gif'] : ['jpg', 'jpeg', 'png', 'pdf'];
                     $ext = valimexUploadExtension($_FILES[$fileInputName], $formats);
                     if ($ext === null) {
-                        throw new DomainException("Fichier import? invalide.");
+                        throw new DomainException('Fichier importé invalide.');
                     }
                     $name = $prefix . "_" . bin2hex(random_bytes(16)) . "." . $ext;
                     if (move_uploaded_file($tmp_name, $dir . $name)) {

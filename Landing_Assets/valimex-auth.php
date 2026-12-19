@@ -17,11 +17,11 @@ function publicPageLogo(): void
     <?php
 }
 
-function publicAuthNotice(): void
+function publicAuthNotice(string $errorKey = 'error'): void
 {
-    $failed = isset($_SESSION['error']);
-    $text = $_SESSION['error'] ?? $_SESSION['success'] ?? null;
-    unset($_SESSION['error'], $_SESSION['success']);
+    $failed = isset($_SESSION[$errorKey]) || isset($_SESSION['error']);
+    $text = $_SESSION[$errorKey] ?? $_SESSION['error'] ?? $_SESSION['success'] ?? null;
+    unset($_SESSION[$errorKey], $_SESSION['error'], $_SESSION['success']);
 
     if (is_string($text) && $text !== ''): ?>
         <p id="auth-feedback" class="auth-notice" role="<?= $failed ? 'alert' : 'status' ?>">
@@ -117,7 +117,7 @@ function publicAuthStart(string $role, string $layout, string $title, string $in
                     <h1 id="auth-title"><?= publicPageText($title) ?></h1>
                     <?php if ($intro !== ''): ?><p class="auth-intro"><?= publicPageText($intro) ?></p><?php endif; ?>
                 </div>
-                <?php if ($role !== 'public') publicAuthNotice();
+                <?php if ($role !== 'public') publicAuthNotice($roleClass === 'administration' && $layout === 'login' ? 'admin_login_error' : 'error');
 }
 
 function publicAuthEnd(): void

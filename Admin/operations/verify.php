@@ -42,12 +42,14 @@ if (!valimexHasRole('admin') || ($_SESSION['type'] ?? null) !== 'Admin') {
         'Ramassage En Cour' => 'Ramassage-En-Cour',
         'En Modification' => 'En-Modification',
     ];
-    foreach ($classList as $type => $class) {
-        if (isset($_SESSION[$type])) {
-            $message = htmlspecialchars($_SESSION[$type]);
-            $_classList = $class;
-            unset($_SESSION[$type]);
-            break;
+    if (empty($adminUsesPageFlash)) {
+        foreach ($classList as $type => $class) {
+            if (isset($_SESSION[$type])) {
+                $message = htmlspecialchars($_SESSION[$type]);
+                $_classList = $class;
+                unset($_SESSION[$type]);
+                break;
+            }
         }
     }
 }
