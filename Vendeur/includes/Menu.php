@@ -104,7 +104,7 @@ $renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$se
                 if ($category !== null && $category !== 'tous') $href .= '?categorie=' . rawurlencode($category);
                 if (!empty($item[3])) $href .= '?statu=' . rawurlencode($item[3]);
                 ?>
-                <a href="<?= $sellerEscape($href) ?>" class="menu-link<?= $target === 'operations/logout' ? ' seller-menu-exit' : '' ?>" aria-label="<?= $sellerEscape($label) ?>"<?= $current ? ' aria-current="page"' : '' ?><?= $target === $pickupRoute ? ' aria-describedby="seller-pickup-count-description"' : '' ?>>
+                <a href="<?= $sellerEscape($href) ?>" class="menu-link<?= $target === 'operations/logout' ? ' seller-menu-exit' : '' ?><?= $target === $pickupRoute ? ' seller-pickup-link' : '' ?>" aria-label="<?= $sellerEscape($label) ?>"<?= $current ? ' aria-current="page"' : '' ?><?= $target === $pickupRoute && $pickupCount > 0 ? ' aria-describedby="seller-pickup-count-description"' : '' ?>>
                     <?php if ($category === 'livres'): ?>
                         <i class="menu-icon ti <?= $sellerEscape($icon) ?> seller-delivered-icon" aria-hidden="true"><i class="ti ti-check"></i></i>
                     <?php elseif ($icon !== ''): ?>
@@ -112,8 +112,8 @@ $renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$se
                     <?php endif; ?>
                     <span class="seller-menu-label"><?= $sellerEscape($label) ?></span>
                     <?php if ($target === $pickupRoute): ?>
-                        <span class="seller-pickup-badge" data-seller-pickup-count aria-hidden="true"><?= $pickupCount ?></span>
-                        <span class="visually-hidden" id="seller-pickup-count-description"><?= $pickupCount ?> colis éligibles</span>
+                        <span class="seller-pickup-badge" data-seller-pickup-count aria-hidden="true" <?= $pickupCount ? '' : 'hidden' ?>><?= $pickupCount ?: '' ?></span>
+                        <span class="visually-hidden" id="seller-pickup-count-description"><?= $pickupCount ? "$pickupCount colis éligibles" : '' ?></span>
                     <?php endif; ?>
                 </a>
             <?php endif; ?>

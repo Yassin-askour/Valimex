@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 /valimex-runtime/
+/Valimex_Status_Roadmap.png
+/Valimex_Status_Roadmap.svg
 **/sftp.json
 **/.ftpconfig
 

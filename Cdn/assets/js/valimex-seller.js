@@ -10,13 +10,17 @@
 
     const pickupBadge = menu?.querySelector('[data-seller-pickup-count]');
     if (pickupBadge) {
-        const endpoint = new URL(pickupBadge.closest('a').href);
+        const pickupLink = pickupBadge.closest('a');
+        const endpoint = new URL(pickupLink.href);
         endpoint.searchParams.set('pickup', 'count');
         let revision = 0;
         const updatePickupCount = count => {
             if (!Number.isInteger(count) || count < 0) return;
-            pickupBadge.textContent = count;
-            document.getElementById('seller-pickup-count-description').textContent = count + ' colis éligibles';
+            pickupBadge.hidden = count === 0;
+            pickupBadge.textContent = count || '';
+            document.getElementById('seller-pickup-count-description').textContent = count ? count + ' colis éligibles' : '';
+            if (count) pickupLink.setAttribute('aria-describedby', 'seller-pickup-count-description');
+            else pickupLink.removeAttribute('aria-describedby');
         };
         document.addEventListener('seller:pickup-count', event => {
             revision++;

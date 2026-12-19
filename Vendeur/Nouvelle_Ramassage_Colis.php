@@ -41,7 +41,7 @@ if ($canCreate) {
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/select2/select2.css">
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-pickup.css?v=1">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-pickup.css?v=2">
 </head>
 
 <body>
@@ -52,6 +52,12 @@ if ($canCreate) {
                 <?php include 'includes/Navbar.php'; ?>
                 <div class="content-wrapper">
                     <main class="flex-grow-1 container-fluid container-p-y seller-pickup">
+                        <?php if (valimexCanRoute('seller', 'List_Ramassage')): ?>
+                            <nav class="pickup-page-nav" aria-label="Pages de ramassage">
+                                <span class="pickup-page-current" aria-current="page"><i class="ti ti-truck-loading" aria-hidden="true"></i>Nouvelle demande</span>
+                                <a href="<?= parcelText(Vendeur_URL_ . 'List_Ramassage') ?>"><i class="ti ti-list-details" aria-hidden="true"></i>Liste des demandes</a>
+                            </nav>
+                        <?php endif; ?>
                         <?php if ($canCreate): ?>
                             <section class="card pickup-card" aria-labelledby="pickup-form-title">
                                 <div class="pickup-heading">
@@ -110,9 +116,6 @@ if ($canCreate) {
                             </div>
                             <div id="pickup-requests"><?= $markup['requests'] ?></div>
                             <div class="pickup-links">
-                                <?php if (valimexCanRoute('seller', 'List_Ramassage')): ?>
-                                    <a href="<?= parcelText(Vendeur_URL_ . 'List_Ramassage') ?>">Historique des ramassages</a>
-                                <?php endif; ?>
                                 <?php if (valimexCanRoute('seller', 'Nouvelle_Ramassage_Stock')): ?>
                                     <a href="<?= parcelText(Vendeur_URL_ . 'Nouvelle_Ramassage_Stock') ?>">Demander un ramassage de stock</a>
                                 <?php endif; ?>

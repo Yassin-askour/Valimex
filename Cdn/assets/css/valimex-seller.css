@@ -1,15 +1,24 @@
 /* Vendeur-only layouts and extensions of the shared workspace. */
+.valimex-seller:not(.layout-menu-collapsed) .seller-menu .menu-inner > .menu-item > .menu-link.seller-pickup-link {
+    column-gap: .5rem;
+}
+.valimex-seller .seller-menu .seller-pickup-link > .seller-menu-label {
+    white-space: nowrap;
+    font-size: .86rem;
+    flex: none;
+}
 .valimex-seller .seller-menu .seller-pickup-badge {
     margin-inline-start: auto;
     flex: none;
-    padding: .12rem .42rem;
+    padding: .1rem .32rem;
     border-radius: .85rem;
-    background: var(--admin-amber-bg);
-    color: var(--admin-amber);
-    font-size: .73rem;
+    background: var(--admin-green-bg);
+    color: var(--admin-green);
+    font-size: .7rem;
     font-weight: 750;
     font-variant-numeric: tabular-nums;
 }
+.valimex-seller .seller-menu .seller-pickup-badge[hidden] { display: none !important; }
 .valimex-seller {
     --seller-bg: var(--admin-bg);
     --seller-panel: var(--admin-panel);
