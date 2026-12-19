@@ -145,14 +145,14 @@ $input = static function (string $field, string $text, string $type, string $att
                                                 <?php $fieldError('zone_id'); ?>
                                             </div>
                                             <div>
-                                                <?php $courierLabel('hub_id', 'Hub', true); ?>
+                                                <label class="form-label" for="hub_id" id="courier-hub-label">Hub <span class="courier-required" aria-hidden="true">*</span></label>
                                                 <select<?= $fieldAttributes('hub_id', 'form-select', 'courier-hub-hint') ?> required>
-                                                    <option value="">Choisir un hub</option>
+                                                    <option value="" hidden>Choisir un hub</option>
                                                     <?php foreach ($zones as $zone): ?>
                                                         <?php if (!empty($hubs[$zone['id']])): ?>
                                                             <optgroup label="<?= parcelText($zone['name']) ?>">
                                                                 <?php foreach ($hubs[$zone['id']] as $hub): ?>
-                                                                    <option data-zone="<?= (int) $zone['id'] ?>" value="<?= (int) $hub['id'] ?>"<?= (int) $hub['id'] === $selectedHub ? ' selected' : '' ?>><?= parcelText($hub['nom']) ?></option>
+                                                                    <option data-zone="<?= (int) $zone['id'] ?>" value="<?= (int) $hub['id'] ?>"<?= (int) $zone['id'] === $selectedZone && (int) $hub['id'] === $selectedHub ? ' selected' : '' ?>><?= parcelText($hub['nom']) ?></option>
                                                                 <?php endforeach; ?>
                                                             </optgroup>
                                                         <?php endif; ?>
@@ -241,13 +241,23 @@ $input = static function (string $field, string $text, string $type, string $att
             const hubOptions = Array.from(hub.querySelectorAll('[data-zone]'));
             const placeholder = hub.options[0];
             const usePicker = typeof window.jQuery?.fn.selectpicker === 'function';
+            const $hub = usePicker ? window.jQuery(hub) : null;
+            const pickerOptions = {
+                liveSearch: true, liveSearchNormalize: true, width: '100%', style: 'btn-default',
+                liveSearchPlaceholder: 'Rechercher', noneResultsText: 'Aucun résultat pour {0}'
+            };
+            let renderedZone;
 
-            function updateHubs(preserveSelection) {
-                const selected = preserveSelection ? hub.value : '';
+            function updateHubs() {
+                if (renderedZone === zone.value) return;
+                renderedZone = zone.value;
+
+                const selected = hub.value;
                 const options = hubOptions.filter(option => option.dataset.zone === zone.value);
-                hub.replaceChildren(placeholder, ...options);
+                // This Bootstrap Select version appends to its previous results on refresh.
+                if ($hub?.data('selectpicker')) $hub.selectpicker('destroy');
+                hub.replaceChildren(placeholder, ...options.map(option => option.cloneNode(true)));
                 hub.value = options.some(option => option.value === selected) ? selected : '';
-                if (!hub.value && options.length === 1) hub.value = options[0].value;
                 const unavailable = Boolean(zone.value) && options.length === 0;
                 hub.disabled = options.length === 0;
                 zone.setCustomValidity(unavailable ? 'Choisissez une zone disposant d’un hub actif.' : '');
@@ -255,25 +265,46 @@ $input = static function (string $field, string $text, string $type, string $att
                     : zone.value ? '' : 'Choisissez d’abord une zone.';
                 hint.hidden = !hint.textContent;
                 hint.classList.toggle('courier-hub-warning', unavailable);
-                if (usePicker && window.jQuery(hub).data('selectpicker')) window.jQuery(hub).selectpicker('refresh');
+                if (!$hub) return;
+
+                $hub.selectpicker({
+                    ...pickerOptions,
+                    noneSelectedText: placeholder.textContent,
+                    liveSearchPlaceholder: 'Rechercher un hub',
+                    noneResultsText: 'Aucun hub trouvé.'
+                });
+                const wrapper = hub.parentElement;
+                const button = wrapper.querySelector('button.dropdown-toggle');
+                button.querySelector('.filter-option-inner-inner').id = 'courier-hub-current';
+                button.setAttribute('aria-labelledby', 'courier-hub-label courier-hub-current');
+                button.setAttribute('aria-required', 'true');
+                button.setAttribute('aria-describedby', hub.getAttribute('aria-describedby'));
+                if (hub.hasAttribute('aria-invalid')) button.setAttribute('aria-invalid', 'true');
+                const search = wrapper.querySelector('.bs-searchbox input');
+                search.setAttribute('aria-label', 'Rechercher un hub');
+                // Bootstrap can open the menu with the arrow keys without dispatching a click.
+                $hub.on('show.bs.select', () => $hub.selectpicker('setSize'));
+                search.addEventListener('keydown', event => {
+                    if (event.key !== 'Enter' || !search.getAttribute('aria-activedescendant')) return;
+                    // Let Bootstrap Select apply the option before closing and restoring focus.
+                    requestAnimationFrame(() => {
+                        if (button.getAttribute('aria-expanded') === 'true') button.click();
+                        button.focus();
+                    });
+                });
             }
 
-            updateHubs(true);
+            updateHubs();
             if (usePicker) {
-                const $locations = window.jQuery([zone, hub]);
-                $locations.selectpicker({ liveSearch: true, liveSearchNormalize: true, width: '100%', style: 'btn-default',
-                    liveSearchPlaceholder: 'Rechercher', noneResultsText: 'Aucun résultat pour {0}' });
-                $locations.each(function () {
-                    const button = this.parentElement.querySelector('button.dropdown-toggle');
-                    if (!button) return;
-                    button.setAttribute('aria-label', this.labels[0].textContent.trim());
-                    for (const attribute of ['aria-invalid', 'aria-describedby']) {
-                        if (this.hasAttribute(attribute)) button.setAttribute(attribute, this.getAttribute(attribute));
-                    }
-                });
-                window.jQuery(zone).on('changed.bs.select', () => updateHubs(false));
+                const $zone = window.jQuery(zone).selectpicker(pickerOptions);
+                const button = zone.parentElement.querySelector('button.dropdown-toggle');
+                button.setAttribute('aria-label', zone.labels[0].textContent.trim());
+                for (const attribute of ['aria-invalid', 'aria-describedby']) {
+                    if (zone.hasAttribute(attribute)) button.setAttribute(attribute, zone.getAttribute(attribute));
+                }
+                $zone.on('changed.bs.select', updateHubs);
             } else {
-                zone.addEventListener('change', () => updateHubs(false));
+                zone.addEventListener('change', updateHubs);
             }
 
             const password = form.elements.mot_de_passe;
