@@ -8,12 +8,12 @@ $stmt->execute();
 $Factures = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!doctype html>
-<html lang="en" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>VitLiv | Demandes Retour</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demandes de retour — VALIMEX</title>
     <meta name="description" content="" />
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,8 +25,8 @@ $Factures = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/flag-icons.css" />
     <!-- Core CSS -->
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
     <!-- Vendors CSS -->
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
@@ -38,8 +38,9 @@ $Factures = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- Page CSS -->
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
 
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>
@@ -63,13 +64,13 @@ $Factures = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <table class="datatables-ajax table">
                                     <thead>
                                         <tr>
-                                            <th>__________</th>
-                                            <th>__________</th>
-                                            <th>__________</th>
-                                            <th>__________</th>
-                                            <th>__________</th>
-                                            <th>__________</th>
-                                            <th>__________</th>
+                                            <th>Référence</th>
+                                            <th>Client</th>
+                                            <th>Montant HT</th>
+                                            <th>TVA</th>
+                                            <th>Total TTC</th>
+                                            <th>Date de paiement</th>
+                                            <th>Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -121,9 +122,6 @@ $Factures = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- Main JS -->
     <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
     <!-- Page JS -->
-    <script src="<?= Cdn_URL_ ?>assets/js/modal-edit-user.js"></script>
-    <!-- <script src="<?= Cdn_URL_ ?>assets/js/app-user-view.js"></script> -->
-    <!-- <script src="<?= Cdn_URL_ ?>assets/js/pages-profile.js"></script> -->
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
     <!-- Page JS -->
     <script>

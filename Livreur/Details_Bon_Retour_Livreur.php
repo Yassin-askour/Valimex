@@ -4,7 +4,7 @@ require 'operations/verify.php';
 
 $bon_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if ($bon_id <= 0) {
-    message("Bon de retour invalide.", "Liste_Bon_Retour_Livreur", "error");
+    message('Bon de retour invalide.', Livreur_URL_ . 'Liste_Bon_Retour_Pour_Livreur', 'error');
 }
 
 // ─── FETCH BON ───
@@ -13,7 +13,7 @@ $stmt->execute([':id' => $bon_id]);
 $Bon = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$Bon) {
-    message("Bon de retour introuvable.", "Liste_Bon_Retour_Livreur", "error");
+    message('Bon de retour introuvable.', Livreur_URL_ . 'Liste_Bon_Retour_Pour_Livreur', 'error');
 }
 
 // ─── FETCH COLIS FROM JSON ───
@@ -61,12 +61,12 @@ function shortDate($value): string
 }
 ?>
 <!doctype html>
-<html lang="fr" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title><?= $CompanyName ?> | Détails Bon Retour Livreur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Détail du bon de retour — VALIMEX</title>
 
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,8 +75,8 @@ function shortDate($value): string
 
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/fontawesome.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
@@ -85,7 +85,7 @@ function shortDate($value): string
 
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
 
     <style>
         .summary-card {
@@ -188,6 +188,7 @@ function shortDate($value): string
             }
         }
     </style>
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>
@@ -216,7 +217,7 @@ function shortDate($value): string
                                 </div>
                             </div>
                             <div class="d-flex gap-2 no-print">
-                                <a href="Liste_Bon_Retour_Livreur" class="btn btn-label-secondary">
+                                <a href="<?= parcelText(Livreur_URL_) ?>Liste_Bon_Retour_Pour_Livreur" class="btn btn-label-secondary">
                                     <i class="ti ti-arrow-left me-1"></i> Retour
                                 </a>
                                 <button type="button" class="btn btn-label-info" onclick="window.print()">

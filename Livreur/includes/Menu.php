@@ -1,193 +1,122 @@
-<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
-    <div class="app-brand demo px-2 py-4">
-        <a href="dashboard" class="app-brand-link py-4" aria-label="Tableau de bord livreur">
-            <?php if (($accountRole ?? null) === 'courier' || valimexManagedAccess('courier')): ?>
-                <span class="app-brand-text account-courier-brand"><img src="<?= Cdn_URL_ ?>assets/img/valimex-wordmark-transparent.png" alt="VALIMEX" width="1254" height="1254"></span>
-            <?php else: ?>
-                <span class="app-brand-logo demo w-px-50 h-px-50"><img class="w-100" src="<?= Cdn_URL_ ?>assets/img/favicon/favicon.png" alt=""></span>
-                <span class="app-brand-text demo menu-text fw-bold"><img src="<?= Cdn_URL_ ?>assets/img/logomenu.png" alt="" style="width: 160px;"></span>
-            <?php endif; ?>
-        </a>
-        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
-            <i class="ti menu-toggle-icon d-none d-xl-block align-middle"></i>
-            <i class="ti ti-x d-block d-xl-none ti-md align-middle"></i>
-        </a>
-    </div>
-    <div class="menu-inner-shadow"></div>
-    <ul class="menu-inner py-1">
-        <?php if (valimexManagedAccess('courier')): ?>
-            <?php foreach (['dashboard' => ['Tableau de bord', 'ti-home'], 'Liste_Colis' => ['Colis', 'ti-package'],
-                'Ramassage_Colis' => ['Ramassages', 'ti-truck'], 'Bons_Paiement' => ['Paiements', 'ti-wallet'],
-                'Parametre_Account' => ['Mon compte', 'ti-user']]
-                as $route => [$label, $icon]): if (!valimexCanRoute('courier', $route)) continue; ?>
-                <li class="menu-item<?= $lastSegment === $route ? ' active' : '' ?>">
-                    <a href="<?= Livreur_URL_ . $route ?>" class="menu-link"<?= $lastSegment === $route ? ' aria-current="page"' : '' ?>>
-                        <i class="menu-icon ti <?= $icon ?>" aria-hidden="true"></i><span><?= parcelText($label) ?></span>
-                    </a>
-                </li>
-            <?php endforeach; ?>
-        <?php else: ?>
+<?php
+$courierPage = pathinfo(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), PATHINFO_FILENAME);
+$courierManaged = valimexManagedAccess('courier');
+$courierDispatch = ($_SESSION['type'] ?? '') === 'Ramasser';
+$courierGroups = [
+    '' => ['dashboard' => ['Tableau de bord', 'ti-home']],
+    'Opérations' => ['Liste_Colis' => ['Colis', 'ti-package']],
+    'Documents' => [],
+    'Compte' => [],
+];
+if ($courierManaged) {
+    $courierGroups['Opérations']['Ramassage_Colis'] = ['Ramassages', 'ti-truck'];
+    $courierGroups['Documents']['Bons_Paiement'] = ['Bons de paiement', 'ti-wallet'];
+} else {
+    $courierGroups['Opérations'] += [
+        'Ramassage' => ['Ramassage', 'ti-truck', [
+            'Ramassage_Colis' => ['Colis', 'ti-box'], 'Ramassage_Stock' => ['Stock', 'ti-building-warehouse'],
+        ]],
+        'Retoure_Lireur' => ['Retours livreur', 'ti-arrow-back-up'],
+        'Demandes_Retour' => ['Demandes de retour', 'ti-package-import'],
+    ];
+    $courierGroups['Documents'] = [
+        'Bons_Livraison' => ['Bons de livraison', 'ti-clipboard-text'],
+        'Bons_Verification' => ['Bons de vérification', 'ti-file-check'],
+        'Bons_Paiement' => ['Bons de paiement', 'ti-wallet'],
+        'Bons_Retour' => ['Bons de retour', 'ti-file-invoice'],
+    ];
+    if ($courierDispatch) {
+        $courierGroups['Documents']['Liste_Bon_Retour_Pour_Livreur'] = ['Bons de retour pour livreur', 'ti-file-export'];
+        $courierGroups['Opérations'] += [
+            'Reception_Menu' => ['Réception', 'ti-package-import', [
+                'Ajouter_Bon_Reception' => ['Ajouter un bon', 'ti-plus'], 'Liste_Bon_Reception' => ['Bons de réception', 'ti-list-details'],
+            ]],
+            'Distribution_Menu' => ['Distribution', 'ti-route', [
+                'Ajouter_Bon_Distribution' => ['Ajouter un bon', 'ti-plus'], 'Liste_Bon_Distribution' => ['Bons de distribution', 'ti-list-details'],
+            ]],
+        ];
+    }
+    $courierGroups['Compte']['Equipe'] = ['Mon équipe', 'ti-users', [
+        'Ajouter_Membre' => ['Ajouter un membre', 'ti-user-plus'],
+        'Equipe_Membres' => ['Membres de l’équipe', 'ti-users'],
+        'Ajouter_Bons_Livraison' => ['Ajouter un bon de livraison', 'ti-plus'],
+        'List_Bons_Livraison' => ['Bons de livraison de l’équipe', 'ti-clipboard-text'],
+        'Eqiuep_Bons_Paiement' => ['Bons de paiement de l’équipe', 'ti-wallet'],
+    ]];
+}
+$courierGroups['Compte']['Parametre_Account'] = ['Mon compte', 'ti-user'];
 
-        <!-- Page -->
-        <!-- Dashboard ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "dashboard") echo "active"; ?>">
-            <a href="dashboard" class="menu-link">
-                <i class="menu-icon tf-icons tf-icons ti ti-home"></i>
-                <div data-i18n="Page 1">Dashboard</div>
-            </a>
-        </li>
-        <!-- Colis ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Liste_Colis") echo "active"; ?>">
-            <a href="Liste_Colis" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-box"></i>
-                <div data-i18n="Page 1">Colis</div>
-            </a>
-        </li>
-        <!-- Bons d'envoie ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Bons_Livraison") echo "active"; ?>">
-            <a href="Bons_Livraison" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-clipboard-text"></i>
-                <div data-i18n="Page 1">Bons Livraison</div>
-            </a>
-        </li>
-        <!-- Bons de Vérification ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Bons_Verification") echo "active"; ?>">
-            <a href="Bons_Verification" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-file-invoice"></i>
-                <div data-i18n="Page 1">Bons de Vérification</div>
-            </a>
-        </li>
-        <!-- Bons de Paiement ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Bons_Paiement") echo "active"; ?>">
-            <a href="Bons_Paiement" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-file-dollar"></i>
-                <div data-i18n="Page 1">Bons de Paiement</div>
-            </a>
-        </li>
-        <!-- Bons de Retour ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Bons_Retour") echo "active"; ?>">
-            <a href="Bons_Retour" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-file-isr"></i>
-                <div data-i18n="Page 1">Bons de Retour</div>
-            </a>
-        </li>
-        <li class="menu-item <?php if ($lastSegment === "Retoure_Lireur") echo "active"; ?>">
-            <a href="Retoure_Lireur" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-file-invoice"></i>
-                <div data-i18n="Page 1">Retoure Livreur</div>
-            </a>
-        </li>
-        <?php if ($_SESSION['type'] == "Ramasser") : ?>
-            <li class="menu-item <?php if ($lastSegment === "Liste_Bon_Retour_Pour_Livreur") echo "active"; ?>">
-                <a href="Liste_Bon_Retour_Pour_Livreur" class="menu-link">
-                    <i class="menu-icon tf-icons ti ti-file-isr"></i>
-                    <div data-i18n="Page 1">Bons de Retour Pour Livreur</div>
-                </a>
-            </li>
-            <li class="menu-item <?php if ($lastSegment === "Ajouter_Bon_Reception" || $lastSegment === "Liste_Bon_Reception") echo "open"; ?>">
-                <a href="javascript:void(0)" class="menu-link menu-toggle">
-                    <i class="menu-icon tf-icons ti ti-package-export"></i>
-                    <div>Reception</div>
-                </a>
-                <ul class="menu-sub">
-                    <li class="menu-item <?php if ($lastSegment === "Ajouter_Bon_Reception") echo "active"; ?>">
-                        <a href="Ajouter_Bon_Reception" class="menu-link">
-                            <div>Ajouter Bon Reception</div>
+[$courierActive, $courierDetailTitle] = match ($courierPage) {
+    'Detail_Commande' => ['Liste_Colis', 'Détail du colis'],
+    'Detail_Ramassage' => [($Ramassage['type'] ?? '') === 'Stock' ? 'Ramassage_Stock' : 'Ramassage_Colis', 'Détail du ramassage'],
+    'Detail_Sous_Livreur' => ['Equipe_Membres', 'Détail du membre'],
+    'Affectation' => ['Ajouter_Bons_Livraison', 'Affectation des colis'],
+    'Modifier_bon_payment' => ['Eqiuep_Bons_Paiement', 'Détail du paiement'],
+    'Reception' => ['Liste_Bon_Reception', 'Détail de la réception'],
+    'Bon_Distribution' => ['Liste_Bon_Distribution', 'Détail de la distribution'],
+    'Verification_Lireur' => ['Bons_Verification', 'Vérification du livreur'],
+    'Details_Bon_Retour_Livreur' => ['Liste_Bon_Retour_Pour_Livreur', 'Détail du bon de retour'],
+    'Parametre_Paiement' => ['Parametre_Account', 'Coordonnées bancaires'],
+    default => [$courierPage, ''],
+};
+$courierPageTitle = 'Espace livreur';
+$courierParentTitle = '';
+$courierMenu = [];
+foreach ($courierGroups as $courierSection => $courierItems) {
+    foreach ($courierItems as $courierKey => $courierItem) {
+        [$courierLabel, $courierIcon] = $courierItem;
+        $courierChildren = $courierItem[2] ?? null;
+        if ($courierChildren !== null) {
+            $courierChildren = array_filter($courierChildren, static fn ($route) => valimexCanRoute('courier', $route), ARRAY_FILTER_USE_KEY);
+            if (!$courierChildren) continue;
+            if (isset($courierChildren[$courierActive])) {
+                $courierParentTitle = $courierLabel;
+                $courierPageTitle = $courierDetailTitle ?: $courierChildren[$courierActive][0];
+            }
+        } else {
+            if (!valimexCanRoute('courier', $courierKey)) continue;
+            if ($courierActive === $courierKey) $courierPageTitle = $courierDetailTitle ?: $courierLabel;
+        }
+        $courierMenu[$courierSection][$courierKey] = [$courierLabel, $courierIcon, $courierChildren];
+    }
+}
+?>
+<a class="admin-skip" href="#livreur-content">Aller au contenu</a>
+<aside id="layout-menu" class="layout-menu menu-vertical menu admin-menu" aria-label="Navigation livreur">
+    <div class="app-brand admin-menu-brand">
+        <a href="<?= parcelText(Livreur_URL_) ?>dashboard" class="app-brand-link" aria-label="VALIMEX, tableau de bord livreur">
+            <span class="admin-wordmark"><img src="<?= parcelText(Cdn_URL_) ?>assets/img/valimex-wordmark-transparent.png" width="1254" height="1254" alt="VALIMEX"></span>
+            <span class="admin-brand-symbol" aria-hidden="true"></span>
+        </a>
+        <button type="button" class="admin-icon-button admin-menu-toggle" aria-label="Réduire le menu" aria-controls="layout-menu" aria-expanded="true"><i class="ti ti-layout-sidebar-left-collapse" aria-hidden="true"></i></button>
+    </div>
+    <ul class="menu-inner">
+        <?php foreach ($courierMenu as $courierSection => $courierItems): ?>
+            <?php if ($courierSection !== ''): ?><li class="menu-header"><span><?= parcelText($courierSection) ?></span></li><?php endif; ?>
+            <?php foreach ($courierItems as $courierKey => [$courierLabel, $courierIcon, $courierChildren]): ?>
+                <?php if ($courierChildren === null): ?>
+                    <li class="menu-item<?= $courierActive === $courierKey ? ' active' : '' ?>">
+                        <a class="menu-link" href="<?= parcelText(Livreur_URL_ . $courierKey) ?>" aria-label="<?= parcelText($courierLabel) ?>"<?= $courierActive === $courierKey ? ' aria-current="page"' : '' ?>>
+                            <i class="menu-icon ti <?= $courierIcon ?>" aria-hidden="true"></i><span><?= parcelText($courierLabel) ?></span>
                         </a>
                     </li>
-                    <li class="menu-item <?php if ($lastSegment === "Liste_Bon_Reception") echo "active"; ?>">
-                        <a href="Liste_Bon_Reception" class="menu-link">
-                            <div>Liste Bon Reception</div>
+                <?php else: $courierOpen = isset($courierChildren[$courierActive]); $courierMenuId = 'courier-menu-' . $courierKey; ?>
+                    <li class="menu-item<?= $courierOpen ? ' open admin-menu-current' : '' ?>">
+                        <a class="menu-link menu-toggle" href="#<?= $courierMenuId ?>" role="button" aria-label="<?= parcelText($courierLabel) ?>" aria-controls="<?= $courierMenuId ?>" aria-expanded="<?= $courierOpen ? 'true' : 'false' ?>">
+                            <i class="menu-icon ti <?= $courierIcon ?>" aria-hidden="true"></i><span><?= parcelText($courierLabel) ?></span><i class="ti ti-chevron-down admin-menu-chevron" aria-hidden="true"></i>
                         </a>
+                        <ul class="menu-sub" id="<?= $courierMenuId ?>">
+                            <?php foreach ($courierChildren as $courierRoute => [$courierChildLabel, $courierChildIcon]): ?>
+                                <li class="menu-item<?= $courierRoute === $courierActive ? ' active' : '' ?>">
+                                    <a class="menu-link" href="<?= parcelText(Livreur_URL_ . $courierRoute) ?>"<?= $courierRoute === $courierActive ? ' aria-current="page"' : '' ?>>
+                                        <i class="ti <?= $courierChildIcon ?>" aria-hidden="true"></i><span><?= parcelText($courierChildLabel) ?></span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
                     </li>
-                </ul>
-            </li>
-            <li class="menu-item <?php if ($lastSegment === "Ajouter_Bon_Distribution" || $lastSegment === "Liste_Bon_Distribution") echo "open"; ?>">
-                <a href="javascript:void(0)" class="menu-link menu-toggle">
-                    <i class="menu-icon tf-icons ti ti-text-scan-2"></i>
-                    <div>Bon de Distribution</div>
-                </a>
-                <ul class="menu-sub">
-                    <li class="menu-item <?php if ($lastSegment === "Ajouter_Bon_Distribution") echo "active"; ?>">
-                        <a href="Ajouter_Bon_Distribution" class="menu-link">
-                            <div>Ajouter Bon de Distribution</div>
-                        </a>
-                    </li>
-                    <li class="menu-item <?php if ($lastSegment === "Liste_Bon_Distribution") echo "active"; ?>">
-                        <a href="Liste_Bon_Distribution" class="menu-link">
-                            <div>Liste Bons de Distribution</div>
-                        </a>
-                    </li>
-                </ul>
-            </li>
-        <?php endif; ?>
-        <!-- Ramassage ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Ramassage_Colis" || $lastSegment === "Ramassage_Stock") echo "open"; ?>">
-            <a href="javascript:void(0)" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons ti ti-database-import"></i>
-                <div>Ramassage</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item <?php if ($lastSegment === "Ramassage_Colis") echo "active"; ?>">
-                    <a href="Ramassage_Colis" class="menu-link">
-                        <div>Colis</div>
-                    </a>
-                </li>
-                <li class="menu-item <?php if ($lastSegment === "Ramassage_Stock") echo "active"; ?>">
-                    <a href="Ramassage_Stock" class="menu-link">
-                        <div>Stock</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
-        <!-- Demandes de Retour ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Demandes_Retour") echo "active"; ?>">
-            <a href="Demandes_Retour" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-package-import"></i>
-                <div data-i18n="Page 1">Demandes de Retour</div>
-            </a>
-        </li>
-        <!-- Mon Equipe ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Ajouter_Membre" || $lastSegment === "Equipe_Membres" || $lastSegment === "Affectation" || $lastSegment === "Ajouter_Bons_Livraison" || $lastSegment === "List_Bons_Livraison" || $lastSegment ===  "Eqiuep_Bons_Paiement" || $lastSegment === "Detail_Sous_Livreur") echo "open"; ?>">
-            <a href="javascript:void(0)" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons ti ti-users"></i>
-                <div>Mon Equipe</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item <?php if ($lastSegment === "Ajouter_Membre") echo "active"; ?>">
-                    <a href="Ajouter_Membre" class="menu-link">
-                        <div>Ajouter un Membre</div>
-                    </a>
-                </li>
-                <li class="menu-item <?php if ($lastSegment === "Equipe_Membres") echo "active"; ?>">
-                    <a href="Equipe_Membres" class="menu-link">
-                        <div>Membres de l'équipe</div>
-                    </a>
-                </li>
-                <li class="menu-item <?php if ($lastSegment === "Ajouter_Bons_Livraison") echo "active"; ?>">
-                    <a href="Ajouter_Bons_Livraison" class="menu-link">
-                        <div>Ajouter Bon de Livraison</div>
-                    </a>
-                </li>
-                <li class="menu-item <?php if ($lastSegment === "List_Bons_Livraison") echo "active"; ?>">
-                    <a href="List_Bons_Livraison" class="menu-link">
-                        <div>List des Bon Livraison</div>
-                    </a>
-                </li>
-                <li class="menu-item <?php if ($lastSegment === "Eqiuep_Bons_Paiement") echo "active"; ?>">
-                    <a href="Eqiuep_Bons_Paiement" class="menu-link">
-                        <div>List des Bons Paiement</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
-        <!-- Parametres ----------------------------------------------------------------------------------------------------------------------------------------------------->
-        <li class="menu-item <?php if ($lastSegment === "Parametre_Account" || $lastSegment === "Parametre_Security" || $lastSegment === "Parametre_Paiement") echo "active"; ?>">
-            <a href="<?= Livreur_URL_ ?>Parametre_Account" class="menu-link" <?= $lastSegment === "Parametre_Account" ? 'aria-current="page"' : '' ?>>
-                <i class="menu-icon tf-icons ti ti-user" aria-hidden="true"></i>
-                <div>Mon compte</div>
-            </a>
-        </li>
-        <?php endif; ?>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
     </ul>
 </aside>

@@ -24,12 +24,12 @@ if (isset($_GET["id"])) {
 
 ?>
 <!doctype html>
-<html lang="en" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>VitLiv | Parametre</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Détail du paiement — VALIMEX</title>
     <meta name="description" content="" />
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
 
@@ -59,7 +59,7 @@ if (isset($_GET["id"])) {
     <!-- Helpers -->
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
     <style>
         td {
             padding: 5px 2px !important;
@@ -95,6 +95,7 @@ if (isset($_GET["id"])) {
             color: green;
         }
     </style>
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>

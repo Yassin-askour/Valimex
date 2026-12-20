@@ -50,7 +50,8 @@ window.assetsPath = document.documentElement.getAttribute('data-assets-path');
 window.templateName = document.documentElement.getAttribute('data-template');
 window.rtlSupport = true; // set true for rtl support (rtl + ltr), false for ltr only.
 const isAdminWorkspace = document.documentElement.classList.contains('valimex-admin');
-if (isAdminWorkspace) window.config.enableMenuLocalStorage = false;
+const isCourierWorkspace = document.documentElement.classList.contains('valimex-courier');
+if (isAdminWorkspace || isCourierWorkspace) window.config.enableMenuLocalStorage = false;
 
 /**
  * TemplateCustomizer
@@ -91,7 +92,7 @@ TemplateCustomizer.LANGUAGES.fr = { ... };
 
 if (typeof TemplateCustomizer !== 'undefined') {
   const seller = document.documentElement.classList.contains('valimex-seller');
-  const workspaceStyle = seller ? 'SellerStyle' : isAdminWorkspace ? 'AdminStyle' : null;
+  const workspaceStyle = seller ? 'SellerStyle' : isAdminWorkspace ? 'AdminStyle' : isCourierWorkspace ? 'CourierStyle' : null;
   // Use the template's light/dark styles with preferences scoped to the workspace.
   const WorkspaceCustomizer = workspaceStyle ? class extends TemplateCustomizer {
     _getSetting(key) {

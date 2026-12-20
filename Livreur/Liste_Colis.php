@@ -22,12 +22,12 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 <!doctype html>
-<html lang="fr" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>VitLiv | Liste des Colis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colis — VALIMEX</title>
     <script src="https://unpkg.com/html5-qrcode/html5-qrcode.min.js"></script>
     <meta name="description" content="" />
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
@@ -52,7 +52,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- Helpers -->
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
 
     <style>
         /* ======== RESPONSIVE CARDS POUR MOBILE ======== */
@@ -88,7 +88,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
             }
 
             .colis-card {
-                background: #fff;
+                background: var(--admin-panel);
                 border-radius: 16px;
                 padding: 16px;
                 margin-bottom: 12px;
@@ -163,7 +163,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 display: flex;
                 align-items: center;
                 gap: 6px;
-                background: #f8f9fa;
+                background: var(--admin-panel-cool);
                 padding: 8px 12px;
                 border-radius: 10px;
                 margin-top: 10px;
@@ -218,9 +218,9 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 width: 60px;
                 height: 60px;
                 border-radius: 50% !important;
-                background: linear-gradient(135deg, #f3571a, #ff6b35) !important;
+                background: var(--admin-accent-gradient) !important;
                 color: white !important;
-                box-shadow: 0 4px 20px rgba(243, 87, 26, 0.4);
+                box-shadow: var(--admin-shadow);
                 z-index: 1000;
                 display: flex;
                 align-items: center;
@@ -248,7 +248,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
             }
 
             .stat-chip {
-                background: #fff;
+                background: var(--admin-panel);
                 border-radius: 12px;
                 padding: 10px 16px;
                 min-width: 100px;
@@ -260,7 +260,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
             .stat-chip .stat-number {
                 font-size: 20px;
                 font-weight: 800;
-                color: #f3571a;
+                color: var(--admin-link);
             }
 
             .stat-chip .stat-label {
@@ -277,10 +277,10 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             .mobile-search input {
                 border-radius: 12px;
-                border: 1px solid #e9ecef;
+                border: 1px solid var(--admin-line);
                 padding: 12px 16px;
                 font-size: 15px;
-                background: #fff;
+                background: var(--admin-panel);
             }
         }
 
@@ -309,7 +309,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
             }
 
             #openScannerBtn i {
-                color: #f3571a !important;
+                color: var(--admin-link) !important;
                 font-size: 25px !important;
             }
         }
@@ -443,7 +443,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
             width: 65px;
             height: 65px;
             border: 4px solid #f0f0f0;
-            border-top: 4px solid #f3571a;
+            border-top: 4px solid var(--admin-link);
             border-radius: 50%;
             animation: vl-spin 1s linear infinite;
             position: absolute;
@@ -452,7 +452,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
         .vl-spinner-text {
             font-size: 20px;
             font-weight: 800;
-            color: #f3571a;
+            color: var(--admin-link);
             letter-spacing: 1px;
             font-family: 'Public Sans', sans-serif;
             animation: vl-pulse 1.5s ease-in-out infinite;
@@ -543,7 +543,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
         /* Animation quand scan trouve un colis */
         .scan-highlight {
             animation: scanPulse 1.5s ease-in-out;
-            border: 2px solid #f3571a !important;
+            border: 2px solid var(--admin-link) !important;
             box-shadow: 0 0 20px rgba(243, 87, 26, 0.3) !important;
         }
 
@@ -587,6 +587,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
     </style>
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/parcel-status-picker.css">
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>
@@ -638,7 +639,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                 <h5 class="card-title mb-0">Liste des Colis</h5>
                                                 <small class="text-muted d-none d-md-block"><?= count($Colis) ?> colis au total</small>
                                             </div>
-                                            <button type="button" id="openScannerBtn" class="btn px-0">
+                                            <button type="button" id="openScannerBtn" class="btn px-0" aria-label="Scanner un colis">
                                                 <i class="ti ti-scan"></i>
                                             </button>
                                         </div>
@@ -774,7 +775,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                         <div class="colis-card-product">
                                                             <img src="<?= Cdn_URL_ ?>doc/Articles/<?= htmlspecialchars($Coli["photo"]) ?>"
                                                                 alt="<?= htmlspecialchars($Coli["title"]) ?>"
-                                                                onerror="this.src='<?= Cdn_URL_ ?>assets/img/default-product.png'">
+                                                                onerror="this.onerror=null;this.src='<?= Cdn_URL_ ?>assets/img/avatars/product.png'">
                                                             <div>
                                                                 <h6 style="margin:0;font-size:15px;font-weight:700;color:#2c3e50; display:flex; align-items:center; flex-wrap:wrap;">
                                                                     <?= htmlspecialchars($Coli["title"]) ?>
@@ -785,7 +786,7 @@ $Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                                         </span>
                                                                     <?php endif; ?>
                                                                 </h6>
-                                                                <span style="color:#f3571a;font-weight:800;font-size:16px;">
+                                                                <span style="color:var(--admin-link);font-weight:800;font-size:16px;">
                                                                     <?= (int)$Coli["prix"] ?> DH
                                                                 </span>
                                                             </div>

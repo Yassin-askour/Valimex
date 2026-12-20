@@ -9,11 +9,11 @@
     $Users = $stmt_users->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!doctype html>
-<html lang="en" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title><?=$CompanyName?> | Liste Bons de Réception</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bons de réception — VALIMEX</title>
     
     <meta name="description" content="" />
 
@@ -40,7 +40,7 @@
 
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
 <body>
     <div class="layout-wrapper layout-content-navbar">
         <div class="layout-container">
@@ -152,9 +152,7 @@
     <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/flatpickr/flatpickr.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/ScannerCodes.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/loadHistorique.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/Liste_Colis_Req.js"></script>
 
     <script>
         $(document).ready(function() {

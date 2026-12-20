@@ -35,12 +35,12 @@ $classList = [
 ];
 ?>
 <!doctype html>
-<html lang="fr" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title><?= $CompanyName ?> | Gestion des Retours</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retours livreur — VALIMEX</title>
 
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,7 +59,7 @@ $classList = [
 
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
     <script src="https://unpkg.com/html5-qrcode"></script>
 
     <style>
@@ -79,6 +79,7 @@ $classList = [
             max-width: 250px;
         }
     </style>
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>

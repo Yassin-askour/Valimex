@@ -11,7 +11,7 @@ if (!valimexHasRole('courier')) {
 }
 
 $user_id = $_SESSION['user_id'];
-valimexRequirePortalRequest();
+valimexRequirePortalRequest(Livreur_URL_);
 parcelSetActor($pdo, 'courier', (int) $user_id);
 
 // 3. Mise à jour de la dernière activité

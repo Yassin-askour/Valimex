@@ -6,10 +6,11 @@
     const drawerToggle = document.querySelector('.admin-drawer-toggle');
     const themeToggle = document.querySelector('[data-admin-theme]');
     const mobile = window.matchMedia('(max-width: 1199.98px)');
-    const preference = 'valimex-admin-menu-collapsed';
+    const courier = root.classList.contains('valimex-courier');
+    const preference = courier ? 'valimex-courier-menu-collapsed' : 'valimex-admin-menu-collapsed';
     const links = '.menu-inner > .menu-item > .menu-link';
 
-    if (!root.classList.contains('valimex-admin') || !menu || !mainToggle || !drawerToggle) return;
+    if ((!courier && !root.classList.contains('valimex-admin')) || !menu || !mainToggle || !drawerToggle) return;
 
     if (themeToggle && window.templateCustomizer) {
         themeToggle.hidden = false;
@@ -166,8 +167,9 @@
     syncTooltips();
 
     if (!workspace) return;
-    const primaryContent = workspace.querySelector('#admin-content, .content-wrapper > .container-p-y, :scope > main') ?? workspace;
-    primaryContent.id ||= 'admin-content';
+    const contentId = courier ? 'livreur-content' : 'admin-content';
+    const primaryContent = workspace.querySelector(`#${contentId}, .content-wrapper > .container-p-y, :scope > main`) ?? workspace;
+    primaryContent.id ||= contentId;
     primaryContent.tabIndex = -1;
     document.querySelector('.admin-skip')?.addEventListener('click', event => {
         event.preventDefault();

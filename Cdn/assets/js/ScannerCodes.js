@@ -10,7 +10,7 @@ $(document).ready(function() {
     if (dt_ajax_table.length) {
         dataTableInstance = dt_ajax_table.DataTable({
             order: [[7, "desc"]],
-            responsive: true,
+            responsive: dt_ajax_table[0].dataset.scannerLayout !== "cards",
             pageLength: 25,
             language: {
                 processing: `
@@ -132,7 +132,8 @@ function onScanSuccess(decodedText, decodedResult) {
     scannerModal.classList.remove('open');
 
     // Recherche selon device
-    const isMobile = window.innerWidth <= 768;
+    const useTableOnMobile = document.querySelector('#ListArticles[data-scanner-layout="cards"]');
+    const isMobile = window.innerWidth <= 768 && !useTableOnMobile;
 
     if (isMobile) {
         // --- MOBILE : filtrer les cards ---
@@ -157,7 +158,8 @@ function onScanSuccess(decodedText, decodedResult) {
             setTimeout(() => {
                 const firstRow = $('#ListArticles tbody tr').first();
                 // Vérifier si c'est pas le message "Aucun résultat"
-                if (firstRow.length && !firstRow.hasClass('dataTables_empty')) {
+                const hasResult = useTableOnMobile ? dataTableInstance.page.info().recordsDisplay > 0 : !firstRow.hasClass('dataTables_empty');
+                if (firstRow.length && hasResult) {
                     firstRow[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
                     firstRow.addClass('table-active');
                     setTimeout(() => firstRow.removeClass('table-active'), 2000);

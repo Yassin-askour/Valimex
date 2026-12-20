@@ -108,8 +108,8 @@ $field = static function (string $key, string $label, string $type, string $auto
 };
 ?>
 <!doctype html>
-<html lang="fr" dir="ltr" class="<?= $accountRole === 'admin' ? 'valimex-admin' : ($accountRole === 'seller' ? 'valimex-seller' : 'account-courier') ?> light-style layout-compact layout-menu-fixed"
-    data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" dir="ltr" class="<?= $accountRole === 'admin' ? 'valimex-admin' : ($accountRole === 'seller' ? 'valimex-seller' : 'valimex-courier') ?> light-style layout-compact layout-menu-fixed"
+    data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-<?= $accountRole === 'courier' ? 'courier' : 'starter' ?>" data-style="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -122,12 +122,8 @@ $field = static function (string $key, string $label, string $type, string $auto
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css">
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
-    <?php if ($accountRole === 'courier'): ?>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-    <?php else: ?>
-        <?php require $includes . 'Workspace_Head.php'; ?>
-    <?php endif; ?>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js<?= $accountRole === 'courier' ? '?v=2' : '' ?>"></script>
+    <?php require $includes . 'Workspace_Head.php'; ?>
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-account.css">
     <script defer src="<?= Cdn_URL_ ?>assets/js/valimex-account.js"></script>
 </head>

@@ -7,12 +7,12 @@ $query = "SELECT * FROM bons_retour_livreur ORDER BY date_creation DESC";
 $stmt = $pdo->query($query); // Ila kant smyat la variable dyal base de données 3ndk hia $pdo, beddel $conn b $pdo
 ?>
 <!doctype html>
-<html lang="en" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title><?= $CompanyName ?> | Bons de Retour Livreur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bons de retour pour livreur — VALIMEX</title>
 
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,17 +21,20 @@ $stmt = $pdo->query($query); // Ila kant smyat la variable dyal base de données
 
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/fontawesome.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css">
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
 
     <!-- DataTables Bootstrap 5 CSS -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.css">
 
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>
@@ -83,40 +86,10 @@ $stmt = $pdo->query($query); // Ila kant smyat la variable dyal base de données
                                                         <td><span class="badge bg-label-<?= $classList[$row['statu']] ?>"><?= htmlspecialchars($row['statu']) ?></span></td>
                                                         <td>
                                                             <div class="d-flex align-items-center">
-                                                                <?php if ($row['statu'] == 'Paye') { ?>
-                                                                    <!-- Statut Payé : Lecture seule (Eye) -->
-                                                                    <!-- <a href="Details_Bon_Livreur.php?id=<?= $row['id'] ?>" class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill" title="Voir les détails">
-                                                                <i class="ti ti-eye"></i>
-                                                            </a> -->
-                                                                <?php } else { ?>
-                                                                    <!-- Statut Non Payé : Modification possible (Edit) -->
-                                                                    <!-- <a href="Details_Bon_Livreur.php?id=<?= $row['id'] ?>" class="btn btn-icon btn-text-primary waves-effect waves-light rounded-pill" title="Modifier le bon">
-                                                                <i class="ti ti-edit"></i>
-                                                            </a> -->
-                                                                    <!-- Bouton Ajouter Paiement (Passe les données avec data-*) -->
-                                                                    <!-- <button class="btn btn-icon btn-text-success waves-effect waves-light rounded-pill btn-ajouter-paiement" 
-                                                                    data-bs-toggle="modal" 
-                                                                    data-bs-target="#modalAjouterPaiement"
-                                                                    data-id="<?= $row['id'] ?>"
-                                                                    data-ref="<?= htmlspecialchars($row['reference']) ?>"
-                                                                    data-reste="<?= $row['reste_a_payer'] ?>"
-                                                                    title="Ajouter Paiement">
-                                                                <i class="ti ti-cash"></i>
-                                                            </button> -->
-                                                                <?php } ?>
-
                                                                 <!-- Bouton Imprimer PDF -->
-                                                                <a href="<?= Cdn_URL_ ?>PDF/Bon_Retour?id=<?= $row['id'] ?>" class="btn btn-icon btn-text-info waves-effect waves-light rounded-pill" title="Imprimer le bon" target="_blank">
+                                                                <a href="<?= parcelText(Livreur_URL_) ?>operations/Get/Document?document=Bon_Retour&amp;id=<?= $row['id'] ?>" class="btn btn-icon btn-text-info waves-effect waves-light rounded-pill" title="Imprimer le bon" target="_blank">
                                                                     <i class="ti ti-printer"></i>
                                                                 </a>
-                                                                <?php if ($row['statu'] == 'Brouillon'): ?>
-                                                                    <!-- <a href="Details_Bon_Retour_Livreur?id=<?= $row['id'] ?>" class="btn btn-icon btn-text-primary waves-effect waves-light rounded-pill" title="Modifier le bon">
-                                                                        <i class="ti ti-edit"></i>
-                                                                    </a> -->
-                                                                    <a href="operations/Modifier/Valide_Bon_Retour?id=<?= $row['id'] ?>" class="btn btn-icon btn-text-success waves-effect waves-light rounded-pill" title="Imprimer le bon">
-                                                                        <i class="ti ti-copy-check"></i>
-                                                                    </a>
-                                                                <?php endif; ?>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -139,95 +112,6 @@ $stmt = $pdo->query($query); // Ila kant smyat la variable dyal base de données
         <div class="layout-overlay layout-menu-toggle"></div>
     </div>
 
-    <!-- ============================================== -->
-    <!-- MODALS -->
-    <!-- ============================================== -->
-
-    <!-- Modal : Ajouter un Bon -->
-    <div class="modal fade" id="modalAjouterBon" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Générer un Bon de Paiement</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form method="POST" action="operations/ajouter_bon.php">
-                    <div class="modal-body">
-                        <!-- Remplacez ces options par des données venant de votre DB si possible -->
-                        <div class="mb-3">
-                            <label for="hub_id" class="form-label">Sélectionner le Hub</label>
-                            <select id="hub_id" name="hub_id" class="form-select" required>
-                                <option value="">Choisir un Hub...</option>
-                                <option value="1">Casablanca Hub</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="livreur_id" class="form-label">Sélectionner le Livreur</label>
-                            <select id="livreur_id" name="livreur_id" class="form-select" required>
-                                <option value="">Choisir un livreur...</option>
-                                <option value="1">Amine</option>
-                            </select>
-                            <small class="form-text text-muted">Le système récupèrera automatiquement les colis livrés et non payés de ce livreur.</small>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Annuler</button>
-                        <button type="submit" class="btn btn-primary">Générer le Bon</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal : Ajouter un Paiement -->
-    <div class="modal fade" id="modalAjouterPaiement" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="titreModalPaiement">Enregistrer un Paiement</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form method="POST" action="operations/Edit/Payer_Bons_Paiement_Livreurs" enctype="multipart/form-data">
-                    <div class="modal-body">
-                        <!-- Input caché pour stocker l'ID du bon -->
-                        <input type="hidden" name="bon_id" id="form_bon_id" value="">
-
-                        <div class="alert alert-info d-flex align-items-center" role="alert">
-                            <span class="alert-icon text-info me-2">
-                                <i class="ti ti-info-circle ti-xs"></i>
-                            </span>
-                            Reste à payer pour ce bon : <strong class="ms-1 text-danger" id="display_reste_payer">0.00 DH</strong>
-                        </div>
-
-                        <div class="row g-3">
-                            <div class="col-sm-6">
-                                <label class="form-label" for="montant_paye">Montant Payé (DH)</label>
-                                <!-- L'attribut max empêchera le livreur de payer plus que ce qu'il reste -->
-                                <input type="number" step="0.01" id="montant_paye" name="montant_paye" class="form-control" required />
-                            </div>
-                            <div class="col-sm-6">
-                                <label class="form-label" for="methode_paiement">Méthode</label>
-                                <select id="methode_paiement" name="methode_paiement" class="form-select" required>
-                                    <option value="Espece">Espèce</option>
-                                    <option value="Virement">Virement</option>
-                                    <option value="Application">Application / Wafacash</option>
-                                </select>
-                            </div>
-                            <div class="col-12 mt-3">
-                                <label class="form-label" for="recu_file">Reçu de paiement (Optionnel)</label>
-                                <input type="file" id="recu_file" name="recu_file" class="form-control" accept="image/*,.pdf" />
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Fermer</button>
-                        <button type="submit" class="btn btn-success">Enregistrer le paiement</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
     <!-- Scripts de base -->
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/jquery/jquery.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/popper/popper.js"></script>
@@ -236,47 +120,20 @@ $stmt = $pdo->query($query); // Ila kant smyat la variable dyal base de données
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
 
     <!-- DataTables Scripts -->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
-
+    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/menu.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
 
-    <!-- Script personnalisé pour DataTables et l'injection des données dans le Modal -->
     <script>
-        $(document).ready(function() {
-            // 1. Initialisation de la DataTable
+        $(function () {
             $('#tableBonsPaiement').DataTable({
                 responsive: true,
-                language: {
-                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json', // Traduction en Français
-                },
-                order: [
-                    [0, 'desc']
-                ] // Trier par référence ou ID décroissant par défaut
-            });
-
-            // 2. Remplissage automatique du modal Paiement
-            // On utilise $(document).on() bach ykhdem m3a la pagination dyal DataTables
-            $(document).on('click', '.btn-ajouter-paiement', function() {
-                // Récupération des données depuis les attributs data-* du bouton cliqué
-                let bonId = $(this).data('id');
-                let reference = $(this).data('ref');
-                let reste = parseFloat($(this).data('reste')).toFixed(2);
-
-                // Injection des données dans le modal
-                $('#form_bon_id').val(bonId);
-                $('#titreModalPaiement').text('Enregistrer un Paiement - ' + reference);
-                $('#display_reste_payer').text(reste + ' DH');
-
-                // Pré-remplir l'input du montant par le reste à payer et mettre un max
-                $('#montant_paye').val(reste);
-                $('#montant_paye').attr('max', reste);
+                language: { search: 'Rechercher', emptyTable: 'Aucun bon de retour.', zeroRecords: 'Aucun résultat.',
+                    lengthMenu: 'Afficher _MENU_ bons', info: '_START_ à _END_ sur _TOTAL_ bons', infoEmpty: 'Aucun bon',
+                    paginate: { next: 'Suivant', previous: 'Précédent' } },
+                order: [[0, 'desc']]
             });
         });
     </script>
 </body>
-
 </html>

@@ -1,0 +1,76 @@
+.valimex-courier { --courier-indigo: var(--parcel-blue-foreground); --courier-indigo-bg: var(--parcel-blue-background); }
+.valimex-courier.light-style body { background: linear-gradient(120deg, #eeedf5, #e4e7f1) fixed; }
+.valimex-courier.light-style { --admin-panel: #f5f4f9; --admin-field: #f0eff8; --admin-stripe: #ebecf7; }
+.valimex-courier .layout-page { min-block-size: 100vh; }
+.valimex-courier .content-wrapper { min-inline-size: 0; }
+.valimex-courier .card-body { min-inline-size: 0; }
+.valimex-courier .card-title { overflow-wrap: anywhere; }
+.valimex-courier .admin-breadcrumb span { overflow-wrap: anywhere; }
+.valimex-courier :is(.admin-profile-details,.dropdown-item) { overflow-wrap: anywhere; }
+.valimex-courier .account-directory { flex: 1; }
+.valimex-courier .account-directory > h1 { font-size: clamp(1.55rem, 2.7vw, 2.1rem); font-weight: 750; }
+.valimex-courier .admin-footer { margin-top: auto; }
+.valimex-courier .navbar.admin-navbar { padding-inline: var(--admin-gutter) !important; }
+.valimex-courier .layout-menu:not(.menu-horizontal) .menu-inner { padding-inline: 0; }
+
+.courier-page-heading { display: flex; align-items: center; gap: .8rem; margin: .75rem 0 1.2rem; }
+.courier-page-heading h1 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 780; letter-spacing: -.035em; }
+.courier-heading-icon, .courier-metric-icon {
+    display: grid; place-items: center; flex: none; inline-size: 2.55rem; block-size: 2.55rem;
+    color: var(--admin-link); background: var(--admin-accent-soft); border-radius: .8rem; font-size: 1.22rem;
+}
+.courier-heading-icon { inline-size: 3.15rem; block-size: 3.15rem; font-size: 1.55rem; }
+.courier-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .7rem; margin-bottom: 1.2rem; }
+.courier-metric.card { flex-direction: row; align-items: center; gap: .65rem; min-width: 0; padding: clamp(.65rem,1.25vw,1rem); }
+.courier-metric > div { min-width: 0; }
+.courier-metric > div > span { display: block; color: var(--admin-muted); font-size: .78rem; }
+.courier-metric strong { display: block; color: var(--admin-ink); font-size: clamp(.96rem,1.55vw,1.25rem); font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.courier-tone-indigo { background: var(--courier-indigo-bg); color: var(--courier-indigo); }
+.courier-tone-green { background: var(--admin-green-bg); color: var(--admin-green); }
+.courier-tone-red { background: var(--admin-red-bg); color: var(--admin-red); }
+.valimex-courier .courier-charts { margin-bottom: .85rem; }
+.valimex-courier .courier-charts .col-xl-8 > .card { height: 100%; }
+.valimex-courier .courier-charts .card-subtitle { color: var(--admin-muted); }
+.valimex-courier .courier-charts .apexcharts-canvas { max-inline-size: 100%; }
+.valimex-courier .modalS-content { background: var(--admin-panel); color: var(--admin-ink); }
+.valimex-courier :is(.stat-chip,.mobile-card,.mobile-table-card) { background: var(--admin-panel); border-color: var(--admin-line); color: var(--admin-ink); }
+.valimex-courier .badge:is(.bg-label-Livre,.bg-label-Ramasse,.bg-label-Validé) { color: var(--admin-green) !important; background: var(--admin-green-bg) !important; }
+.valimex-courier .badge:is(.bg-label-Annule,.bg-label-Refuse,.bg-label-Ramassage-Annule,.bg-label-Retourne,.bg-label-Retourne-En-Stock) { color: var(--admin-red) !important; background: var(--admin-red-bg) !important; }
+.valimex-courier .badge:is(.bg-label-Reporte,.bg-label-En-Attente,.bg-label-En-Attente-Ramassage,.bg-label-Demande-Retour) { color: var(--admin-amber) !important; background: var(--admin-amber-bg) !important; }
+.valimex-courier .badge:is(.bg-label-En-Cours-Livraison,.bg-label-Ramassage-En-Cour,.bg-label-Entrepote,.bg-label-Recu-Hub,.bg-label-Recu-Ville) { color: var(--courier-indigo) !important; background: var(--courier-indigo-bg) !important; }
+.valimex-courier .table :is(th,td) { overflow-wrap: anywhere; }
+.valimex-courier :is(.table-responsive,.admin-table-scroll) { max-inline-size: 100%; overscroll-behavior-inline: contain; }
+.valimex-courier .btn-icon { flex: none; }
+.valimex-courier :is(.dataTables_wrapper,.dt-container) :is(.row,.dt-layout-row) > * { min-inline-size: 0; }
+.valimex-courier :is(.dataTables_filter,.dt-search) :is(input,label) { min-inline-size: 0; max-inline-size: 100%; }
+.valimex-courier :is(.card-datatable,.table-responsive,.admin-table-scroll) .row { margin-inline: 0; }
+.valimex-courier .form-select { max-inline-size: 100%; text-overflow: ellipsis; }
+@media (min-width: 768px) {
+    .courier-dashboard #ListArticles :is(th,td) { padding-inline: .65rem; }
+    .courier-dashboard #ListArticles .badge { overflow-wrap: normal; }
+}
+
+@media (max-width: 767.98px) {
+    .courier-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .courier-metric.card { gap: .45rem; }
+    .courier-metric-icon { inline-size: 2rem; block-size: 2rem; font-size: 1rem; }
+    .valimex-courier :is(.card-header,.card-body) { padding-inline: clamp(.75rem,3vw,1.1rem); }
+    .valimex-courier .table[data-courier-cards] { width: 100% !important; margin: 0 !important; }
+    .valimex-courier .table[data-courier-cards], .valimex-courier .table[data-courier-cards] > tbody { display: block; }
+    .valimex-courier .table[data-courier-cards] > thead { display: block; }
+    .valimex-courier .table[data-courier-cards] :is(thead,tbody) > tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .valimex-courier .table[data-courier-cards] > thead > tr { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .valimex-courier .table[data-courier-cards] > thead > tr > th { width: auto !important; padding: .35rem .6rem; border-radius: .4rem; font-size: .74rem; }
+    .valimex-courier .table[data-courier-cards] > thead > tr > th:is(.sorting,.sorting_asc,.sorting_desc,[aria-sort]) { padding-inline-end: 1.55rem; }
+    .valimex-courier .table[data-courier-cards]:not(.dataTable) > thead:not(:has(input,button)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .valimex-courier .table[data-courier-cards] > tbody > tr { margin: .55rem 0; border: 1px solid var(--admin-line); border-radius: .8rem; background: var(--admin-panel); }
+    .valimex-courier .table[data-courier-cards] > tbody > tr > td { display: block; width: auto !important; min-width: 0; padding: .52rem .62rem; border: 0; text-align: start !important; white-space: normal; background: transparent; }
+    .valimex-courier .table[data-courier-cards] > tbody > tr > td[data-courier-label]:not([data-courier-label=""])::before {
+        content: attr(data-courier-label); display: block; margin-bottom: .12rem; color: var(--admin-muted); font-size: .71rem; font-weight: 650;
+    }
+    .valimex-courier .table[data-courier-cards] > tbody > tr > td:is([colspan], [data-courier-wide]) { grid-column: 1 / -1; }
+    .valimex-courier .table[data-courier-cards] td .text-nowrap { white-space: normal !important; }
+    .valimex-courier .table[data-courier-cards] td :is(.avatar-wrapper,button,a) { max-width: 100%; }
+    .valimex-courier :is(.table-responsive,.admin-table-scroll):has(> table[data-courier-cards]) { overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .valimex-courier .animate-pulse { animation: none !important; } }

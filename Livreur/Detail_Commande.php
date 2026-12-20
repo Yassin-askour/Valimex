@@ -101,7 +101,7 @@ $phone_whatsapp = preg_replace('/[^0-9]/', '', $client_phone);
 if (strpos($phone_whatsapp, '0') === 0) {
     $phone_whatsapp = '212' . substr($phone_whatsapp, 1);
 }
-$msg_whatsapp = urlencode("Salam " . ($Colis['client_name'] ?? '') . ", ana livreur dial VitLiv. Ghadi nwsel lik daba b commande : " . $tracking_code);
+$msg_whatsapp = urlencode("Salam " . ($Colis['client_name'] ?? '') . ", ana livreur dial VALIMEX. Ghadi nwsel lik daba b commande : " . $tracking_code);
 
 // Google Maps
 $adresse_maps = urlencode(trim($client_adresse . ', ' . $client_quartier . ', ' . $client_ville));
@@ -110,11 +110,11 @@ $adresse_maps = urlencode(trim($client_adresse . ', ' . $client_quartier . ', ' 
 $livreur_id = $_SESSION['livreur_id'] ?? 0;
 ?>
 <!doctype html>
-<html lang="fr" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>VitLiv | Détail Colis - <?= $tracking_code ?></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Détail Colis - <?= $tracking_code ?> — VALIMEX</title>
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -122,8 +122,8 @@ $livreur_id = $_SESSION['livreur_id'] ?? 0;
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/fontawesome.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/flag-icons.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
@@ -136,7 +136,7 @@ $livreur_id = $_SESSION['livreur_id'] ?? 0;
             .timeline-item { padding-left: 1.5rem !important; }
             .sticky-mobile-header {
                 position: sticky; top: 0; z-index: 1020;
-                background: #fff; border-bottom: 1px solid #e9ecef;
+                background: var(--admin-panel); border-bottom: 1px solid var(--admin-line);
             }
         }
         .total-box {
@@ -154,7 +154,8 @@ $livreur_id = $_SESSION['livreur_id'] ?? 0;
 
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 <body>
     <div class="layout-wrapper layout-content-navbar">
@@ -545,5 +546,6 @@ $livreur_id = $_SESSION['livreur_id'] ?? 0;
             });
         }
     </script>
+    <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
 </body>
 </html>

@@ -14,12 +14,12 @@ $stmt->execute([
 $Bons = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!doctype html>
-<html lang="en" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>VitLiv | Bons de Retour</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bons de retour — VALIMEX</title>
     <meta name="description" content="" />
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,8 +31,8 @@ $Bons = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/flag-icons.css" />
     <!-- Core CSS -->
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
     <!-- Vendors CSS -->
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
@@ -43,8 +43,9 @@ $Bons = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- Page CSS -->
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
 
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>
@@ -100,7 +101,7 @@ $Bons = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                 <td><?= $Bon['date_creation']; ?></td>
                                                 <td>
                                                     <a class="btn btn-icon btn-text-secondary waves-effect rounded-pill"
-                                                        href="<?= Cdn_URL_ ?>PDF/Bon_Retour?id=<?= $Bon['id']; ?>"
+                                                        href="<?= parcelText(Livreur_URL_) ?>operations/Get/Document?document=Bon_Retour&amp;id=<?= $Bon['id']; ?>"
                                                         target="_blank">
                                                         <i class="ti ti-printer"></i>
                                                     </a>

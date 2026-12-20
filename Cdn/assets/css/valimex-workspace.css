@@ -1,5 +1,5 @@
-/* Shared workspace design for Admin and Vendeur. Existing Admin token names are kept for page styles. */
-:is(.valimex-admin, .valimex-seller) {
+/* Shared workspace design for Admin, Vendeur and Livreur. Existing Admin token names are kept for page styles. */
+:is(.valimex-admin, .valimex-seller, .valimex-courier) {
     color-scheme: light;
     --admin-bg: #ece6fc;
     --admin-sidebar: #ddd9fc;
@@ -70,7 +70,7 @@
     --bs-secondary-color: var(--admin-muted);
 }
 
-:is(.valimex-admin, .valimex-seller).dark-style {
+:is(.valimex-admin, .valimex-seller, .valimex-courier).dark-style {
     color-scheme: dark;
     --admin-bg: #191b20;
     --admin-navbar: #23252f;
@@ -117,26 +117,26 @@
     --admin-delivery-ink: #ddcef3;
 }
 
-:is(.valimex-admin, .valimex-seller):is(.light-style, .dark-style) [data-parcel-status="created"] {
+:is(.valimex-admin, .valimex-seller, .valimex-courier):is(.light-style, .dark-style) [data-parcel-status="created"] {
     --parcel-slate-background: var(--admin-tint);
     --parcel-slate-foreground: var(--admin-muted);
 }
-:is(.valimex-admin, .valimex-seller).light-style [data-parcel-status="created"] {
+:is(.valimex-admin, .valimex-seller, .valimex-courier).light-style [data-parcel-status="created"] {
     --parcel-slate-background: #e4d5fa;
     --parcel-slate-foreground: var(--admin-link);
 }
-:is(.valimex-admin, .valimex-seller):is(.light-style, .dark-style) [data-parcel-status="pickup_requested"] {
+:is(.valimex-admin, .valimex-seller, .valimex-courier):is(.light-style, .dark-style) [data-parcel-status="pickup_requested"] {
     --parcel-slate-background: var(--admin-amber-bg);
     --parcel-slate-foreground: var(--admin-amber);
 }
-:is(.valimex-admin, .valimex-seller):is(.light-style, .dark-style) [data-parcel-status="out_for_delivery"] {
+:is(.valimex-admin, .valimex-seller, .valimex-courier):is(.light-style, .dark-style) [data-parcel-status="out_for_delivery"] {
     --parcel-orange-background: var(--admin-delivery-bg);
     --parcel-orange-foreground: var(--admin-delivery-ink);
 }
 
-:is(.valimex-admin, .valimex-seller) :is(body, .layout-container, .layout-page, .content-wrapper) { color: var(--admin-ink); min-inline-size: 0; }
-:is(.valimex-admin, .valimex-seller) body { background: var(--admin-bg); font: .9rem/1.5 Inter, "Segoe UI", sans-serif; }
-:is(.valimex-admin, .valimex-seller).light-style body {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(body, .layout-container, .layout-page, .content-wrapper) { color: var(--admin-ink); min-inline-size: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) body { background: var(--admin-bg); font: .9rem/1.5 Inter, "Segoe UI", sans-serif; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier).light-style body {
     background:
         radial-gradient(ellipse 21% 18% at 88% 104%, #b9cce9b0 52%, transparent 53%),
         radial-gradient(ellipse 20% 27% at 69% 108%, #bab9f1a8 52%, transparent 53%),
@@ -145,16 +145,16 @@
         linear-gradient(108deg, #eee7fc 15%, #dfdffc 100%);
     background-attachment: fixed;
 }
-:is(.valimex-admin, .valimex-seller) :is(.layout-container, .layout-page, .content-wrapper) { background: transparent; }
-:is(.valimex-admin, .valimex-seller) .layout-page { max-inline-size: 100%; }
-:is(.valimex-admin, .valimex-seller) :is(.content-wrapper > .container-p-y, .layout-page > .account-directory) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.layout-container, .layout-page, .content-wrapper) { background: transparent; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .layout-page { max-inline-size: 100%; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.content-wrapper > .container-p-y, .layout-page > .account-directory) {
     max-inline-size: 105rem;
     width: 100%;
     margin-inline: auto;
     padding: .1rem var(--admin-end-gutter) 1.35rem var(--admin-gutter) !important;
 }
-:is(.valimex-admin, .valimex-seller) :focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 3px; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-skip, .seller-skip) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 3px; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-skip, .seller-skip) {
     position: fixed;
     inset: .65rem auto auto .8rem;
     z-index: 1300;
@@ -164,9 +164,9 @@
     border-radius: .55rem;
     transform: translateY(-200%);
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-skip, .seller-skip):focus { transform: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-skip, .seller-skip):focus { transform: none; }
 
-:is(.valimex-admin, .valimex-seller) #layout-menu:is(.admin-menu, .seller-menu) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu:is(.admin-menu, .seller-menu) {
     width: var(--admin-menu-width);
     background: var(--admin-sidebar) !important;
     color: var(--admin-ink);
@@ -174,13 +174,13 @@
     box-shadow: none !important;
     border-start-end-radius: 1.45rem;
 }
-:is(.valimex-admin, .valimex-seller).light-style #layout-menu:is(.admin-menu, .seller-menu) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier).light-style #layout-menu:is(.admin-menu, .seller-menu) {
     background:
         radial-gradient(ellipse 124% 30% at 1% 109%, #c5b4f2bd 60%, transparent 61%),
         radial-gradient(ellipse 96% 34% at -6% 101%, #c6c2f8ba 61%, transparent 62%),
         linear-gradient(160deg, #e0dcfc, #d9d8fb 62%, #dad2fa) !important;
 }
-:is(.valimex-admin, .valimex-seller) #layout-menu :is(.admin-menu-brand, .seller-menu-brand) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu :is(.admin-menu-brand, .seller-menu-brand) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -189,8 +189,8 @@
     padding: .65rem .55rem .65rem 1.55rem;
     margin: 0;
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .app-brand-link { display: flex; min-inline-size: 0; margin: 0; gap: 0; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-wordmark, .seller-wordmark) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .app-brand-link { display: flex; min-inline-size: 0; margin: 0; gap: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-wordmark, .seller-wordmark) {
     display: block;
     position: relative;
     width: min(10.5rem, calc(100vw - 6rem));
@@ -198,7 +198,7 @@
     overflow: hidden;
     border-radius: .18rem;
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-wordmark, .seller-wordmark) img {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-wordmark, .seller-wordmark) img {
     position: absolute;
     inset: 0 auto auto 0;
     width: 122%;
@@ -206,13 +206,13 @@
     max-width: none;
     transform: translate(-8.5%, -39.5%);
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-brand-symbol, .seller-wordmark-symbol) { display: none; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-brand-symbol, .seller-wordmark-symbol) img { display: none; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-inner { padding: .35rem 0 1rem; gap: .22rem; }
-:is(.valimex-admin, .valimex-seller) #layout-menu .menu-inner > .menu-item { width: 100%; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-header { margin: 1rem .7rem .25rem; padding: 0 .72rem; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-header span { color: var(--admin-muted) !important; font-size: .68rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-item > .menu-link {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-brand-symbol, .seller-wordmark-symbol) { display: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-brand-symbol, .seller-wordmark-symbol) img { display: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-inner { padding: .35rem 0 1rem; gap: .22rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu .menu-inner > .menu-item { width: 100%; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-header { margin: 1rem .7rem .25rem; padding: 0 .72rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-header span { color: var(--admin-muted) !important; font-size: .68rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-item > .menu-link {
     color: var(--admin-ink) !important;
     min-block-size: 49px;
     margin-inline: .85rem .58rem;
@@ -225,36 +225,36 @@
     white-space: normal;
     text-decoration: none;
 }
-:is(.valimex-admin, .valimex-seller) #layout-menu .menu-inner > .menu-item > .menu-link { width: auto; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-toggle::after { display: none !important; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) :is(.admin-menu-chevron, .seller-menu-chevron) { flex: none; margin-inline-start: auto; color: var(--admin-muted); font-size: .88rem; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-item.open > .menu-link > :is(.admin-menu-chevron, .seller-menu-chevron) { transform: rotate(180deg); }
-:is(.valimex-admin, .valimex-seller) #layout-menu .menu-item > .menu-link:hover { background: color-mix(in srgb, var(--admin-panel) 70%, var(--admin-tint)); }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-link:focus-visible { outline-offset: -2px; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-icon { flex: none; margin: 0; inline-size: 1.5rem; font-size: 1.48rem; line-height: 1; text-align: center; color: var(--admin-ink); }
-:is(.valimex-admin, .valimex-seller) #layout-menu :is(.admin-menu-current, .seller-menu-current) > .menu-link {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu .menu-inner > .menu-item > .menu-link { width: auto; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-toggle::after { display: none !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) :is(.admin-menu-chevron, .seller-menu-chevron) { flex: none; margin-inline-start: auto; color: var(--admin-muted); font-size: .88rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-item.open > .menu-link > :is(.admin-menu-chevron, .seller-menu-chevron) { transform: rotate(180deg); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu .menu-item > .menu-link:hover { background: color-mix(in srgb, var(--admin-panel) 70%, var(--admin-tint)); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-link:focus-visible { outline-offset: -2px; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-icon { flex: none; margin: 0; inline-size: 1.5rem; font-size: 1.48rem; line-height: 1; text-align: center; color: var(--admin-ink); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu :is(.admin-menu-current, .seller-menu-current) > .menu-link {
     color: var(--admin-link) !important;
     background: var(--admin-accent-soft) !important;
     box-shadow: none !important;
     font-weight: 650;
 }
-:is(.valimex-admin, .valimex-seller) #layout-menu .menu-item.active > .menu-link,
-:is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu .menu-inner > :is(.admin-menu-current, .seller-menu-current) > .menu-link {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu .menu-item.active > .menu-link,
+:is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu .menu-inner > :is(.admin-menu-current, .seller-menu-current) > .menu-link {
     color: #fff !important;
     background: var(--admin-accent-gradient) !important;
     box-shadow: none !important;
     font-weight: 650;
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) :is(.active, :is(.admin-menu-current, .seller-menu-current)) > .menu-link .menu-icon { color: currentColor; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-sub { margin: 0 .58rem .35rem .85rem; padding: .2rem .36rem .46rem 1rem; border-radius: 0 0 1rem 1rem; }
-:is(.valimex-admin, .valimex-seller) #layout-menu :is(.admin-menu-current, .seller-menu-current) > .menu-toggle { border-radius: 1rem 1rem 0 0; }
-:is(.valimex-admin, .valimex-seller) #layout-menu :is(.admin-menu-current, .seller-menu-current) > .menu-sub { background: var(--admin-accent-soft); }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-sub .menu-link { min-block-size: 39px; margin-inline: 0; font-size: .91rem; padding: .45rem .75rem; gap: .72rem; border-radius: .75rem; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-sub .ti { font-size: 1.16rem; color: currentColor; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .menu-sub .menu-link::before { display: none; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu, .seller-menu) .admin-unavailable { opacity: .6; cursor: default; }
-:is(.valimex-admin, .valimex-seller) .layout-overlay { background: #1e222b75; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-rail-tooltip, .admin-control-tooltip) { --bs-tooltip-bg: var(--admin-ink); --bs-tooltip-color: var(--admin-bg); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) :is(.active, :is(.admin-menu-current, .seller-menu-current)) > .menu-link .menu-icon { color: currentColor; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-sub { margin: 0 .58rem .35rem .85rem; padding: .2rem .36rem .46rem 1rem; border-radius: 0 0 1rem 1rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu :is(.admin-menu-current, .seller-menu-current) > .menu-toggle { border-radius: 1rem 1rem 0 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu :is(.admin-menu-current, .seller-menu-current) > .menu-sub { background: var(--admin-accent-soft); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-sub .menu-link { min-block-size: 39px; margin-inline: 0; font-size: .91rem; padding: .45rem .75rem; gap: .72rem; border-radius: .75rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-sub .ti { font-size: 1.16rem; color: currentColor; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .menu-sub .menu-link::before { display: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu, .seller-menu) .admin-unavailable { opacity: .6; cursor: default; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .layout-overlay { background: #1e222b75; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-rail-tooltip, .admin-control-tooltip) { --bs-tooltip-bg: var(--admin-ink); --bs-tooltip-color: var(--admin-bg); }
 .valimex-admin .admin-vendor-tooltip {
     position: fixed;
     z-index: 1080;
@@ -267,7 +267,7 @@
     white-space: nowrap;
 }
 
-:is(.valimex-admin, .valimex-seller) .layout-page > :is(.admin-navbar, .seller-navbar) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .layout-page > :is(.admin-navbar, .seller-navbar) {
     position: relative;
     inset: auto;
     width: auto;
@@ -281,17 +281,17 @@
     background: var(--admin-navbar) !important;
     box-shadow: var(--admin-shadow);
 }
-:is(.valimex-admin, .valimex-seller).light-style .layout-page > :is(.admin-navbar, .seller-navbar) { background: linear-gradient(105deg, #f1e7fc, #e3e0fa) !important; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-navbar-row, .seller-navbar-row) { display: flex; align-items: center; flex-wrap: wrap; width: 100%; min-width: 0; gap: .5rem 1rem; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) { display: flex; align-items: center; gap: .5rem; min-width: 0; min-height: 45px; margin-inline-end: auto; padding: .36rem .9rem; border-radius: .95rem; background: var(--admin-tint); font-size: .91rem; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) :is(a, span, i) { color: var(--admin-muted); }
-:is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) a { white-space: nowrap; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) strong { min-inline-size: 0; color: var(--admin-link); overflow-wrap: anywhere; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) .ti { font-size: .9rem; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) a { display: inline-flex; gap: .7rem; align-items: center; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) a .ti { font-size: 1.25rem; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-navbar-actions, .seller-navbar-actions) { display: flex; align-items: center; gap: .35rem; flex: none; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-navbar-actions, .seller-navbar-actions) :is(.admin-icon-button, .workspace-icon-button)[aria-expanded="true"] {
+:is(.valimex-admin, .valimex-seller, .valimex-courier).light-style .layout-page > :is(.admin-navbar, .seller-navbar) { background: linear-gradient(105deg, #f1e7fc, #e3e0fa) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-navbar-row, .seller-navbar-row) { display: flex; align-items: center; flex-wrap: wrap; width: 100%; min-width: 0; gap: .5rem 1rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) { display: flex; align-items: center; gap: .5rem; min-width: 0; min-height: 45px; margin-inline-end: auto; padding: .36rem .9rem; border-radius: .95rem; background: var(--admin-tint); font-size: .91rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) :is(a, span, i) { color: var(--admin-muted); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) a { white-space: nowrap; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) strong { min-inline-size: 0; color: var(--admin-link); overflow-wrap: anywhere; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) .ti { font-size: .9rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) a { display: inline-flex; gap: .7rem; align-items: center; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) a .ti { font-size: 1.25rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-navbar-actions, .seller-navbar-actions) { display: flex; align-items: center; gap: .35rem; flex: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-navbar-actions, .seller-navbar-actions) :is(.admin-icon-button, .workspace-icon-button)[aria-expanded="true"] {
     background: var(--admin-accent-soft);
     color: var(--admin-link);
 }
@@ -299,7 +299,7 @@
 .valimex-admin .admin-notifications .dropdown-header { color: var(--admin-ink); font-size: .87rem; font-weight: 750; }
 .valimex-admin .admin-notifications .dropdown-item { white-space: normal; }
 .valimex-admin .admin-notice-count { margin-inline-start: auto; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-icon-button, .workspace-icon-button) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-icon-button, .workspace-icon-button) {
     display: grid;
     place-items: center;
     width: 44px;
@@ -313,10 +313,10 @@
     font-size: 1.18rem;
     transition: background-color .16s, border-color .16s;
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-icon-button, .workspace-icon-button)[hidden] { display: none; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-icon-button, .workspace-icon-button):hover { background: var(--admin-tint); color: var(--admin-ink); }
-:is(.valimex-admin, .valimex-seller) :is(.admin-menu-brand, .seller-menu-brand) :is(.admin-menu-toggle, .seller-menu-toggle) { border-color: var(--admin-line); background: var(--admin-navbar); }
-:is(.valimex-admin, .valimex-seller) :is(.admin-search, .seller-global-search) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-icon-button, .workspace-icon-button)[hidden] { display: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-icon-button, .workspace-icon-button):hover { background: var(--admin-tint); color: var(--admin-ink); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-menu-brand, .seller-menu-brand) :is(.admin-menu-toggle, .seller-menu-toggle) { border-color: var(--admin-line); background: var(--admin-navbar); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-search, .seller-global-search) {
     display: flex;
     align-items: center;
     flex: 0 1 26.25rem;
@@ -325,7 +325,7 @@
     border-radius: .75rem;
     background: var(--admin-tint);
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-search, .seller-global-search) input {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-search, .seller-global-search) input {
     min-inline-size: 0;
     flex: 1;
     width: 100%;
@@ -334,12 +334,12 @@
     background: transparent;
     color: var(--admin-ink);
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-search, .seller-global-search) input::placeholder { color: var(--admin-muted); }
-:is(.valimex-admin, .valimex-seller) :is(.admin-search, .seller-global-search) input:focus-visible { outline: 0; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-search, .seller-global-search):focus-within { outline: 2px solid var(--admin-focus); outline-offset: 1px; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-search, .seller-global-search) :is(.admin-icon-button, .workspace-icon-button) { order: -1; border: 0; width: 49px; height: 43px; background: transparent; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-search, .seller-global-search) :is(.admin-icon-button, .workspace-icon-button):hover { background: var(--admin-tint); }
-:is(.valimex-admin, .valimex-seller) :is(.admin-profile, .seller-account-toggle) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-search, .seller-global-search) input::placeholder { color: var(--admin-muted); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-search, .seller-global-search) input:focus-visible { outline: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-search, .seller-global-search):focus-within { outline: 2px solid var(--admin-focus); outline-offset: 1px; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-search, .seller-global-search) :is(.admin-icon-button, .workspace-icon-button) { order: -1; border: 0; width: 49px; height: 43px; background: transparent; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-search, .seller-global-search) :is(.admin-icon-button, .workspace-icon-button):hover { background: var(--admin-tint); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile, .seller-account-toggle) {
     display: flex;
     align-items: center;
     gap: .5rem;
@@ -352,140 +352,140 @@
     font-weight: 650;
     font-size: .85rem;
 }
-:is(.valimex-admin, .valimex-seller) :is(.admin-profile, .seller-account-toggle):hover { background: var(--admin-tint); }
-:is(.valimex-admin, .valimex-seller) :is(.admin-profile, .seller-account-toggle)::after { display: none; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-profile-avatar, .seller-avatar) { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; color: var(--admin-link); background: var(--admin-accent-soft); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile, .seller-account-toggle):hover { background: var(--admin-tint); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile, .seller-account-toggle)::after { display: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile-avatar, .seller-avatar) { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; color: var(--admin-link); background: var(--admin-accent-soft); }
 .valimex-admin #admin-notifications-toggle { background: var(--admin-tint); border-radius: 50%; }
-:is(.valimex-admin, .valimex-seller) :is(.admin-profile-name, .seller-account-text) { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.valimex-admin .admin-profile-details { display: grid; gap: .2rem; padding: .6rem .95rem .3rem; }
-.valimex-admin .admin-profile-details span { color: var(--admin-muted); font-size: .75rem; }
-.valimex-admin .admin-flash { margin: 0 var(--admin-gutter) .8rem; }
-.valimex-admin .admin-footer { background: transparent; color: var(--admin-muted); }
-.valimex-admin .admin-footer-inner { padding: .75rem var(--admin-gutter) 1.3rem; font-size: .76rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile-name, .seller-account-text) { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.valimex-admin, .valimex-courier) .admin-profile-details { display: grid; gap: .2rem; padding: .6rem .95rem .3rem; }
+:is(.valimex-admin, .valimex-courier) .admin-profile-details span { color: var(--admin-muted); font-size: .75rem; }
+:is(.valimex-admin, .valimex-courier) .admin-flash { margin: 0 var(--admin-gutter) .8rem; }
+:is(.valimex-admin, .valimex-courier) .admin-footer { background: transparent; color: var(--admin-muted); }
+:is(.valimex-admin, .valimex-courier) .admin-footer-inner { padding: .75rem var(--admin-gutter) 1.3rem; font-size: .76rem; }
 .valimex-admin .admin-page-heading,
 .valimex-admin .admin-heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
 .valimex-admin .admin-page-heading { justify-content: space-between; }
 
 @media (min-width: 1200px) {
-    :is(.valimex-admin, .valimex-seller) :is(.admin-drawer-toggle, .seller-drawer-toggle) { display: none; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-fixed .layout-container > .layout-page { padding-inline-start: var(--admin-menu-width); }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu:is(.admin-menu, .seller-menu) { width: var(--admin-rail-width); }
-    :is(.valimex-admin, .valimex-seller).layout-menu-fixed.layout-menu-collapsed .layout-container > .layout-page { padding-inline-start: var(--admin-rail-width); }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu :is(.admin-menu-brand, .seller-menu-brand) { flex-direction: column; justify-content: center; min-height: 0; width: 100%; padding: .5rem 0; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu .app-brand-link { display: grid; place-items: center; width: 44px; height: 44px; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed :is(.admin-wordmark, .seller-wordmark) { display: none; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed :is(.admin-brand-symbol, .seller-wordmark-symbol) {
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-drawer-toggle, .seller-drawer-toggle) { display: none; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-fixed .layout-container > .layout-page { padding-inline-start: var(--admin-menu-width); }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu:is(.admin-menu, .seller-menu) { width: var(--admin-rail-width); }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-fixed.layout-menu-collapsed .layout-container > .layout-page { padding-inline-start: var(--admin-rail-width); }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu :is(.admin-menu-brand, .seller-menu-brand) { flex-direction: column; justify-content: center; min-height: 0; width: 100%; padding: .5rem 0; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu .app-brand-link { display: grid; place-items: center; width: 44px; height: 44px; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed :is(.admin-wordmark, .seller-wordmark) { display: none; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed :is(.admin-brand-symbol, .seller-wordmark-symbol) {
         display: block;
         width: 44px;
         height: 33px;
         background: var(--admin-brand-image) -20px -93px / 226px auto no-repeat;
         clip-path: polygon(0 16%, 22% 16%, 43% 58%, 73% 0, 100% 0, 49% 100%, 37% 100%);
     }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu .menu-inner { gap: .3rem; padding: .55rem 0 .75rem; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu .menu-inner > .menu-item { width: 100%; flex: 0 0 auto; margin: 0; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu .menu-inner > .menu-item > .menu-link { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto; padding: 0; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu .menu-icon { width: auto; line-height: 1; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu :is(.admin-menu-current, .seller-menu-current) > .menu-toggle { border-radius: .8rem; }
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu :is(.menu-header, .menu-link > span, :is(.admin-menu-chevron, .seller-menu-chevron), .menu-sub),
-    :is(.valimex-admin, .valimex-seller).layout-menu-collapsed #layout-menu .menu-toggle::after { display: none !important; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu .menu-inner { gap: .3rem; padding: .55rem 0 .75rem; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu .menu-inner > .menu-item { width: 100%; flex: 0 0 auto; margin: 0; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu .menu-inner > .menu-item > .menu-link { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto; padding: 0; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu .menu-icon { width: auto; line-height: 1; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu :is(.admin-menu-current, .seller-menu-current) > .menu-toggle { border-radius: .8rem; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu :is(.menu-header, .menu-link > span, :is(.admin-menu-chevron, .seller-menu-chevron), .menu-sub),
+    :is(.valimex-admin, .valimex-seller, .valimex-courier).layout-menu-collapsed #layout-menu .menu-toggle::after { display: none !important; }
 }
 @media (max-width: 1199.98px) {
-    :is(.valimex-admin, .valimex-seller) .layout-page > :is(.admin-navbar, .seller-navbar) { padding-inline: var(--admin-gutter); }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) { flex: 1; }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-search, .seller-global-search) { order: 1; flex: 1 0 100%; }
-    :is(.valimex-admin, .valimex-seller) #layout-menu:is(.admin-menu, .seller-menu) { max-width: calc(100vw - 2.5rem); }
-    :is(.valimex-admin, .valimex-seller) #layout-menu:is(.admin-menu, .seller-menu) .menu-inner > .menu-item.active::before { display: none !important; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) .layout-page > :is(.admin-navbar, .seller-navbar) { padding-inline: var(--admin-gutter); }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) { flex: 1; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-search, .seller-global-search) { order: 1; flex: 1 0 100%; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu:is(.admin-menu, .seller-menu) { max-width: calc(100vw - 2.5rem); }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) #layout-menu:is(.admin-menu, .seller-menu) .menu-inner > .menu-item.active::before { display: none !important; }
 }
 @media (max-width: 580px) {
-    :is(.valimex-admin, .valimex-seller) .layout-page > :is(.admin-navbar, .seller-navbar) { padding-inline: .55rem; border-radius: 0 0 1rem 1rem; }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-navbar-row, .seller-navbar-row) { gap: .4rem; }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-navbar-actions, .seller-navbar-actions) { gap: .25rem; }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) { padding-inline: .55rem; font-size: .83rem; }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-breadcrumb, .seller-breadcrumbs) :is(a, span, i) { display: none; }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-profile-name, .seller-account-text), :is(.valimex-admin, .valimex-seller) :is(.admin-profile, .seller-account-toggle) > .ti { display: none; }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-profile, .seller-account-toggle) { justify-content: center; min-width: 44px; }
-    :is(.valimex-admin, .valimex-seller) :is(.admin-profile-avatar, .seller-avatar) { width: 36px; height: 36px; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) .layout-page > :is(.admin-navbar, .seller-navbar) { padding-inline: .55rem; border-radius: 0 0 1rem 1rem; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-navbar-row, .seller-navbar-row) { gap: .4rem; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-navbar-actions, .seller-navbar-actions) { gap: .25rem; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) { padding-inline: .55rem; font-size: .83rem; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-breadcrumb, .seller-breadcrumbs) :is(a, span, i) { display: none; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile-name, .seller-account-text), :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile, .seller-account-toggle) > .ti { display: none; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile, .seller-account-toggle) { justify-content: center; min-width: 44px; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.admin-profile-avatar, .seller-avatar) { width: 36px; height: 36px; }
 }
 
 /* Shared workspace components, including the existing Bootstrap and Select2 views. */
-:is(.valimex-admin, .valimex-seller) :is(h1,h2,h3,h4,h5,h6,.card-title,.text-heading) { color: var(--admin-ink); font-family: inherit; }
-:is(.valimex-admin, .valimex-seller) .card-title { font-weight: 700; letter-spacing: -.015em; }
-:is(.valimex-admin, .valimex-seller) :is(.text-muted,.text-secondary,.form-text,.form-label,.form-check-label) { color: var(--admin-muted) !important; }
-:is(.valimex-admin, .valimex-seller) a:not(.btn, .menu-link, .dropdown-item) { color: var(--admin-link); }
-:is(.valimex-admin, .valimex-seller) .text-primary { color: var(--admin-link) !important; }
-:is(.valimex-admin, .valimex-seller) .text-success { color: var(--admin-green) !important; }
-:is(.valimex-admin, .valimex-seller) .text-danger { color: var(--admin-red) !important; }
-:is(.valimex-admin, .valimex-seller) .text-warning { color: var(--admin-amber) !important; }
-:is(.valimex-admin, .valimex-seller) :is(.card,.modal-content,.offcanvas,.dropdown-menu,.list-group-item,.swal2-popup,.popover,.flatpickr-calendar,.select2-dropdown) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(h1,h2,h3,h4,h5,h6,.card-title,.text-heading) { color: var(--admin-ink); font-family: inherit; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .card-title { font-weight: 700; letter-spacing: -.015em; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.text-muted,.text-secondary,.form-text,.form-label,.form-check-label) { color: var(--admin-muted) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) a:not(.btn, .menu-link, .dropdown-item) { color: var(--admin-link); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .text-primary { color: var(--admin-link) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .text-success { color: var(--admin-green) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .text-danger { color: var(--admin-red) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .text-warning { color: var(--admin-amber) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.card,.modal-content,.offcanvas,.dropdown-menu,.list-group-item,.swal2-popup,.popover,.flatpickr-calendar,.select2-dropdown) {
     color: var(--admin-ink);
     background-color: var(--admin-panel);
     border-color: var(--admin-line);
 }
-:is(.valimex-admin, .valimex-seller) .card { border: 1px solid var(--admin-line); border-radius: var(--admin-radius); box-shadow: var(--admin-shadow); min-inline-size: 0; }
-:is(.valimex-admin, .valimex-seller) .card > .card-header { gap: .65rem; }
-:is(.valimex-admin, .valimex-seller) :is(.card-header,.card-footer,.modal-header,.modal-footer,.dropdown-divider,.list-group-item) { border-color: var(--admin-line); }
-:is(.valimex-admin, .valimex-seller) :is(.card-header,.card-footer) { background-color: transparent; }
-:is(.valimex-admin, .valimex-seller) :is(.dropdown-menu,.offcanvas,.modal-content,.popover,.swal2-popup) { border-radius: .85rem; box-shadow: var(--admin-shadow); }
-:is(.valimex-admin, .valimex-seller) .dropdown-menu { max-inline-size: calc(100vw - 1.5rem); }
-:is(.valimex-admin, .valimex-seller) .dropdown-item { border-radius: .4rem; }
-:is(.valimex-admin, .valimex-seller) .modal-dialog { max-inline-size: min(var(--bs-modal-width), calc(100% - var(--bs-modal-margin) * 2)); }
-:is(.valimex-admin, .valimex-seller) .modal-footer { gap: .35rem; }
-:is(.valimex-admin, .valimex-seller) .modal-footer > * { margin: 0; }
-:is(.valimex-admin, .valimex-seller) .modal-body { min-inline-size: 0; }
-:is(.valimex-admin, .valimex-seller) :is(.dropdown-item,.flatpickr-day,.flatpickr-weekday,.select2-results__option,.swal2-title,.swal2-html-container) { color: var(--admin-ink); }
-:is(.valimex-admin, .valimex-seller) :is(.dropdown-item:hover,.dropdown-item:focus,.list-group-item-action:hover) { background: var(--admin-tint); color: var(--admin-link); }
-:is(.valimex-admin, .valimex-seller) :is(.bg-white,.bg-body) { background-color: var(--admin-panel) !important; }
-:is(.valimex-admin, .valimex-seller) :is(.bg-light,.table-light,.list-group-item-secondary) { background-color: var(--admin-tint) !important; color: var(--admin-ink) !important; }
-:is(.valimex-admin, .valimex-seller) :is(.form-control,.form-select,.input-group-text,.select2-container--default .select2-selection--single,.select2-container--default .select2-selection--multiple,.bootstrap-select > .dropdown-toggle) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .card { border: 1px solid var(--admin-line); border-radius: var(--admin-radius); box-shadow: var(--admin-shadow); min-inline-size: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .card > .card-header { gap: .65rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.card-header,.card-footer,.modal-header,.modal-footer,.dropdown-divider,.list-group-item) { border-color: var(--admin-line); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.card-header,.card-footer) { background-color: transparent; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.dropdown-menu,.offcanvas,.modal-content,.popover,.swal2-popup) { border-radius: .85rem; box-shadow: var(--admin-shadow); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .dropdown-menu { max-inline-size: calc(100vw - 1.5rem); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .dropdown-item { border-radius: .4rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .modal-dialog { max-inline-size: min(var(--bs-modal-width), calc(100% - var(--bs-modal-margin) * 2)); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .modal-footer { gap: .35rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .modal-footer > * { margin: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .modal-body { min-inline-size: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.dropdown-item,.flatpickr-day,.flatpickr-weekday,.select2-results__option,.swal2-title,.swal2-html-container) { color: var(--admin-ink); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.dropdown-item:hover,.dropdown-item:focus,.list-group-item-action:hover) { background: var(--admin-tint); color: var(--admin-link); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.bg-white,.bg-body) { background-color: var(--admin-panel) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.bg-light,.table-light,.list-group-item-secondary) { background-color: var(--admin-tint) !important; color: var(--admin-ink) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.form-control,.form-select,.input-group-text,.select2-container--default .select2-selection--single,.select2-container--default .select2-selection--multiple,.bootstrap-select > .dropdown-toggle) {
     background-color: var(--admin-field);
     border-color: var(--admin-input);
     color: var(--admin-ink);
 }
-:is(.valimex-admin, .valimex-seller) :is(.form-control, .form-select, .input-group-text, .bootstrap-select > .dropdown-toggle) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.form-control, .form-select, .input-group-text, .bootstrap-select > .dropdown-toggle) {
     min-inline-size: 0;
     border-radius: .55rem;
 }
-:is(.valimex-admin, .valimex-seller) :is(input.form-control, select.form-select):not(.form-control-sm, .form-select-sm) { min-height: var(--admin-control-height); }
-:is(.valimex-admin, .valimex-seller) fieldset { min-inline-size: 0; }
-:is(.valimex-admin, .valimex-seller) label.form-label { font-weight: 600; }
-:is(.valimex-admin, .valimex-seller) .select2-container { max-inline-size: 100%; }
-:is(.valimex-admin, .valimex-seller) .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--admin-ink); }
-:is(.valimex-admin, .valimex-seller) .select2-container--default .select2-selection__placeholder { color: var(--admin-muted); }
-:is(.valimex-admin, .valimex-seller) .select2-container--default .select2-results__option--highlighted[aria-selected] {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(input.form-control, select.form-select):not(.form-control-sm, .form-select-sm) { min-height: var(--admin-control-height); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) fieldset { min-inline-size: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) label.form-label { font-weight: 600; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .select2-container { max-inline-size: 100%; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--admin-ink); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .select2-container--default .select2-selection__placeholder { color: var(--admin-muted); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .select2-container--default .select2-results__option--highlighted[aria-selected] {
     color: var(--admin-ink);
     background: var(--admin-accent-soft);
 }
-:is(.valimex-admin, .valimex-seller) .select2-container--default .select2-search__field {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .select2-container--default .select2-search__field {
     color: var(--admin-ink);
     background-color: var(--admin-field);
     border-color: var(--admin-input);
 }
-:is(.valimex-admin, .valimex-seller) :is(.form-control,.form-select)::placeholder { color: var(--admin-muted); opacity: 1; }
-:is(.valimex-admin, .valimex-seller) :is(.form-control,.form-select,.form-check-input):focus { border-color: var(--admin-focus); box-shadow: 0 0 0 .18rem color-mix(in srgb, var(--admin-focus) 24%, transparent); }
-:is(.valimex-admin, .valimex-seller) .form-check-input:checked { background-color: var(--admin-accent); border-color: var(--admin-accent); }
-:is(.valimex-admin, .valimex-seller) .btn { border-radius: .55rem; }
-:is(.valimex-admin, .valimex-seller) .btn-primary { color: white; background: var(--admin-accent-gradient); border-color: transparent; box-shadow: none !important; }
-:is(.valimex-admin, .valimex-seller) .btn-primary:is(:hover,:focus,:active) { color: white; background: var(--admin-accent-hover); border-color: transparent; }
-:is(.valimex-admin, .valimex-seller) .btn-outline-primary { color: var(--admin-link); border-color: var(--admin-input); background: var(--admin-field); }
-:is(.valimex-admin, .valimex-seller) .btn-outline-primary:is(:hover,:focus,:active) { background: var(--admin-accent-soft); color: var(--admin-link); border-color: var(--admin-focus); }
-:is(.valimex-admin, .valimex-seller) :is(.bg-label-primary,.btn-label-primary,.alert-primary) { color: var(--admin-link) !important; background: var(--admin-accent-soft) !important; }
-:is(.valimex-admin, .valimex-seller) :is(.bg-label-info,.alert-info,.badge.bg-info,.btn-label-info) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.form-control,.form-select)::placeholder { color: var(--admin-muted); opacity: 1; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.form-control,.form-select,.form-check-input):focus { border-color: var(--admin-focus); box-shadow: 0 0 0 .18rem color-mix(in srgb, var(--admin-focus) 24%, transparent); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .form-check-input:checked { background-color: var(--admin-accent); border-color: var(--admin-accent); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .btn { border-radius: .55rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .btn-primary { color: white; background: var(--admin-accent-gradient); border-color: transparent; box-shadow: none !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .btn-primary:is(:hover,:focus,:active) { color: white; background: var(--admin-accent-hover); border-color: transparent; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .btn-outline-primary { color: var(--admin-link); border-color: var(--admin-input); background: var(--admin-field); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .btn-outline-primary:is(:hover,:focus,:active) { background: var(--admin-accent-soft); color: var(--admin-link); border-color: var(--admin-focus); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.bg-label-primary,.btn-label-primary,.alert-primary) { color: var(--admin-link) !important; background: var(--admin-accent-soft) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.bg-label-info,.alert-info,.badge.bg-info,.btn-label-info) {
     color: var(--parcel-blue-foreground) !important;
     background: var(--parcel-blue-background) !important;
 }
-:is(.valimex-admin, .valimex-seller) :is(.bg-label-success,.alert-success,.badge.bg-success,.btn-label-success) { color: var(--admin-green) !important; background: var(--admin-green-bg) !important; }
-:is(.valimex-admin, .valimex-seller) :is(.bg-label-danger,.alert-danger,.badge.bg-danger,.btn-label-danger) { color: var(--admin-red) !important; background: var(--admin-red-bg) !important; }
-:is(.valimex-admin, .valimex-seller) :is(.bg-label-warning,.alert-warning,.badge.bg-warning,.btn-label-warning) { color: var(--admin-amber) !important; background: var(--admin-amber-bg) !important; }
-:is(.valimex-admin, .valimex-seller) :is(.bg-label-secondary,.alert-secondary,.badge.bg-secondary) { color: var(--admin-muted) !important; background: var(--admin-tint) !important; }
-:is(.valimex-admin, .valimex-seller) .badge { font-weight: 650; border-radius: .5rem; }
-:is(.valimex-admin, .valimex-seller) .alert { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: .7rem; }
-:is(.valimex-admin, .valimex-seller) :is(.invalid-feedback, .directory-field-error, .is-invalid ~ .form-text) { color: var(--admin-red); }
-:is(.valimex-admin, .valimex-seller) .valid-feedback { color: var(--admin-green); }
-:is(.valimex-admin, .valimex-seller) .nav-tabs { border-color: var(--admin-line); }
-:is(.valimex-admin, .valimex-seller) .nav-tabs .nav-link.active { color: var(--admin-link); background: var(--admin-tint); }
-:is(.valimex-admin, .valimex-seller) .nav-pills .nav-link.active { background: var(--admin-accent); color: white; }
-:is(.valimex-admin, .valimex-seller) .pagination { flex-wrap: wrap; gap: .2rem; }
-:is(.valimex-admin, .valimex-seller) .page-link {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.bg-label-success,.alert-success,.badge.bg-success,.btn-label-success) { color: var(--admin-green) !important; background: var(--admin-green-bg) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.bg-label-danger,.alert-danger,.badge.bg-danger,.btn-label-danger) { color: var(--admin-red) !important; background: var(--admin-red-bg) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.bg-label-warning,.alert-warning,.badge.bg-warning,.btn-label-warning) { color: var(--admin-amber) !important; background: var(--admin-amber-bg) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.bg-label-secondary,.alert-secondary,.badge.bg-secondary) { color: var(--admin-muted) !important; background: var(--admin-tint) !important; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .badge { font-weight: 650; border-radius: .5rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .alert { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: .7rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.invalid-feedback, .directory-field-error, .is-invalid ~ .form-text) { color: var(--admin-red); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .valid-feedback { color: var(--admin-green); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .nav-tabs { border-color: var(--admin-line); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .nav-tabs .nav-link.active { color: var(--admin-link); background: var(--admin-tint); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .nav-pills .nav-link.active { background: var(--admin-accent); color: white; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .pagination { flex-wrap: wrap; gap: .2rem; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .page-link {
     min-width: 2rem;
     min-height: 2rem;
     color: var(--admin-link);
@@ -493,19 +493,19 @@
     border-color: var(--admin-line);
     border-radius: .55rem;
 }
-:is(.valimex-admin, .valimex-seller) :is(.page-item.active .page-link, .page-link[aria-current="page"]) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.page-item.active .page-link, .page-link[aria-current="page"]) {
     color: var(--admin-link) !important;
     background: var(--admin-accent-soft) !important;
     border-color: var(--admin-input) !important;
     box-shadow: none !important;
 }
-:is(.valimex-admin, .valimex-seller) .page-item.disabled .page-link { color: var(--admin-muted); background: var(--admin-tint); opacity: .7; }
-:is(.valimex-admin, .valimex-seller).light-style :is(.page-item.active .page-link, .page-link[aria-current="page"]) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .page-item.disabled .page-link { color: var(--admin-muted); background: var(--admin-tint); opacity: .7; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier).light-style :is(.page-item.active .page-link, .page-link[aria-current="page"]) {
     color: #fff !important;
     background: var(--admin-accent-gradient) !important;
     border-color: transparent !important;
 }
-:is(.valimex-admin, .valimex-seller) .table {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .table {
     --bs-table-bg: transparent;
     --bs-table-color: var(--admin-ink);
     --bs-table-border-color: var(--admin-line);
@@ -514,7 +514,7 @@
     --bs-table-hover-color: var(--admin-ink);
     --bs-table-hover-bg: var(--admin-tint);
 }
-:is(.valimex-admin, .valimex-seller) .table thead th {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .table thead th {
     background: var(--admin-table-head);
     color: var(--admin-ink);
     font-size: .76rem;
@@ -522,28 +522,28 @@
     letter-spacing: 0;
     text-transform: none;
 }
-:is(.valimex-admin, .valimex-seller) .table > :is(thead, tbody) > tr > :is(th, td) { border-color: var(--admin-line); }
-:is(.valimex-admin, .valimex-seller) .table > tbody > tr > * { color: var(--admin-ink); box-shadow: none; }
-:is(.valimex-admin, .valimex-seller) .table > tbody > tr:nth-child(even):not([class*="table-"]) > :not([class*="table-"]) { background: var(--admin-stripe); }
-:is(.valimex-admin, .valimex-seller) .table > tbody > tr:hover > :not([class*="table-"]) { background-color: var(--admin-tint); }
-:is(.valimex-admin, .valimex-seller) :is(.table-responsive,:is(.admin-table-scroll, .seller-table-scroll),.dataTables_scrollBody,.dt-scroll-body) {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .table > :is(thead, tbody) > tr > :is(th, td) { border-color: var(--admin-line); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .table > tbody > tr > * { color: var(--admin-ink); box-shadow: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .table > tbody > tr:nth-child(even):not([class*="table-"]) > :not([class*="table-"]) { background: var(--admin-stripe); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .table > tbody > tr:hover > :not([class*="table-"]) { background-color: var(--admin-tint); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.table-responsive,:is(.admin-table-scroll, .seller-table-scroll),.dataTables_scrollBody,.dt-scroll-body) {
     min-width: 0;
     max-width: 100%;
     overflow-x: auto;
     scrollbar-color: var(--admin-input) transparent;
 }
-:is(.valimex-admin, .valimex-seller) :is(.table-responsive,:is(.admin-table-scroll, .seller-table-scroll),.dataTables_scrollBody,.dt-scroll-body):focus-visible { outline-offset: -2px; }
-:is(.valimex-admin, .valimex-seller) :is(.card-datatable,:is(.admin-table-scroll, .seller-table-scroll)) table { margin-bottom: 0; }
-:is(.valimex-admin, .valimex-seller) :is(.dataTables_wrapper,.dt-container,.modal-dialog,.row > *) { min-width: 0; }
-:is(.valimex-admin, .valimex-seller) :is(.dataTables_wrapper,.dt-container) :is(.dataTables_empty,.dt-empty,.dataTables_info,.dt-info) { color: var(--admin-muted); }
-:is(.valimex-admin, .valimex-seller) :is(.dataTables_processing,.dt-processing,.dataTables_empty,.dt-empty) { background: var(--admin-panel); }
-:is(.valimex-admin, .valimex-seller) :is(.dataTables_processing,.dt-processing) { color: var(--admin-ink); border-radius: .65rem; box-shadow: var(--admin-shadow); }
-:is(.valimex-admin, .valimex-seller) .directory-grant-group { background: var(--admin-panel-cool); }
-:is(.valimex-admin, .valimex-seller) .detail-label { color: var(--admin-muted); }
-:is(.valimex-admin, .valimex-seller) .detail-value { color: var(--admin-ink); }
-:is(.valimex-admin, .valimex-seller) :is(.timeline-img,.product-img) { max-inline-size: min(100%, 250px); border-color: var(--admin-line); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.table-responsive,:is(.admin-table-scroll, .seller-table-scroll),.dataTables_scrollBody,.dt-scroll-body):focus-visible { outline-offset: -2px; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.card-datatable,:is(.admin-table-scroll, .seller-table-scroll)) table { margin-bottom: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.dataTables_wrapper,.dt-container,.modal-dialog,.row > *) { min-width: 0; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.dataTables_wrapper,.dt-container) :is(.dataTables_empty,.dt-empty,.dataTables_info,.dt-info) { color: var(--admin-muted); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.dataTables_processing,.dt-processing,.dataTables_empty,.dt-empty) { background: var(--admin-panel); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.dataTables_processing,.dt-processing) { color: var(--admin-ink); border-radius: .65rem; box-shadow: var(--admin-shadow); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .directory-grant-group { background: var(--admin-panel-cool); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .detail-label { color: var(--admin-muted); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .detail-value { color: var(--admin-ink); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.timeline-img,.product-img) { max-inline-size: min(100%, 250px); border-color: var(--admin-line); }
 .valimex-admin .admin-import-seller { display: grid; gap: .2rem; max-width: 28rem; margin-bottom: .9rem; }
-:is(.valimex-admin, .valimex-seller) .dropzone-style .dz-message {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .dropzone-style .dz-message {
     display: grid;
     justify-items: center;
     gap: .6rem;
@@ -557,21 +557,21 @@
     font-size: .94rem;
     cursor: pointer;
 }
-:is(.valimex-admin, .valimex-seller) .dropzone-style .dz-message::before { display: none; }
-:is(.valimex-admin, .valimex-seller) .dropzone-style .dz-message > .ti { font-size: 1.6rem; color: var(--admin-link); }
-:is(.valimex-admin, .valimex-seller) .dropzone-style .dz-message p { margin: 0; overflow-wrap: anywhere; }
-:is(.valimex-admin, .valimex-seller) .dropzone-style .dz-message:is(:hover, .dragover) { background: var(--admin-tint); border-color: var(--admin-focus); }
-:is(.valimex-admin, .valimex-seller) .dropzone-style .dz-message.uploaded { background: var(--admin-green-bg); border-color: var(--admin-green); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .dropzone-style .dz-message::before { display: none; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .dropzone-style .dz-message > .ti { font-size: 1.6rem; color: var(--admin-link); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .dropzone-style .dz-message p { margin: 0; overflow-wrap: anywhere; }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .dropzone-style .dz-message:is(:hover, .dragover) { background: var(--admin-tint); border-color: var(--admin-focus); }
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .dropzone-style .dz-message.uploaded { background: var(--admin-green-bg); border-color: var(--admin-green); }
 .valimex-admin .admin-import-filename { font-weight: 650; color: var(--admin-green); }
 .valimex-admin .admin-import-filename:empty { display: none; }
-:is(.valimex-admin, .valimex-seller) .account-directory .directory-filters {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .account-directory .directory-filters {
     padding: .85rem;
     background: var(--admin-panel-cool);
     border: 1px solid var(--admin-line);
     border-radius: .75rem;
 }
-:is(.valimex-admin, .valimex-seller) .account-directory .directory-shortcuts { gap: .65rem; }
-.valimex-admin #change__statu.parcel-picker {
+:is(.valimex-admin, .valimex-seller, .valimex-courier) .account-directory .directory-shortcuts { gap: .65rem; }
+:is(.valimex-admin, .valimex-courier) #change__statu.parcel-picker {
     --picker-bg: var(--admin-bg);
     --picker-panel: var(--admin-panel);
     --picker-tint: var(--admin-tint);
@@ -587,16 +587,16 @@
     --picker-error: var(--admin-red);
     --picker-error-bg: var(--admin-red-bg);
 }
-.valimex-admin #change__statu .modal-content { box-shadow: 0 14px 35px #25223a26; }
+:is(.valimex-admin, .valimex-courier) #change__statu .modal-content { box-shadow: 0 14px 35px #25223a26; }
 @media (max-width: 575px) {
-    :is(.valimex-admin, .valimex-seller) { --admin-control-height: 44px; }
-    :is(.valimex-admin, .valimex-seller) .card > .card-header { flex-wrap: wrap; }
-    :is(.valimex-admin, .valimex-seller) :is(.card-header,.card-body,.card-footer):not(.p-0) { --bs-card-spacer-x: .85rem; --bs-card-cap-padding-x: .85rem; }
-    :is(.valimex-admin, .valimex-seller) .modal-footer :is(.btn, .page-link) { min-height: 40px; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) { --admin-control-height: 44px; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) .card > .card-header { flex-wrap: wrap; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) :is(.card-header,.card-body,.card-footer):not(.p-0) { --bs-card-spacer-x: .85rem; --bs-card-cap-padding-x: .85rem; }
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) .modal-footer :is(.btn, .page-link) { min-height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    :is(.valimex-admin, .valimex-seller) *, :is(.valimex-admin, .valimex-seller) *::before, :is(.valimex-admin, .valimex-seller) *::after {
+    :is(.valimex-admin, .valimex-seller, .valimex-courier) *, :is(.valimex-admin, .valimex-seller, .valimex-courier) *::before, :is(.valimex-admin, .valimex-seller, .valimex-courier) *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;

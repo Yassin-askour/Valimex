@@ -2,13 +2,13 @@
 $workspacePortal = valimexAccessPortal($workspaceRole);
 $workspaceDir = dirname(__DIR__) . '/' . $workspacePortal . '/includes/';
 $workspaceTheme = match ($workspaceRole) {
-    'admin' => 'valimex-admin', 'seller' => 'valimex-seller', 'courier' => 'account-courier',
+    'admin' => 'valimex-admin', 'seller' => 'valimex-seller', 'courier' => 'valimex-courier',
 };
 ob_start();
 ?>
 <!doctype html>
 <html lang="fr" dir="ltr" class="<?= $workspaceTheme ?> light-style layout-compact layout-menu-fixed"
-    data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+    data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-<?= $workspaceRole === 'courier' ? 'courier' : 'starter' ?>" data-style="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,10 +20,8 @@ ob_start();
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css">
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
-    <?php if ($workspaceRole === 'courier'): ?>
-        <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-account.css">
-    <?php else: require $workspaceDir . 'Workspace_Head.php'; endif; ?>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js<?= $workspaceRole === 'courier' ? '?v=2' : '' ?>"></script>
+    <?php require $workspaceDir . 'Workspace_Head.php'; ?>
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/valimex-users.css">
     <?php if (isset($workspaceStylesheet)): ?><link rel="stylesheet" href="<?= Cdn_URL_ . $workspaceStylesheet ?>"><?php endif; ?>
     <?php if (isset($workspaceScript)): ?><script defer src="<?= Cdn_URL_ . $workspaceScript ?>"></script><?php endif; ?>
@@ -34,7 +32,7 @@ ob_start();
         <?php require $workspaceDir . 'Menu.php'; ?>
         <div class="layout-page">
             <?php require $workspaceDir . 'Navbar.php'; ?>
-            <main class="container-fluid account-directory" id="<?= $workspaceRole === 'seller' ? 'seller-main' : 'admin-content' ?>">
+            <main class="container-fluid account-directory" id="<?= match ($workspaceRole) { 'seller' => 'seller-main', 'courier' => 'livreur-content', default => 'admin-content' } ?>">
                 <?php if ($workspaceRole !== 'seller'): ?><h1><?= parcelText($workspaceTitle) ?></h1><?php endif; ?>
                 <?php require $workspaceView; ?>
             </main>

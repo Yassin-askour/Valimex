@@ -11,11 +11,11 @@
     $tous_livreurs = $stmt_livreurs->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!doctype html>
-<html lang="fr" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title><?= $CompanyName ?? 'LogiTrack Pro' ?> | Liste Bon Distribution</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bons de distribution — VALIMEX</title>
     <meta name="description" content="" />
     
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
@@ -39,7 +39,8 @@
 
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 <body>
     <div class="layout-wrapper layout-content-navbar">

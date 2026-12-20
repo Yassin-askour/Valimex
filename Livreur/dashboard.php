@@ -29,12 +29,12 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!doctype html>
-<html lang="en" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>Vitliv | dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tableau de bord livreur — VALIMEX</title>
     <?php if (!empty($Colis)) : ?>
         <script src="https://unpkg.com/html5-qrcode/html5-qrcode.min.js"></script>
     <?php endif; ?>
@@ -45,6 +45,8 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&ampdisplay=swap" rel="stylesheet" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/fontawesome.css" />
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css">
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
@@ -54,7 +56,7 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-datepicker/bootstrap-datepicker.css" />
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
     <style>
         .modalS {
             display: none;
@@ -95,10 +97,6 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
             width: 100%;
         }
 
-        .col-sm-12 {
-            overflow: auto;
-        }
-
         /* ======== BADGE NOUVEAU ANIMATION ======== */
         @keyframes pulse-green {
             0% {
@@ -125,6 +123,7 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
     </style>
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/parcel-status-picker.css">
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>
@@ -134,7 +133,27 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="layout-page">
                 <?php include 'includes/Navbar.php'; ?>
                 <div class="content-wrapper">
-                    <div class="flex-grow-1 container-p-y container-fluid">
+                    <div class="flex-grow-1 container-p-y container-fluid courier-dashboard">
+                        <header class="courier-page-heading">
+                            <span class="courier-heading-icon" aria-hidden="true"><i class="ti ti-dashboard"></i></span>
+                            <h1>Tableau de bord</h1>
+                        </header>
+                        <section class="courier-metrics" aria-label="Statistiques des colis">
+                            <?php foreach ([
+                                ['total-colis-count', 'Colis affectés', 'ti-packages', 'indigo'],
+                                ['total-livre-count', 'Colis livrés', 'ti-circle-check', 'green'],
+                                ['total-annule-count', 'Retours de livraison', 'ti-arrow-back-up', 'red'],
+                                ['Aujourdhui-Revenu-count', 'Revenu des livraisons', 'ti-wallet', 'indigo'],
+                                ['All-total-Colis-count', 'Colis sur les bons', 'ti-box', 'indigo'],
+                                ['All-total-Colis-Livre-count', 'Livrés sur les bons', 'ti-circle-check', 'green'],
+                                ['All-total-Colis-annule-count', 'Retours sur les bons', 'ti-arrow-back-up', 'red'],
+                            ] as [$metricClass, $metricLabel, $metricIcon, $metricTone]): ?>
+                                <article class="card courier-metric">
+                                    <span class="courier-metric-icon courier-tone-<?= $metricTone ?>" aria-hidden="true"><i class="ti <?= $metricIcon ?>"></i></span>
+                                    <div><span><?= $metricLabel ?></span><strong class="<?= $metricClass ?>" aria-busy="true" aria-label="Chargement">—</strong></div>
+                                </article>
+                            <?php endforeach; ?>
+                        </section>
                         <div class="app-ecommerce">
                             <?php if (!empty($Colis)) : ?>
                                 <div class="row">
@@ -142,23 +161,21 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                         <div class="card mb-6">
                                             <div class="card-header d-flex justify-content-between">
                                                 <div>
-                                                    <h5 class="card-title mb-0">Liste des Colis En Cours</h5>
+                                                    <h2 class="card-title h5 mb-0">Colis en cours <span class="badge bg-label-primary ms-1"><?= count($Colis) ?></span></h2>
                                                 </div>
                                                 <div class="dropdown">
-                                                    <button type="button" id="openScannerBtn" class="btn px-0">
-                                                        <i class="ti ti-scan" style="color: #f3571a;font-size: 25px;"></i>
-                                                    </button>
+                                                    <button type="button" id="openScannerBtn" class="btn btn-outline-primary"><i class="ti ti-scan me-1" aria-hidden="true"></i>Scanner</button>
                                                 </div>
                                             </div>
                                             <div class="card-body">
-                                                <table id="ListArticles" class="table table-striped" style="width:100%">
+                                                <table id="ListArticles" class="table table-striped" data-scanner-layout="cards" style="width:100%">
                                                     <thead>
                                                         <tr>
-                                                            <th>produit</th>
+                                                            <th>Produit</th>
                                                             <th>Code</th>
                                                             <th>Ville</th>
-                                                            <th>quartier</th>
-                                                            <th>statut</th>
+                                                            <th>Quartier</th>
+                                                            <th>Statut</th>
                                                             <th>Destinataire</th>
                                                             <th>Note</th>
                                                             <th>Dernière action</th>
@@ -172,8 +189,9 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                                     <div class="d-flex justify-content-start align-items-center text-nowrap">
                                                                         <div class="avatar-wrapper">
                                                                             <div class="avatar avatar-sm me-3">
-                                                                                <img src="<?= Cdn_URL_ ?>doc/Articles/<?= htmlspecialchars($Coli["photo"]) ?>"
-                                                                                    alt="<?= htmlspecialchars($Coli["title"]) ?>"
+                                                                                <img src="<?= parcelText(Cdn_URL_ . (!empty($Coli['photo']) ? 'doc/Articles/' . rawurlencode(basename($Coli['photo'])) : 'assets/img/avatars/product.png')) ?>"
+                                                                                    onerror="this.onerror=null;this.src='<?= parcelText(Cdn_URL_) ?>assets/img/avatars/product.png'"
+                                                                                    alt=""
                                                                                     class="rounded-2">
                                                                             </div>
                                                                         </div>
@@ -195,7 +213,7 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                                 <td><?= htmlspecialchars($Coli['client_ville']); ?></td>
                                                                 <td><?= htmlspecialchars($Coli['client_quartier']); ?></td>
                                                                 <td>
-                                                                    <span
+                                                                    <button type="button"
                                                                         class="badge btn" data-parcel-status="<?= parcelText($Coli['status_code']) ?>"
                                                                         data-bs-target="#change__statu"
                                                                         data-bs-toggle="modal"
@@ -205,18 +223,18 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                                         <?php if (($Coli["statut"] === "Reporté" || $Coli["statut"] === "Programmé") && !empty($Coli["date_livraison"])): ?>
                                                                             <br><?= $Coli["date_livraison"] ?>
                                                                         <?php endif; ?>
-                                                                    </span>
+                                                                    </button>
                                                                 </td>
                                                                 <td class="text-center">
                                                                     <b><?= htmlspecialchars($Coli['client_name']); ?></b><br>
                                                                     <span class="badge bg-label-primary btn dropdown-toggle hide-arrow"
-                                                                        id="dropdownMenuButtonIcon"
+                                                                        id="courier-recipient-<?= (int) $Coli['id'] ?>"
                                                                         data-bs-toggle="dropdown"
                                                                         aria-haspopup="true"
                                                                         aria-expanded="false">
                                                                         <i class="ti ti-phone pe-2"></i><?= $Coli["client_phone"] ?>
                                                                     </span>
-                                                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonIcon">
+                                                                    <ul class="dropdown-menu" aria-labelledby="courier-recipient-<?= (int) $Coli['id'] ?>">
                                                                         <li>
                                                                             <a class="dropdown-item d-flex align-items-center" href="tel:<?= $Coli["client_phone"] ?>">
                                                                                 <i class="ti ti-phone scaleX-n1-rtl"></i> Appeler Par Téléphone
@@ -283,113 +301,15 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                         </div>
                                     </div>
                                 </div>
+                            <?php else: ?>
+                                <section class="card courier-empty mb-4" aria-labelledby="courier-empty-colis">
+                                    <div class="card-body d-flex align-items-center gap-3">
+                                        <span class="courier-metric-icon courier-tone-indigo" aria-hidden="true"><i class="ti ti-package"></i></span>
+                                        <div><h2 class="h5 mb-1" id="courier-empty-colis">Colis en cours</h2><p class="mb-0 text-muted">Aucun colis en cours de livraison.</p></div>
+                                    </div>
+                                </section>
                             <?php endif; ?>
-                            <div class="row g-4">
-                                <div class="col-lg-3 col-sm-6">
-                                    <div class="card card-border-shadow-primary h-100">
-                                        <div class="card-body">
-                                            <div class="d-flex align-items-center mb-2 justify-content-between">
-                                                <div class="d-flex">
-                                                    <h4 class="mb-0 total-colis-count">0</h4>
-                                                </div>
-                                                <div class="avatar me-4">
-                                                    <span class="avatar-initial rounded bg-label-primary"><i class="ti ti-packages ti-28px"></i></span>
-                                                </div>
-                                            </div>
-                                            <p class="mb-1">Aujourd'hui Colis</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-sm-6">
-                                    <div class="card card-border-shadow-success h-100">
-                                        <div class="card-body">
-                                            <div class="d-flex align-items-center mb-2 justify-content-between">
-                                                <div class="d-flex">
-                                                    <h4 class="mb-0 total-livre-count">0</h4>
-                                                </div>
-                                                <div class="avatar me-4">
-                                                    <span class="avatar-initial rounded bg-label-success"><i class="ti ti-circle-dashed-check ti-28px"></i></span>
-                                                </div>
-                                            </div>
-                                            <p class="mb-1">Aujourd'hui Livré</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-sm-6">
-                                    <div class="card card-border-shadow-danger h-100">
-                                        <div class="card-body">
-                                            <div class="d-flex align-items-center mb-2 justify-content-between">
-                                                <div class="d-flex">
-                                                    <h4 class="mb-0 total-annule-count">0</h4>
-                                                </div>
-                                                <div class="avatar me-4">
-                                                    <span class="avatar-initial rounded bg-label-danger"><i class="ti ti-xbox-x ti-28px"></i></span>
-                                                </div>
-                                            </div>
-                                            <p class="mb-1">Aujourd'hui Retour</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-sm-6">
-                                    <div class="card card-border-shadow-warning h-100">
-                                        <div class="card-body">
-                                            <div class="d-flex align-items-center mb-2 justify-content-between">
-                                                <div class="d-flex">
-                                                    <h4 class="mb-0 Aujourdhui-Revenu-count">0</h4>
-                                                </div>
-                                                <div class="avatar me-4">
-                                                    <span class="avatar-initial rounded bg-label-warning"><i class="ti ti-cash-register ti-28px"></i></span>
-                                                </div>
-                                            </div>
-                                            <p class="mb-1">Aujourd'hui Revenu</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4 col-sm-6">
-                                    <div class="card card-border-shadow-primary h-100">
-                                        <div class="card-body">
-                                            <div class="d-flex align-items-center mb-2 justify-content-between">
-                                                <div class="d-flex">
-                                                    <h4 class="mb-0 All-total-Colis-count">0</h4>
-                                                </div>
-                                                <div class="avatar me-4">
-                                                    <span class="avatar-initial rounded bg-label-primary"><i class="ti ti-packages ti-28px"></i></span>
-                                                </div>
-                                            </div>
-                                            <p class="mb-1">Total Colis</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4 col-sm-6">
-                                    <div class="card card-border-shadow-success h-100">
-                                        <div class="card-body">
-                                            <div class="d-flex align-items-center mb-2 justify-content-between">
-                                                <div class="d-flex">
-                                                    <h4 class="mb-0 All-total-Colis-Livre-count">0</h4>
-                                                </div>
-                                                <div class="avatar me-4">
-                                                    <span class="avatar-initial rounded bg-label-success"><i class="ti ti-circle-dashed-check ti-28px"></i></span>
-                                                </div>
-                                            </div>
-                                            <p class="mb-1">Total Colis Livré</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4 col-sm-6">
-                                    <div class="card card-border-shadow-danger h-100">
-                                        <div class="card-body">
-                                            <div class="d-flex align-items-center mb-2 justify-content-between">
-                                                <div class="d-flex">
-                                                    <h4 class="mb-0 All-total-Colis-annule-count">0</h4>
-                                                </div>
-                                                <div class="avatar me-4">
-                                                    <span class="avatar-initial rounded bg-label-danger"><i class="ti ti-xbox-x ti-28px"></i></span>
-                                                </div>
-                                            </div>
-                                            <p class="mb-1">Total Colis Retour</p>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="row g-4 courier-charts">
                                 <div class="col-lg-4 col-sm-6">
                                     <div class="card h-100">
                                         <div class="card-header d-flex justify-content-between">
@@ -459,8 +379,8 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                 <h5 class="card-title mb-0">Analyse de Statuts Finaux</h5>
                                             </div>
                                             <div class="dropdown">
-                                                <button type="button" class="btn dropdown-toggle px-0" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    <i class="ti ti-calendar"></i>
+                                                <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Période du graphique">
+                                                    <i class="ti ti-calendar" aria-hidden="true"></i>
                                                 </button>
                                                 <ul class="dropdown-menu dropdown-menu-end">
                                                     <li><a href="javascript:void(0);" class="Dernieres_Mises_Jour dropdown-item d-flex align-items-center waves-effect">Les 7 derniers jours</a></li>
@@ -475,7 +395,8 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                             </div>
                                         </div>
                                         <div class="card-body p-2">
-                                            <div id="chart" style="max-height:300;"></div>
+                                            <div id="chart"></div>
+                                            <p id="courier-chart-state" class="text-muted px-3" role="status">Chargement du graphique…</p>
                                         </div>
                                     </div>
                                 </div>
@@ -487,7 +408,7 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <div class="col-12 col-lg-12">
                                         <div class="card mb-6">
                                             <div class="card-header">
-                                                <h5 class="card-tile mb-0">Rammasage En Cour</h5>
+                                                <h5 class="card-title mb-0">Ramassages en cours</h5>
                                             </div>
                                             <div class="card-body">
                                                 <table id="ListRamassages" class="table table-striped" style="width:100%">
@@ -526,13 +447,13 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                                 <td>
                                                                     <span
                                                                         class="badge bg-label-primary btn dropdown-toggle hide-arrow"
-                                                                        id="dropdownMenuButtonIcon"
+                                                                        id="courier-pickup-contact-<?= (int) $Ramassage['id'] ?>"
                                                                         data-bs-toggle="dropdown"
                                                                         aria-haspopup="true"
                                                                         aria-expanded="false">
                                                                         <i class="ti ti-phone pe-2"></i><?= $Ramassage["vendeur_phone"] ?>
                                                                     </span>
-                                                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonIcon">
+                                                                    <ul class="dropdown-menu" aria-labelledby="courier-pickup-contact-<?= (int) $Ramassage['id'] ?>">
                                                                         <li>
                                                                             <a class="dropdown-item d-flex align-items-center" href="tel:<?= $Ramassage["vendeur_phone"] ?>">
                                                                                 <i class="ti ti-phone scaleX-n1-rtl"></i> Appeler Par Téléphone
@@ -686,8 +607,7 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/apex-charts/apexcharts.js"></script>
     <?php if (!empty($Colis)) : ?>
-        <script src="<?= Cdn_URL_ ?>assets/js/ScannerCodes.js"></script>
-        <script src="<?= Cdn_URL_ ?>assets/js/Liste_Colis_Req.js"></script>
+        <script src="<?= Cdn_URL_ ?>assets/js/ScannerCodes.js?v=2"></script>
     <?php endif; ?>
     <script>
         const CDN_URL = "<?= Cdn_URL_ ?>";
@@ -710,13 +630,15 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     if (!response.error) {
                         for (const key in map) {
                             if (response[key] !== undefined) {
-                                $(map[key].selector).text(response[key] + (map[key].suffix || ""));
+                                $(map[key].selector).text(response[key] + (map[key].suffix || "")).removeAttr("aria-busy aria-label");
                             }
                         }
                     }
                 },
                 error: function() {
-                    console.log("Erreur lors du chargement des statistiques depuis " + url);
+                    Object.values(map).forEach(metric => {
+                        $(metric.selector).filter('[aria-busy]').text('Indisponible').removeAttr('aria-busy aria-label');
+                    });
                 }
             });
         }
@@ -799,9 +721,10 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
         let supportTrackerChart;
 
         function initSupportTracker() {
-            const cardColor = isDarkStyle ? config.colors_dark.cardColor : config.colors.cardColor,
-                labelColor = isDarkStyle ? config.colors_dark.textMuted : config.colors.textMuted,
-                headingColor = isDarkStyle ? config.colors_dark.headingColor : config.colors.headingColor;
+            const theme = getComputedStyle(document.documentElement);
+            const cardColor = theme.getPropertyValue('--admin-tint').trim(),
+                labelColor = theme.getPropertyValue('--admin-muted').trim(),
+                headingColor = theme.getPropertyValue('--admin-ink').trim();
 
             const supportTrackerEl = document.querySelector('#supportTracker');
             const supportTrackerOptions = {
@@ -829,14 +752,14 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 color: labelColor,
                                 fontSize: '13px',
                                 fontWeight: '400',
-                                fontFamily: 'Public Sans'
+                                fontFamily: 'Inter, Segoe UI, sans-serif'
                             },
                             value: {
                                 offsetY: 10,
                                 color: headingColor,
                                 fontSize: '38px',
                                 fontWeight: '400',
-                                fontFamily: 'Public Sans'
+                                fontFamily: 'Inter, Segoe UI, sans-serif'
                             }
                         }
                     }
@@ -844,9 +767,9 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 colors: [({
                     value
                 }) => {
-                    if (value < 50) return "#ff0000";
-                    if (value < 80) return "#f3571a";
-                    return "#1a8f8c";
+                    if (value < 50) return "#a7415d";
+                    if (value < 80) return "#a66c2e";
+                    return "#38805c";
                 }],
                 stroke: {
                     dashArray: 10
@@ -919,7 +842,7 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     show: false
                 }
             },
-            colors: ['#1a8f8c', '#f02', '#7f74f1'],
+            colors: ['#38805c', '#a7415d', '#6754ab'],
             dataLabels: {
                 enabled: false
             },
@@ -953,9 +876,12 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
         chart.render();
 
         function updateChart(days = 365) {
+            const chartState = document.getElementById('courier-chart-state');
+            chartState.textContent = 'Chargement du graphique…';
             fetch(`operations/Get/Chart_Data.php?days=${days}`)
                 .then(res => res.json())
                 .then(data => {
+                    if (!Array.isArray(data.dates)) throw new Error('Données indisponibles');
                     chart.updateOptions({
                         series: [{
                                 name: "Livré",
@@ -974,8 +900,9 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             categories: data.dates
                         }
                     });
+                    chartState.textContent = data.dates.length ? '' : 'Aucun résultat sur cette période.';
                 })
-                .catch(err => console.error("Erreur lors du chargement du graphique:", err));
+                .catch(() => { chartState.textContent = 'Le graphique n’a pas pu être chargé.'; });
         }
 
         function getDaysFromLabel(label) {

@@ -53,12 +53,12 @@ if ($is_brouillon) {
 
 ?>
 <!doctype html>
-<html lang="fr" class="light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
+<html lang="fr" class="valimex-courier light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-courier" data-style="light">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>Bon de Distribution - <?= htmlspecialchars($bon['reference']) ?></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bon de Distribution - <?= htmlspecialchars($bon['reference']) ?> — VALIMEX</title>
 
     <?php require_once __DIR__ . '/../Config/Favicon_Head.php'; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,7 +75,7 @@ if ($is_brouillon) {
 
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
+    <script src="<?= Cdn_URL_ ?>assets/js/config.js?v=2"></script>
     <script src="https://unpkg.com/html5-qrcode"></script>
 
     <style>
@@ -267,6 +267,7 @@ if ($is_brouillon) {
             transform: scale(1.2);
         }
     </style>
+    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
 </head>
 
 <body>
@@ -284,7 +285,7 @@ if ($is_brouillon) {
                                 <span class="text-muted fw-light"></span>Bon de Distribution
                             </h4>
                             <div>
-                                <a href="<?= Cdn_URL_ ?>PDF/Bons_Livraison?id=<?= $bon["id"] ?>" class="btn btn-label-secondary btn-sm" target="_blank"><i class="ti ti-file-text me-1"></i> Document</a>
+                                <a href="<?= parcelText(Livreur_URL_) ?>operations/Get/Document?document=Bons_Livraison&amp;id=<?= $bon["id"] ?>" class="btn btn-label-secondary btn-sm" target="_blank"><i class="ti ti-file-text me-1"></i> Document</a>
                             </div>
                         </div>
 
