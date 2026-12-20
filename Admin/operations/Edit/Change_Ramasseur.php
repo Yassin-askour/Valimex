@@ -1,33 +1,39 @@
 <?php
 require __DIR__ . '/../../Config/config.php';
+$adminUsesPageFlash = true;
 require __DIR__ . '/../verify.php';
-require __DIR__ . '/../../../Config/Admin_Parcel_Status.php';
+require __DIR__ . '/../../includes/Pickup_Assignment.php';
 
-$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-$courierId = filter_input(INPUT_POST, 'livreur_id', FILTER_VALIDATE_INT);
-if (!$id || !$courierId) {
-    http_response_code(400);
-    exit;
-}
+valimexRequireFormToken('admin-pickup-list');
 try {
-    $pdo->beginTransaction();
-    $stmt = $pdo->prepare("SELECT r.*, l.nom_complet AS pickup_courier
-        FROM ramassage r JOIN livreurs l ON l.id = ? AND l.statut = 'Active'
-        WHERE r.id = ? FOR UPDATE");
-    $stmt->execute([$courierId, $id]);
-    $pickup = $stmt->fetch(PDO::FETCH_ASSOC);
-    if (!$pickup) {
-        $pdo->rollBack();
-        http_response_code(409);
-        exit;
-    }
-    adminAssignPickup($pdo, $pickup, $courierId, $pickup['pickup_courier']);
-    $pdo->commit();
-    http_response_code(200);
-} catch (PDOException | DomainException $error) {
-    if ($pdo->inTransaction()) {
-        $pdo->rollBack();
-    }
-    http_response_code(409);
-}
+    $ids = adminPickupIds();
+    $expected = adminPickupExpectedCourier($ids);
+    $courierId = valimexLocationId(valimexPostText('livreur_id'));
+    if (!$courierId) throw new DomainException('Choisissez un livreur.');
 
+    $pdo->beginTransaction();
+    $selection = adminPickupSelection($pdo, $ids, $expected, true);
+    $courier = adminPickupCouriers($pdo, $courierId, true)[0] ?? null;
+    if (!$courier) throw new DomainException('Ce livreur n’est plus actif ou est introuvable.');
+    $issues = adminPickupConflicts($selection, $courier, $expected);
+    if ($issues) {
+        $pdo->rollBack();
+        adminPickupJson(['message' => 'L’affectation a été annulée. Vérifiez les bons signalés.', 'issues' => $issues], 409);
+    }
+    $history = $pdo->prepare("INSERT INTO historique (code, vendeur_id, livreur_id, statu, commentaire, action_par, date_text)
+        VALUES (?, ?, ?, 'Ramassage En Cour', ?, ?, ?)");
+    $actor = 'VALIMEX admin : ' . mb_substr((string) ($_SESSION['name'] ?? ''), 0, 230);
+    foreach ($selection as $item) {
+        $pickup = $item['pickup'];
+        adminAssignPickup($pdo, $pickup, $courierId, $courier['nom_complet']);
+        $history->execute([$pickup['ramassage_id'], $pickup['vendeur_id'], $courierId,
+            'Ramassage attribué à ' . $courier['nom_complet'], $actor, date('d/m/Y H:i')]);
+    }
+    $pdo->commit();
+    $count = count($ids);
+    $message = $count === 1 ? '1 ramassage affecté à ' : "$count ramassages affectés à ";
+    adminPickupJson(['message' => $message . $courier['nom_complet'] . '.', 'ids' => $ids]);
+} catch (Throwable $error) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    adminPickupJson(['message' => valimexSafeError($error)], $error instanceof DomainException ? 409 : 500);
+}
