@@ -8,11 +8,15 @@ function stockQuantity(mixed $value, int $minimum = 1): int
     return $number;
 }
 
-function stockMovement(PDO $pdo, int $stock, int $seller, string $action, int $quantity, ?string $from, ?string $to, ?string $ref = null): void
+function stockMovement(PDO $pdo, ?int $stock, int $seller, string $action, int $quantity, ?string $from, ?string $to,
+    ?string $ref = null, array $audit = []): void
 {
-    $pdo->prepare("INSERT INTO stock_movements (stock_id, vendeur_id, action, quantity, from_bucket, to_bucket, pickup_ref, actor_role, actor_id)
+    $pdo->prepare("INSERT INTO stock_movements (stock_id, vendeur_id, action, quantity, from_bucket, to_bucket, pickup_ref, actor_role, actor_id,
+        product_id, quantity_before, quantity_after, quantity_bucket, status_before, status_after, details)
         VALUES (?, ?, ?, ?, ?, ?, ?, IF(@vendor_view_admin_id IS NULL, COALESCE(@parcel_role, 'system'), 'admin'),
-            COALESCE(@vendor_view_admin_id, @parcel_actor_id))")->execute([$stock, $seller, $action, $quantity, $from, $to, $ref]);
+            COALESCE(@vendor_view_admin_id, @parcel_actor_id), ?, ?, ?, ?, ?, ?, ?)")
+        ->execute([$stock, $seller, $action, $quantity, $from, $to, $ref, $audit['product'] ?? null, $audit['before'] ?? null,
+            $audit['after'] ?? null, $audit['bucket'] ?? null, $audit['old_status'] ?? null, $audit['new_status'] ?? null, $audit['details'] ?? null]);
 }
 
 function stockMovementDate(): string
@@ -39,14 +43,23 @@ function stockReturnToSeller(PDO $pdo, array $deposit, int $quantity, string $re
     if ($quantity === 0) return;
     $seller = (int) $deposit['vendeur_id'];
     $stock = (int) $deposit['id'];
+    $before = 0;
     if ($deposit['product_id'] !== null) {
         $stock = (int) $deposit['parent_stock_id'];
+        $balance = $pdo->prepare('SELECT quantites_vendeur FROM stock
+            WHERE id = ? AND vendeur_id = ? AND product_id = ? AND parent_stock_id IS NULL FOR UPDATE');
+        $balance->execute([$stock, $seller, $deposit['product_id']]);
+        $before = $balance->fetchColumn();
+        if ($before === false) throw new DomainException('Le stock d’origine de la variante est indisponible.');
         $stmt = $pdo->prepare('UPDATE stock SET quantites_vendeur = quantites_vendeur + ?
             WHERE id = ? AND vendeur_id = ? AND product_id = ? AND parent_stock_id IS NULL');
         $stmt->execute([$quantity, $stock, $seller, $deposit['product_id']]);
         if ($stmt->rowCount() !== 1) throw new DomainException('Le stock d’origine de la variante est indisponible.');
     }
-    stockMovement($pdo, $stock, $seller, $action, $quantity, 'requested', 'seller', $reference);
+    stockMovement($pdo, $stock, $seller, $action, $quantity, 'requested', 'seller', $reference, [
+        'before' => (int) $before, 'after' => (int) $before + $quantity, 'bucket' => 'seller',
+        'old_status' => $deposit['statu'], 'new_status' => $action === 'not_collected' ? null : 'En Attente',
+    ]);
 }
 
 function stockChangePickup(PDO $pdo, array $pickup, string $status, ?array $quantities = null): void
@@ -80,7 +93,11 @@ function stockChangePickup(PDO $pdo, array $pickup, string $status, ?array $quan
         stockReturnToSeller($pdo, $item, $reserved - $actual, $pickup['ramassage_id'], $status === 'Annulé' ? 'cancelled' : 'not_collected');
         if ($actual) {
             stockMovement($pdo, (int) ($item['product_id'] !== null ? $item['parent_stock_id'] : $item['id']),
-                (int) $item['vendeur_id'], 'collected', $actual, 'requested', 'transfer', $pickup['ramassage_id']);
+                (int) $item['vendeur_id'], $actual < $reserved ? 'partially_collected' : 'collected',
+                $actual, 'requested', 'transfer', $pickup['ramassage_id'], [
+                    'before' => $reserved, 'after' => $actual, 'bucket' => 'pickup',
+                    'old_status' => $item['statu'], 'new_status' => 'Ramassé',
+                ]);
         }
         $update->execute([$actual ? 'Ramassé' : 'En Attente', $status === 'Annulé' ? null : $pickup['ramassage_id'],
             $status === 'Annulé' ? $reserved : $actual, $item['id']]);

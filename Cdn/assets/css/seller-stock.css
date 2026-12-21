@@ -96,10 +96,46 @@
 .seller-stock .stock-pickup-search { max-width: 24rem; }
 .seller-stock .stock-empty { padding: .75rem; margin: 0; color: var(--seller-muted); border: 1px dashed var(--seller-line); border-radius: .55rem; }
 .seller-stock .stock-history { scroll-margin-top: 6rem; }
-.seller-stock .stock-history > p { margin-block: .6rem; }
-.seller-stock .stock-history ol { list-style: none; padding: 0; margin: 0; }
-.seller-stock .stock-history li { padding: .6rem 0; border-bottom: 1px solid var(--seller-line); overflow-wrap: anywhere; }
-.seller-stock .stock-history li :is(span, small) { display: block; }
+.seller-stock .stock-reference-field { background: var(--seller-panel-tint); font-variant-numeric: tabular-nums; }
+.seller-stock .stock-history-button { inline-size: 44px; block-size: 44px; }
+.seller-stock .stock-history-button:focus-visible { outline: 2px solid var(--seller-focus); outline-offset: 2px; }
+.seller-stock .select2-container { width: 100% !important; }
+.seller-stock .select2-selection--single { min-height: var(--admin-control-height); display: flex; align-items: center; }
+.seller-stock-page .stock-history-modal .modal-title { color: var(--seller-ink); font-size: clamp(1rem, 4vw, 1.28rem); font-weight: 750; }
+.seller-stock-page .stock-history-modal .modal-title i { color: var(--seller-accent-ink); margin-inline-end: .25rem; }
+.seller-stock-page .stock-history-modal .modal-header { gap: .45rem; border-bottom: 1px solid var(--seller-line); }
+.seller-stock-page .stock-history-modal .modal-body { overscroll-behavior: contain; }
+@media (max-width: 575.98px) {
+    .seller-stock-page .stock-history-modal .modal-dialog { max-inline-size: 100%; }
+    .seller-stock-page .stock-history-modal .modal-content { border-radius: 0; }
+}
+.stock-history-content { color: var(--seller-ink); }
+.stock-history-reference { margin-block: .45rem .7rem; overflow-wrap: anywhere; }
+.stock-history-content .stock-empty { padding: .75rem; border: 1px dashed var(--seller-line); border-radius: .55rem; }
+.stock-timeline { list-style: none; padding: 0; margin: 0; }
+.stock-timeline > li {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .65rem;
+    padding: .65rem 0; border-bottom: 1px solid var(--seller-line);
+}
+.stock-timeline-icon {
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem;
+    background: var(--event-bg, var(--seller-accent-soft)); color: var(--event-fg, var(--seller-accent-ink));
+}
+.stock-timeline-icon[data-event-tone="positive"] { --event-bg: var(--admin-green-bg); --event-fg: var(--admin-green); }
+.stock-timeline-icon[data-event-tone="pending"] { --event-bg: var(--admin-amber-bg); --event-fg: var(--admin-amber); }
+.stock-timeline-icon[data-event-tone="transfer"] { --event-bg: var(--parcel-blue-background); --event-fg: var(--parcel-blue-foreground); }
+.stock-timeline-icon[data-event-tone="problem"] { --event-bg: var(--admin-red-bg); --event-fg: var(--seller-red); }
+.stock-event { min-width: 0; overflow-wrap: anywhere; }
+.stock-event-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
+.stock-event-amount { font-size: .74rem; padding: .18rem .35rem; border-radius: .4rem; background: var(--seller-accent-soft); }
+.stock-event-meta { display: block; color: var(--seller-muted); font-size: .78rem; }
+.stock-event-subject, .stock-event-note { margin: .28rem 0 0; font-size: .84rem; }
+.stock-event-data { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .25rem .5rem; margin: .3rem 0 0; }
+.stock-event-data div { min-width: 0; padding: .25rem .4rem; background: var(--seller-panel-tint); border-radius: .4rem; }
+.stock-event-data dt { font-size: .73rem; color: var(--seller-muted); }
+.stock-event-data dd { margin: 0; font-size: .82rem; }
+.stock-history-legacy { margin-top: .8rem; }
+.stock-history-legacy summary { color: var(--seller-accent-ink); cursor: pointer; }
 @container (max-width: 820px) {
     .seller-stock .stock-item:not(.stock-pickup-item),
     .seller-stock .stock-item-basic:not(:has(.stock-product-heading)) { grid-template-columns: minmax(0, 1fr); }

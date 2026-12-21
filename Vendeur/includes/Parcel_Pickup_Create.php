@@ -149,7 +149,11 @@ function sellerPickupCreateStock(PDO $pdo, array $context, array $quantities, st
         }
         $attach->execute([$reference, $line, $seller]);
         $manifest[] = $line;
-        stockMovement($pdo, $id, $seller, $restore ? 'restored' : 'requested', $quantity, 'seller', 'requested', $reference);
+        $before = (int) ($item['product_id'] === null ? $item['quantites_totale'] : $item['quantites_vendeur']);
+        stockMovement($pdo, $id, $seller, $restore ? 'restored' : 'requested', $quantity, 'seller', 'requested', $reference, [
+            'before' => $before, 'after' => $before - $quantity, 'bucket' => 'seller',
+            'old_status' => 'En Attente', 'new_status' => 'En Attente Ramassage',
+        ]);
         $note = $restore ? "Restauration du ramassage $reference · En Attente → En Attente Ramassage"
             : "$quantity unité(s) réservée(s) pour $reference.";
         $history->execute([$item['stock_id'], 'En Attente Ramassage', $note, $seller, $context['actor'], $context['date']]);

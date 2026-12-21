@@ -18,6 +18,20 @@ $stateOptions = array_map(static fn (array $bucket): string => $bucket[0], $buck
 if (!isset($stateOptions[$status])) $status = '';
 $filters = array_filter(['q' => $search, 'statu' => $status]);
 $base = Vendeur_URL_ . 'List_Stock';
+$page = max(1, (int) $get('page'));
+$url = static function (array $params = []) use ($base, $filters, &$page): string {
+    $query = http_build_query($params + $filters + ($page > 1 ? ['page' => $page] : []));
+    return $base . ($query !== '' ? '?' . $query : '');
+};
+$historyId = max(0, (int) $get('mouvements'));
+$historyPage = max(1, (int) $get('page_mouvements'));
+[$historyItem, $moves, $legacy, $more] = $historyId ? sellerStockMovements($pdo, (int) $user_id, $historyId, $historyPage) : [null, [], [], false];
+if ($get('historique_fragment') === '1') {
+    header('Content-Type: text/html; charset=UTF-8');
+    if (!$historyItem) http_response_code(404);
+    require __DIR__ . '/includes/Stock_History.php';
+    exit;
+}
 $catalog = sellerStockCatalog($pdo, (int) $user_id, $search, $status);
 $totals = array_fill_keys(array_keys($buckets), 0);
 foreach ($catalog as $group) {
@@ -26,15 +40,8 @@ foreach ($catalog as $group) {
     }
 }
 $pages = max(1, (int) ceil(count($catalog) / 12));
-$page = min($pages, max(1, (int) $get('page')));
+$page = min($pages, $page);
 $catalog = array_slice($catalog, ($page - 1) * 12, 12);
-$url = static function (array $params = []) use ($base, $filters, $page): string {
-    $query = http_build_query($params + $filters + ($page > 1 ? ['page' => $page] : []));
-    return $base . ($query !== '' ? '?' . $query : '');
-};
-$historyId = max(0, (int) $get('mouvements'));
-$historyPage = max(1, (int) $get('page_mouvements'));
-[$historyItem, $moves, $legacy, $more] = $historyId ? sellerStockMovements($pdo, (int) $user_id, $historyId, $historyPage) : [null, [], [], false];
 $mayPickup = valimexCanRoute('seller', 'operations/Add/Ramassage_Stock', 'POST');
 $mayCreate = valimexCanRoute('seller', 'Nouveau_Stock');
 $parcelEntryToolbar = static function () use ($mayCreate, $mayPickup): void { ?>
@@ -45,15 +52,7 @@ $parcelEntryToolbar = static function () use ($mayCreate, $mayPickup): void { ?>
 <?php };
 
 $stockPageContent = static function () use ($buckets, $totals, $catalog, $historyId, $historyPage, $historyItem, $moves, $legacy,
-    $more, $url, $base, $search, $status, $stateOptions, $mayPickup, $page, $pages): void {
-    $actions = [
-        'created' => 'Stock déclaré', 'replenished' => 'Réapprovisionnement déclaré', 'requested' => 'Réservation pour ramassage',
-        'collected' => 'Ramassage confirmé', 'not_collected' => 'Quantité non ramassée', 'cancelled' => 'Ramassage annulé',
-        'removed' => 'Retrait du bon', 'restored' => 'Réservation après restauration du bon',
-        'received' => 'Réception au hub', 'used' => 'Unités affectées à un colis',
-    ];
-    $roles = ['seller' => 'Vendeur', 'admin' => 'Administration', 'courier' => 'Livreur', 'system' => 'Système'];
-    $locations = ['seller' => 'Chez le vendeur', 'requested' => 'Réservées', 'transfer' => 'En transfert', 'hub' => 'Au hub', 'parcel' => 'Dans un colis'];
+    $more, $url, $base, $search, $status, $stateOptions, $mayPickup, $mayCreate, $page, $pages): void {
 ?>
     <dl class="stock-overview" aria-label="Quantités affichées">
         <?php foreach ($buckets as $key => [$label, $icon]): ?>
@@ -64,49 +63,25 @@ $stockPageContent = static function () use ($buckets, $totals, $catalog, $histor
         <?php endforeach; ?>
     </dl>
     <?php if ($historyId): ?>
-        <section class="card stock-card stock-history" id="stock-history" tabindex="-1" aria-labelledby="stock-history-title">
+        <section class="card stock-card stock-history" id="stock-history" aria-labelledby="stock-history-title">
             <div class="stock-heading-row">
                 <h2 id="stock-history-title"><i class="ti ti-history" aria-hidden="true"></i> Historique des mouvements</h2>
                 <a class="btn btn-outline-secondary" href="<?= parcelText($url()) ?>">Fermer</a>
             </div>
-            <?php if (!$historyItem): ?><p role="alert">Cette référence est introuvable dans votre stock.</p>
-            <?php else: ?>
-                <p><?= parcelText($historyItem['title'] . ' · ' . $historyItem['stock_id']) ?></p>
-                <?php if (!$moves && !$legacy): ?><p class="stock-empty">Aucun mouvement enregistré pour cette référence.</p><?php endif; ?>
-                <ol>
-                    <?php foreach ($moves as $move): ?>
-                        <li>
-                            <strong><?= parcelText($actions[$move['action']] ?? $move['action']) ?> · <?= (int) $move['quantity'] ?> unité(s)</strong>
-                            <span><?= isset($locations[$move['from_bucket']]) ? $locations[$move['from_bucket']] . ' → ' : '' ?><?= $locations[$move['to_bucket']] ?? '' ?></span>
-                            <small><?= parcelText(date('d/m/Y à H:i', strtotime($move['occurred_at']))) ?> ·
-                                <?= parcelText($roles[$move['actor_role']] ?? $move['actor_role']) ?>
-                                <?= $move['actor_id'] ? '#' . (int) $move['actor_id'] : '' ?>
-                                <?= $move['actor_name'] ? ' · ' . parcelText($move['actor_name']) : '' ?>
-                                <?= $move['pickup_ref'] ? ' · ' . parcelText($move['pickup_ref']) : '' ?>
-                            </small>
-                        </li>
-                    <?php endforeach; ?>
-                </ol>
-                <?php if ($legacy): ?>
-                    <details><summary>Historique précédent</summary>
-                        <ol><?php foreach ($legacy as $event): ?>
-                            <li><strong><?= parcelText($event['statu']) ?></strong>
-                                <span><?= parcelText($event['commentaire']) ?></span>
-                                <small><?= parcelText(date('d/m/Y à H:i', strtotime($event['creation_date'])) . ' · ' . $event['action_par']) ?></small>
-                            </li>
-                        <?php endforeach; ?></ol>
-                    </details>
-                <?php endif; ?>
-                <?php if ($historyPage > 1 || $more): ?>
-                    <nav class="stock-heading-row mt-3" aria-label="Pages de l’historique">
-                        <?php if ($historyPage > 1): ?><a class="btn btn-outline-secondary" href="<?= parcelText($url(['mouvements' => $historyId, 'page_mouvements' => $historyPage - 1])) ?>#stock-history">Précédent</a><?php endif; ?>
-                        <span>Page <?= $historyPage ?></span>
-                        <?php if ($more): ?><a class="btn btn-outline-secondary" href="<?= parcelText($url(['mouvements' => $historyId, 'page_mouvements' => $historyPage + 1])) ?>#stock-history">Suivant</a><?php endif; ?>
-                    </nav>
-                <?php endif; ?>
-            <?php endif; ?>
+            <?php require __DIR__ . '/includes/Stock_History.php'; ?>
         </section>
     <?php endif; ?>
+    <div class="modal stock-history-modal" id="stock-history-modal" aria-labelledby="stock-history-modal-title" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="stock-history-modal-title"><i class="ti ti-history" aria-hidden="true"></i> Historique des mouvements</h2>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Fermer l’historique"></button>
+                </div>
+                <div class="modal-body" data-stock-history-content></div>
+            </div>
+        </div>
+    </div>
     <section class="card stock-card" aria-labelledby="stock-search-title">
         <h2 id="stock-search-title"><i class="ti ti-filter" aria-hidden="true"></i> Rechercher dans le stock</h2>
         <form class="stock-grid stock-filter" action="<?= parcelText($base) ?>" method="get" role="search">
@@ -137,7 +112,14 @@ $stockPageContent = static function () use ($buckets, $totals, $catalog, $histor
                         <span><?= parcelText($group['reference']) ?><?= $group['category'] ? ' · ' . parcelText($group['category']) : '' ?></span>
                     </div>
                 </div>
-                <?php if ($group['has_variants']): ?><small><?= count($group['items']) ?> variante(s) affichée(s)</small><?php endif; ?>
+                <div class="stock-item-actions">
+                    <?php if ($group['has_variants']): ?><small><?= count($group['items']) ?> variante(s)</small><?php endif; ?>
+                    <?php if ($mayCreate && $group['product_id']): ?>
+                        <a class="btn btn-outline-primary" href="<?= Vendeur_URL_ ?>Nouveau_Stock?product=<?= (int) $group['product_id'] ?>">
+                            <i class="ti ti-pencil" aria-hidden="true"></i> Modifier
+                        </a>
+                    <?php endif; ?>
+                </div>
             </header>
             <?php if ($group['description']): ?><p class="stock-description"><?= parcelText($group['description']) ?></p><?php endif; ?>
             <ul class="stock-items">
@@ -168,8 +150,8 @@ $stockPageContent = static function () use ($buckets, $totals, $catalog, $histor
                             <?php if ($mayPickup && $item['quantities']['seller'] && in_array($item['statu'], ['En Attente', 'Valide'], true)): ?>
                                 <a class="btn btn-outline-primary" href="<?= Vendeur_URL_ ?>Nouvelle_Ramassage_Colis?type=stock&amp;stock=<?= (int) $item['id'] ?>#pickup-stock-section">Préparer le ramassage</a>
                             <?php endif; ?>
-                            <a class="btn btn-outline-secondary" href="<?= parcelText($url(['mouvements' => $item['id']])) ?>#stock-history"
-                                aria-label="<?= parcelText('Historique · ' . $item['stock_id']) ?>"><i class="ti ti-history" aria-hidden="true"></i> Historique</a>
+                            <a class="btn btn-icon btn-outline-secondary stock-history-button" data-stock-history-link title="Historique" href="<?= parcelText($url(['mouvements' => $item['id']])) ?>#stock-history"
+                                aria-label="<?= parcelText('Historique · ' . $item['stock_id']) ?>"><i class="ti ti-history" aria-hidden="true"></i></a>
                         </div>
                     </li>
                 <?php endforeach; ?>

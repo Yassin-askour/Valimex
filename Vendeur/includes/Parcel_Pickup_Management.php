@@ -258,7 +258,10 @@ function sellerPickupManage(PDO $pdo, int $seller, string $actorName, string $re
                 $pdo->prepare("UPDATE stock SET statu = 'En Attente Ramassage', ramassage_id = ? WHERE id = ? AND vendeur_id = ?")
                     ->execute([$bon['ramassage_id'], $item['id'], $seller]);
                 stockMovement($pdo, (int) $item['id'], $seller, 'requested', (int) $item['quantites_totale'],
-                    'seller', 'requested', $bon['ramassage_id']);
+                    'seller', 'requested', $bon['ramassage_id'], [
+                        'before' => (int) $item['quantites_totale'], 'after' => 0, 'bucket' => 'seller',
+                        'old_status' => $item['raw_status'], 'new_status' => 'En Attente Ramassage',
+                    ]);
             } else {
                 $pdo->prepare("UPDATE expeditions SET statut = 'En Attente Ramassage', bon_ramassage_id = ?, bon_ramassage_ref = ?,
                     tarif = ?, frais_retour = ?, frais_refus = ?, delai_min_confirme = ?, delai_max_confirme = ?,

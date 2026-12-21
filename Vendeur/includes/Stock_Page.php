@@ -8,12 +8,15 @@
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css">
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css">
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css">
+    <?php if (!empty($useStockCategories)): ?>
+        <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/select2/select2.css">
+    <?php endif; ?>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
     <?php require __DIR__ . '/Workspace_Head.php'; ?>
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-stock.css?v=1">
-    <script defer src="<?= Cdn_URL_ ?>assets/js/seller-stock.js?v=1"></script>
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-stock.css?v=2">
+    <script defer src="<?= Cdn_URL_ ?>assets/js/seller-stock.js?v=2"></script>
 </head>
 <body class="seller-stock-page">
     <div class="layout-wrapper layout-content-navbar">
@@ -34,6 +37,9 @@
         <div class="drag-target"></div>
     </div>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/jquery/jquery.js"></script>
+    <?php if (!empty($useStockCategories)): ?>
+        <script src="<?= Cdn_URL_ ?>assets/vendor/libs/select2/select2.js"></script>
+    <?php endif; ?>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/popper/popper.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/js/bootstrap.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>

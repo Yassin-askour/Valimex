@@ -62,6 +62,7 @@ $sellerStatusTitles = [
 
 $sellerPage = $sellerPages[$sellerRoute] ?? ['Espace vendeur'];
 $sellerPageTitle = $sellerStatusTitles[$sellerRoute][$sellerStatus] ?? $sellerPage[0];
+if ($sellerRoute === 'Nouveau_Stock' && !empty($editing)) $sellerPageTitle = 'Modifier le produit de stock';
 $sellerActiveParcelCategory = 'tous';
 if ($sellerRoute === 'List_Colis') {
     [$parcelCategory, $parcelListStatus] = sellerParcelListSelection($_GET['categorie'] ?? null, $sellerStatus);
