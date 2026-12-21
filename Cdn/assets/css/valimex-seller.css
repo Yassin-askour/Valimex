@@ -2,23 +2,40 @@
 .valimex-seller:not(.layout-menu-collapsed) .seller-menu .menu-inner > .menu-item > .menu-link.seller-pickup-link {
     column-gap: .5rem;
 }
-.valimex-seller .seller-menu .seller-pickup-link > .seller-menu-label {
-    white-space: nowrap;
+.valimex-seller .seller-menu .seller-pickup-label-group {
+    display: grid;
+    gap: .21rem;
+    min-width: 0;
+    white-space: normal;
     font-size: .86rem;
-    flex: none;
+}
+.valimex-seller .seller-menu .seller-pickup-label-group > .seller-menu-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.valimex-seller .seller-menu .seller-pickup-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem;
 }
 .valimex-seller .seller-menu .seller-pickup-badge {
-    margin-inline-start: auto;
-    flex: none;
-    padding: .1rem .32rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .18rem;
+    padding: .13rem .32rem;
     border-radius: .85rem;
-    background: var(--admin-green-bg);
-    color: var(--admin-green);
+    background: var(--parcel-blue-background);
+    color: var(--parcel-blue-foreground);
     font-size: .7rem;
-    font-weight: 750;
+    font-weight: 650;
     font-variant-numeric: tabular-nums;
 }
+.valimex-seller .seller-menu .seller-pickup-badge[data-seller-pickup-count="stockEligible"] {
+    background: var(--admin-amber-bg);
+    color: var(--admin-amber);
+}
 .valimex-seller .seller-menu .seller-pickup-badge[hidden] { display: none !important; }
+.valimex-seller .seller-menu .seller-pickup-badges:not(:has(.seller-pickup-badge:not([hidden]))) { display: none; }
 .valimex-seller {
     --seller-bg: var(--admin-bg);
     --seller-panel: var(--admin-panel);

@@ -62,14 +62,15 @@ if (valimexCanRoute('seller', 'Nouvelle_Ramassage_Colis')) {
 $flash = $_SESSION['seller_pickup_list_flash'] ?? null;
 unset($_SESSION['seller_pickup_list_flash']);
 $panel = $bon = null;
-foreach (['suivi', 'modifier', 'supprimer'] as $key) {
+foreach (['suivi', 'modifier', 'supprimer', 'restaurer'] as $key) {
     if ($get($key) !== '') {
         $panel = $key;
         $bon = sellerPickupBon($pdo, (int) $user_id, $get($key));
         break;
     }
 }
-if ($panel && (!$bon || ($panel !== 'suivi' && (!$mayManage || !sellerPickupMayManage($bon))))) {
+if ($panel && (!$bon || ($panel !== 'suivi' && (!$mayManage ||
+    !($panel === 'restaurer' ? sellerPickupMayRestore($bon) : sellerPickupMayManage($bon)))))) {
     $flash ??= ['error', 'La demande est introuvable ou ne permet plus cette action.'];
     $panel = null;
 }
@@ -98,7 +99,7 @@ $indicators = [
     <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
     <script src="<?= Cdn_URL_ ?>assets/vendor/libs/jquery/jquery.js"></script>
     <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-pickup.css?v=2">
+    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-pickup.css?v=3">
     <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/seller-pickup-list.css?v=1">
 </head>
 
@@ -184,11 +185,18 @@ $indicators = [
                                             $actions[] = ['Modifier', 'pencil', $actionUrl('modifier', $reference)];
                                             $actions[] = ['Supprimer', 'trash', $actionUrl('supprimer', $reference)];
                                         }
+                                        if ($mayManage && sellerPickupMayRestore($request)) {
+                                            $actions[] = ['Restaurer', 'rotate', $actionUrl('restaurer', $reference)];
+                                        }
                                         ?>
                                         <tr role="row">
                                             <th scope="row" role="rowheader" class="pickup-list-reference">
                                                 <span class="pickup-mobile-label" aria-hidden="true">Référence</span>
-                                                <?= parcelText($reference) ?><?php if ($stock): ?><small>Ramassage de stock</small><?php endif; ?>
+                                                <?= parcelText($reference) ?>
+                                                <div><span class="pickup-type" data-type="<?= $stock ? 'stock' : 'parcel' ?>">
+                                                    <i class="ti ti-<?= $stock ? 'building-warehouse' : 'package' ?>" aria-hidden="true"></i>
+                                                    <?= $stock ? 'Stock' : 'Colis' ?>
+                                                </span></div>
                                             </th>
                                             <td role="cell"><span class="pickup-mobile-label" aria-hidden="true">Date</span>
                                                 <time datetime="<?= parcelText(str_replace(' ', 'T', $request['creation_date'])) ?>"><?= sellerPickupBonDate($request['creation_date']) ?></time></td>

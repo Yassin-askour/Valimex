@@ -1,6 +1,8 @@
 <?php
 
-function sellerPickupMarkup(array $view, array $selected = []): array
+require_once __DIR__ . '/Parcel_Pricing.php';
+
+function sellerPickupMarkup(array $view, array $selected = [], array $quantities = []): array
 {
     ob_start();
     foreach ($view['parcels'] as $parcel):
@@ -13,6 +15,39 @@ function sellerPickupMarkup(array $view, array $selected = []): array
         </label>
     <?php endforeach;
     $choices = ob_get_clean();
+
+    ob_start();
+    foreach ($view['stock'] as $item):
+        $id = (int) $item['id'];
+        $pending = (int) $item['pending'];
+        $value = (int) ($quantities[$id] ?? 0);
+        if ($value > $pending) $value = 0;
+        $inputId = "pickup-quantity-$id"; ?>
+        <div class="pickup-stock-row">
+            <span class="pickup-stock-image">
+                <?php if ($photo = sellerStockPhoto($item['photo'])): ?>
+                    <img src="<?= parcelText($photo) ?>" alt="" loading="lazy">
+                <?php else: ?><i class="ti ti-building-warehouse" aria-hidden="true"></i><?php endif; ?>
+            </span>
+            <span class="pickup-stock-name">
+                <strong><?= parcelText($item['title']) ?></strong>
+                <small><?= parcelText($item['stock_id']) ?> · <?= $pending ?> disponible(s)</small>
+            </span>
+            <div class="pickup-stock-quantity">
+                <label class="form-label" for="<?= $inputId ?>">À ramasser <span class="visually-hidden"><?= parcelText($item['stock_id']) ?></span></label>
+                <?php if ($item['product_id'] === null): ?>
+                    <select class="form-select" id="<?= $inputId ?>" name="quantity[<?= $id ?>]" data-pickup-stock>
+                        <option value="">Aucune</option>
+                        <option value="<?= $pending ?>" <?= $value === $pending ? 'selected' : '' ?>>Tout le dépôt</option>
+                    </select>
+                <?php else: ?>
+                    <input class="form-control" id="<?= $inputId ?>" type="number" name="quantity[<?= $id ?>]"
+                        min="0" max="<?= $pending ?>" value="<?= $value ?: '' ?>" placeholder="0" data-pickup-stock>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endforeach;
+    $stockChoices = ob_get_clean();
 
     ob_start();
     if (!$view['pending']): ?>
@@ -30,11 +65,12 @@ function sellerPickupMarkup(array $view, array $selected = []): array
                 <li>
                     <div class="pickup-request-heading">
                         <strong><?= parcelText($code) ?></strong>
+                        <span class="pickup-type" data-type="<?= $request['type'] === 'Stock' ? 'stock' : 'parcel' ?>"><?= $request['type'] === 'Stock' ? 'Stock' : 'Colis' ?></span>
                         <span class="pickup-status"><i class="ti ti-clock" aria-hidden="true"></i><?= $status ?></span>
                     </div>
                     <p class="pickup-meta">
                         <time datetime="<?= parcelText($request['creation_date']) ?>"><?= (new DateTimeImmutable($request['creation_date']))->format('d/m/Y à H:i') ?></time>
-                        · <?= (int) $request['quantite'] ?> colis
+                        · <?= (int) $request['quantite'] ?> <?= $request['type'] === 'Stock' ? 'unité(s)' : 'colis' ?>
                         <?php if ($status === 'Reporté' && $request['date_ramassage']): ?>
                             · Prévu le <?= (new DateTimeImmutable($request['date_ramassage']))->format('d/m/Y') ?>
                         <?php endif; ?>
@@ -55,7 +91,7 @@ function sellerPickupMarkup(array $view, array $selected = []): array
     <?php endif;
 
     return [
-        'eligible' => count($view['parcels']), 'pending' => count($view['pending']),
-        'choices' => $choices, 'requests' => ob_get_clean(),
+        'eligible' => count($view['parcels']), 'stockEligible' => array_sum(array_column($view['stock'], 'pending')),
+        'pending' => count($view['pending']), 'choices' => $choices, 'stockChoices' => $stockChoices, 'requests' => ob_get_clean(),
     ];
 }

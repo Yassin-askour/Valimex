@@ -31,7 +31,8 @@ $quantityForm = $active && $items;
                         <section class="card mb-3">
                             <div class="card-body">
                                 <h2 class="h5">Stock du ramassage <?= parcelText($Ramassage['ramassage_id']) ?></h2>
-                                <p><?= parcelText($Ramassage['vendeur_name'] . ' · ' . $Ramassage['vendeur_adresse'] . ', ' . $Ramassage['vendeur_ville']) ?></p>
+                                <p><?= parcelText($Ramassage['vendeur_name'] . ' · '
+                                    . html_entity_decode($Ramassage['vendeur_adresse'] . ', ' . $Ramassage['vendeur_ville'], ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?></p>
                                 <p><span class="badge bg-label-primary"><?= parcelText($Ramassage['statu']) ?></span>
                                     <a class="ms-2" href="<?= Livreur_URL_ ?>Ramassage_Stock">Retour à la liste</a></p>
                                 <?php if ($quantityForm): ?>

@@ -1,6 +1,9 @@
 <?php
 require "Config/config.php";
 require 'operations/verify.php';
+require_once __DIR__ . '/includes/Parcel_Pickup_Bon.php';
+require_once __DIR__ . '/includes/Parcel_Pricing.php';
+require_once __DIR__ . '/../Config/Stock_Movements.php';
 
 // Liste des couleurs pour les statuts
 $classList = [
@@ -11,13 +14,11 @@ $classList = [
     'Fermé' => 'secondary'
 ];
 
-if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
+if (is_string($_GET['id'] ?? null) && trim($_GET['id']) !== '') {
     $ramassage_id = trim($_GET["id"]);
     
     // 1. Récupération des infos du Ramassage
-    $stmt = $pdo->prepare("SELECT ramassage_id, creation_date_text, statu, commentaire, vendeur_adresse, vendeur_phone, vendeur_ville, vendeur_profile, vendeur_name FROM ramassage WHERE ramassage_id = :ramassage_id AND vendeur_id = :vendeur_id");
-    $stmt->execute([':ramassage_id' => $ramassage_id, ':vendeur_id' => $user_id]);
-    $Ramassage = $stmt->fetch(PDO::FETCH_ASSOC);
+    $Ramassage = sellerPickupBon($pdo, (int) $user_id, $ramassage_id);
 
     if (!$Ramassage) {
         header("Location: List_Ramassage");
@@ -25,12 +26,17 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     }
 
     $statusColor = $classList[$Ramassage["statu"]] ?? 'info';
+    $stockPickup = $Ramassage['type'] === 'Stock';
+    $stockItems = $stockPickup ? stockPickupLines($pdo, $Ramassage) : [];
 
     // 2. Récupération des Colis depuis la NOUVELLE table 'expeditions'
     $sql_colis = "SELECT id, tracking_code, photo, title, prix, quantites, is_fragile, is_ouvrable, is_echange FROM active_expeditions WHERE bon_ramassage_ref = :bon_ramassage_ref AND vendeur_id = :vendeur_id ORDER BY id DESC";
-    $stmt_colis = $pdo->prepare($sql_colis);
-    $stmt_colis->execute([':bon_ramassage_ref' => $ramassage_id, ':vendeur_id' => $user_id]);
-    $Colis_List = $stmt_colis->fetchAll(PDO::FETCH_ASSOC);
+    $Colis_List = [];
+    if (!$stockPickup) {
+        $stmt_colis = $pdo->prepare($sql_colis);
+        $stmt_colis->execute([':bon_ramassage_ref' => $ramassage_id, ':vendeur_id' => $user_id]);
+        $Colis_List = $stmt_colis->fetchAll(PDO::FETCH_ASSOC);
+    }
 
     // 3. Récupération de l'Historique
     $sql_hist = "SELECT statu, action_par, date_text, commentaire, fille FROM historique
@@ -107,6 +113,7 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                             <div class="d-flex flex-column justify-content-center">
                                 <div class="mb-1 d-flex align-items-center gap-2">
                                     <span class="h5 mb-0">Code de Ramassage : <strong><?= htmlspecialchars($Ramassage["ramassage_id"]) ?></strong></span>
+                                    <span class="badge bg-label-primary"><?= $stockPickup ? 'Stock' : 'Colis' ?></span>
                                     <span class="badge bg-label-<?= $statusColor ?>"><?= htmlspecialchars($Ramassage["statu"]) ?></span>
                                 </div>
                                 <p class="mb-0 text-muted"><i class="ti ti-calendar ti-sm me-1"></i><?= htmlspecialchars($Ramassage["creation_date_text"]) ?></p>
@@ -116,6 +123,37 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                         <div class="row">
                             <!-- Left Content : Colis & Historique -->
                             <div class="col-12 col-lg-8">
+                                <?php if ($stockPickup): ?>
+                                    <section class="card mb-6">
+                                        <div class="card-header d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                                            <h2 class="h5 mb-0">Stock du ramassage</h2>
+                                            <?php if (valimexCanRoute('seller', 'operations/Get/Bon_Ramassage')): ?>
+                                                <a class="btn btn-outline-primary" href="<?= parcelText(Vendeur_URL_ . 'operations/Get/Bon_Ramassage?id=' . rawurlencode($ramassage_id)) ?>">
+                                                    <i class="ti ti-file-type-pdf" aria-hidden="true"></i> Bon PDF
+                                                </a>
+                                            <?php endif; ?>
+                                        </div>
+                                        <div class="card-body">
+                                            <?php if (!$stockItems): ?><p>Aucune référence de stock enregistrée.</p><?php endif; ?>
+                                            <ul class="list-group">
+                                                <?php foreach ($stockItems as $item): ?>
+                                                    <li class="list-group-item d-flex flex-wrap align-items-center gap-2">
+                                                        <?php if ($photo = sellerStockPhoto($item['photo'])): ?>
+                                                            <img src="<?= parcelText($photo) ?>" width="44" height="44" alt="" class="rounded object-fit-cover" loading="lazy">
+                                                        <?php endif; ?>
+                                                        <div class="flex-grow-1 text-break"><strong><?= parcelText($item['title']) ?></strong><br><small><?= parcelText($item['item_reference']) ?></small></div>
+                                                        <span><?= (int) $item['requested'] ?> demandée(s)
+                                                            <?php if ($Ramassage['statu'] === 'Ramassé'): ?>
+                                                                · <?= (int) $item['quantites_totale'] ?> ramassée(s)
+                                                                <?= $item['statu'] === 'Valide' ? ' · Reçues au dépôt' : '' ?>
+                                                            <?php endif; ?>
+                                                        </span>
+                                                    </li>
+                                                <?php endforeach; ?>
+                                            </ul>
+                                        </div>
+                                    </section>
+                                <?php else: ?>
                                 
                                 <!-- Card: Liste des Colis -->
                                 <div class="card mb-6">
@@ -194,6 +232,7 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                                         </table>
                                     </div>
                                 </div>
+                                <?php endif; ?>
 
                                 <!-- Card: Historique -->
                                 <div class="card mb-6">
@@ -254,7 +293,7 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                                             </div>
                                             <div class="d-flex flex-column">
                                                 <h6 class="mb-0"><?= htmlspecialchars($Ramassage["vendeur_name"]) ?></h6>
-                                                <small class="text-muted"><?= htmlspecialchars($Ramassage["vendeur_ville"]) ?></small>
+                                                <small class="text-muted"><?= parcelText(sellerPickupBonText($Ramassage['vendeur_ville'])) ?></small>
                                             </div>
                                         </div>
                                         <ul class="list-unstyled mb-0">
@@ -273,12 +312,12 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                                     <div class="card-body">
                                         <div class="d-flex align-items-center mb-2">
                                             <i class="ti ti-map-pin ti-sm me-2 text-primary"></i>
-                                            <span class="fw-medium"><?= htmlspecialchars($Ramassage["vendeur_ville"]) ?></span>
+                                            <span class="fw-medium"><?= parcelText(sellerPickupBonText($Ramassage['vendeur_ville'])) ?></span>
                                         </div>
-                                        <p class="mb-3 ps-4 text-muted"><?= htmlspecialchars($Ramassage["vendeur_adresse"]) ?></p>
+                                        <p class="mb-3 ps-4 text-muted"><?= parcelText(sellerPickupBonText($Ramassage['vendeur_adresse'])) ?></p>
                                         <hr>
                                         <h6 class="mb-1 text-uppercase text-muted" style="font-size: 0.75rem;">Note / Commentaire</h6>
-                                        <p class="mb-0"><?= nl2br(htmlspecialchars($Ramassage["commentaire"])) ?: '<i class="text-muted">Aucune note.</i>' ?></p>
+                                        <p class="mb-0"><?= nl2br(parcelText(sellerPickupBonText($Ramassage['commentaire']))) ?: '<i class="text-muted">Aucune note.</i>' ?></p>
                                     </div>
                                 </div>
                             </div>

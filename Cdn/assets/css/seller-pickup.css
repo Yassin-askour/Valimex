@@ -65,6 +65,46 @@
 .seller-pickup .pickup-location i { color: var(--parcel-blue-foreground); flex: none; }
 .seller-pickup .pickup-detail { min-height: 40px; display: inline-flex; align-items: center; gap: .35rem; }
 .seller-pickup .pickup-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-top: .8rem; font-size: .84rem; }
+.seller-pickup-entry .seller-skip:not(:focus) { opacity: 0; pointer-events: none; }
+.seller-pickup .pickup-section-links { display: flex; flex-wrap: wrap; gap: .45rem; margin: .65rem 0 1rem; }
+.seller-pickup .pickup-section-links a {
+    display: inline-flex; align-items: center; gap: .3rem; min-height: 39px; padding: .28rem .65rem;
+    color: var(--seller-accent-ink); background: var(--seller-accent-soft); border-radius: .5rem;
+}
+.seller-pickup .pickup-entry-section {
+    min-width: 0; border: 1px solid var(--seller-line); border-radius: .65rem;
+    padding: .65rem; scroll-margin-top: 6rem;
+}
+.seller-pickup .pickup-entry-section legend {
+    float: none; width: auto; max-width: 100%; margin-bottom: .25rem; padding-inline: .22rem;
+    font-size: .94rem; color: var(--seller-ink);
+}
+.seller-pickup .pickup-entry-section legend i { color: var(--seller-accent-ink); }
+.pickup-type {
+    display: inline-flex; align-items: center; gap: .23rem; border-radius: .45rem;
+    padding: .18rem .38rem; font-size: .72rem; font-weight: 700; line-height: 1.4;
+    color: var(--parcel-blue-foreground); background: var(--parcel-blue-background);
+}
+.pickup-type[data-type="stock"] { color: var(--admin-amber); background: var(--admin-amber-bg); }
+.seller-pickup .pickup-stock-row {
+    display: grid; grid-template-columns: 2.65rem minmax(0, 1fr) minmax(6.25rem, auto);
+    align-items: center; gap: .55rem; min-width: 0; padding: .35rem .15rem;
+    border-bottom: 1px solid var(--seller-line);
+}
+.seller-pickup .pickup-stock-image {
+    display: grid; place-items: center; width: 2.65rem; height: 2.65rem;
+    border: 1px solid var(--seller-line); border-radius: .5rem; overflow: hidden;
+    color: var(--seller-accent-ink); background: var(--seller-accent-soft);
+}
+.seller-pickup .pickup-stock-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.seller-pickup .pickup-stock-name { overflow-wrap: anywhere; min-width: 0; }
+.seller-pickup .pickup-stock-name small { display: block; color: var(--seller-muted); }
+.seller-pickup .pickup-stock-quantity :is(input, select) { max-width: 100%; min-width: 0; }
+.seller-pickup .pickup-stock-quantity label { margin: 0 0 .16rem; }
+@media (max-width: 420px) {
+    .seller-pickup .pickup-stock-row { grid-template-columns: 2.65rem minmax(0, 1fr); }
+    .seller-pickup .pickup-stock-quantity { grid-column: 2; }
+}
 @media (max-width: 990px) { .seller-pickup { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 540px) {
     .seller-pickup .pickup-fields { grid-template-columns: minmax(0, 1fr); }

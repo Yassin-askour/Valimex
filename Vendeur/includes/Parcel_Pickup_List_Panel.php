@@ -1,7 +1,8 @@
 <section id="demande-ramassage" class="card pickup-list-panel" aria-labelledby="pickup-panel-title" tabindex="-1">
     <div class="pickup-results-heading">
         <h2 id="pickup-panel-title">
-            <?= ['suivi' => 'Suivi du ramassage', 'modifier' => 'Modifier la demande', 'supprimer' => 'Supprimer la demande'][$panel] ?>
+            <?= ['suivi' => 'Suivi du ramassage', 'modifier' => 'Modifier la demande', 'supprimer' => 'Supprimer la demande',
+                'restaurer' => 'Restaurer la demande'][$panel] ?>
             <small><?= parcelText($bon['ramassage_id']) ?></small>
         </h2>
         <a class="btn btn-outline-secondary" href="<?= parcelText($pageUrl($page)) ?>">Fermer</a>
@@ -34,13 +35,15 @@
             <?= valimexFormTokenField(SELLER_PICKUP_MANAGE_TOKEN) ?>
             <input type="hidden" name="reference" value="<?= parcelText($bon['ramassage_id']) ?>">
             <input type="hidden" name="version" value="<?= sellerPickupBonVersion($bon) ?>">
-            <input type="hidden" name="action" value="<?= $panel === 'supprimer' ? 'delete' : 'edit' ?>">
+            <input type="hidden" name="action" value="<?= ['supprimer' => 'delete', 'restaurer' => 'restore', 'modifier' => 'edit'][$panel] ?>">
             <?php foreach ($returnFilters as $key => $value): ?>
                 <input type="hidden" name="<?= $key ?>" value="<?= parcelText($value) ?>">
             <?php endforeach; ?>
             <?php if ($panel === 'supprimer'): ?>
                 <p>La demande sera retirée de la liste active. Chaque colis ou produit retrouvera son statut précédent si son historique permet de le vérifier.</p>
                 <p class="pickup-overview-note">Vous pourrez consulter le bon et son suivi avec le filtre « Supprimée ».</p>
+            <?php elseif ($panel === 'restaurer'): ?>
+                <p>La demande retrouvera sa référence et sera remise en attente si tous ses colis ou quantités sont encore disponibles.</p>
             <?php else: ?>
                 <div class="pickup-panel-fields">
                     <div>
@@ -97,7 +100,7 @@
             <div class="pickup-panel-actions">
                 <a class="btn btn-outline-secondary" href="<?= parcelText($pageUrl($page)) ?>">Annuler</a>
                 <button type="submit" class="btn <?= $panel === 'supprimer' ? 'btn-danger' : 'btn-primary' ?>">
-                    <?= $panel === 'supprimer' ? 'Supprimer la demande' : 'Enregistrer les modifications' ?>
+                    <?= ['supprimer' => 'Supprimer la demande', 'restaurer' => 'Restaurer la demande', 'modifier' => 'Enregistrer les modifications'][$panel] ?>
                 </button>
             </div>
         </form>

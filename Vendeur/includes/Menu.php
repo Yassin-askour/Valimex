@@ -2,9 +2,11 @@
 $parcels = 'List_Colis';
 require_once __DIR__ . '/Parcel_Pickup.php';
 $pickupRoute = 'Nouvelle_Ramassage_Colis';
-$pickupCount = valimexCanRoute('seller', $pickupRoute)
-    ? (isset($pickupView) ? count($pickupView['parcels']) : sellerPickupEligibleCount($pdo, (int) $user_id))
-    : 0;
+$pickupCounts = valimexCanRoute('seller', $pickupRoute)
+    ? sellerPickupCounts($pdo, (int) $user_id, $pickupView ?? null) : ['eligible' => 0, 'stockEligible' => 0];
+$pickupLabels = [];
+if ($pickupCounts['eligible']) $pickupLabels[] = $pickupCounts['eligible'] . ' colis éligible(s)';
+if ($pickupCounts['stockEligible']) $pickupLabels[] = $pickupCounts['stockEligible'] . ' unité(s) de stock en attente';
 $stock = 'List_Stock';
 $parcelLinks = [];
 foreach (sellerParcelCategories() as $category => [$label, $icon]) {
@@ -33,7 +35,6 @@ $sellerMenu = [
                 ['Validés', $stock, '', 'Valide'],
                 ['Stocks morts', $stock, '', 'Mort'],
             ]],
-            ['Ramassage de stock', 'Nouvelle_Ramassage_Stock'],
         ], 'ti-stack-3'],
         ['Gestion des paiements', [
             ['Demandes de paiement', 'Demande_Paiement'],
@@ -91,7 +92,7 @@ $isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sell
 };
 
 $sellerMenuIndex = 0;
-$renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$sellerMenuIndex, $isSellerMenuItem, $sellerRoute, $sellerEscape, $pickupRoute, $pickupCount): void {
+$renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$sellerMenuIndex, $isSellerMenuItem, $sellerRoute, $sellerEscape, $pickupRoute, $pickupCounts, $pickupLabels): void {
     foreach ($items as $item):
         [$label, $target] = $item;
         $icon = $item[2] ?? '';
@@ -113,16 +114,27 @@ $renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$se
                 if ($category !== null && $category !== 'tous') $href .= '?categorie=' . rawurlencode($category);
                 if (!empty($item[3])) $href .= '?statu=' . rawurlencode($item[3]);
                 ?>
-                <a href="<?= $sellerEscape($href) ?>" class="menu-link<?= $target === 'operations/logout' ? ' seller-menu-exit' : '' ?><?= $target === $pickupRoute ? ' seller-pickup-link' : '' ?>" aria-label="<?= $sellerEscape($label) ?>"<?= $current ? ' aria-current="page"' : '' ?><?= $target === $pickupRoute && $pickupCount > 0 ? ' aria-describedby="seller-pickup-count-description"' : '' ?>>
+                <a href="<?= $sellerEscape($href) ?>" class="menu-link<?= $target === 'operations/logout' ? ' seller-menu-exit' : '' ?><?= $target === $pickupRoute ? ' seller-pickup-link' : '' ?>" aria-label="<?= $sellerEscape($label) ?>"<?= $current ? ' aria-current="page"' : '' ?><?= $target === $pickupRoute && $pickupLabels ? ' aria-describedby="seller-pickup-count-description"' : '' ?>>
                     <?php if ($category === 'livres'): ?>
                         <i class="menu-icon ti <?= $sellerEscape($icon) ?> seller-delivered-icon" aria-hidden="true"><i class="ti ti-check"></i></i>
                     <?php elseif ($icon !== ''): ?>
                         <i class="menu-icon ti <?= $sellerEscape($icon) ?>" aria-hidden="true"></i>
                     <?php endif; ?>
-                    <span class="seller-menu-label"><?= $sellerEscape($label) ?></span>
                     <?php if ($target === $pickupRoute): ?>
-                        <span class="seller-pickup-badge" data-seller-pickup-count aria-hidden="true" <?= $pickupCount ? '' : 'hidden' ?>><?= $pickupCount ?: '' ?></span>
-                        <span class="visually-hidden" id="seller-pickup-count-description"><?= $pickupCount ? "$pickupCount colis éligibles" : '' ?></span>
+                        <span class="seller-pickup-label-group">
+                            <span class="seller-menu-label"><?= $sellerEscape($label) ?></span>
+                            <span class="seller-pickup-badges" aria-hidden="true">
+                                <span class="seller-pickup-badge" data-seller-pickup-count="eligible" <?= $pickupCounts['eligible'] ? '' : 'hidden' ?>>
+                                    <i class="ti ti-package" aria-hidden="true"></i> Colis <b><?= number_format($pickupCounts['eligible'], 0, ',', ' ') ?></b>
+                                </span>
+                                <span class="seller-pickup-badge" data-seller-pickup-count="stockEligible" <?= $pickupCounts['stockEligible'] ? '' : 'hidden' ?>>
+                                    <i class="ti ti-building-warehouse" aria-hidden="true"></i> Stock <b><?= number_format($pickupCounts['stockEligible'], 0, ',', ' ') ?></b>
+                                </span>
+                            </span>
+                            <span class="visually-hidden" id="seller-pickup-count-description"><?= $sellerEscape(implode(' · ', $pickupLabels)) ?></span>
+                        </span>
+                    <?php else: ?>
+                        <span class="seller-menu-label"><?= $sellerEscape($label) ?></span>
                     <?php endif; ?>
                 </a>
             <?php endif; ?>

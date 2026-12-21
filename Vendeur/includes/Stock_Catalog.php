@@ -68,16 +68,31 @@ function sellerStockVariantUpload(int $index): ?array
     ];
 }
 
+function sellerStockIncomingSql(): string
+{
+    return "s.vendeur_id = ? AND (
+        (s.product_id IS NULL AND s.statu = 'En Attente' AND NULLIF(s.ramassage_id, '') IS NULL AND s.quantites_totale > 0
+            AND NOT EXISTS (SELECT 1 FROM ramassage r WHERE r.vendeur_id = s.vendeur_id AND r.type = 'Stock'
+                AND r.statu NOT IN ('Annulé', 'Ramassage Annulé')
+                AND FIND_IN_SET(s.id, REPLACE(r.colis_list, ' ', '')) > 0))
+        OR (s.product_id IS NOT NULL AND s.parent_stock_id IS NULL AND s.statu IN ('En Attente', 'Valide') AND s.quantites_vendeur > 0))";
+}
+
 function sellerStockIncoming(PDO $pdo, int $seller): array
 {
-    $stmt = $pdo->prepare("SELECT id, stock_id, title, photo, product_id, parent_stock_id,
-        IF(product_id IS NULL, quantites_totale, quantites_vendeur) AS pending
-        FROM stock WHERE vendeur_id = ? AND (
-            (product_id IS NULL AND statu = 'En Attente' AND NULLIF(ramassage_id, '') IS NULL AND quantites_totale > 0) OR
-            (product_id IS NOT NULL AND parent_stock_id IS NULL AND statu IN ('En Attente', 'Valide') AND quantites_vendeur > 0))
-        ORDER BY title, id");
+    $stmt = $pdo->prepare('SELECT s.id, s.stock_id, s.title, s.photo, s.product_id,
+        IF(s.product_id IS NULL, s.quantites_totale, s.quantites_vendeur) AS pending FROM stock s WHERE '
+        . sellerStockIncomingSql() . ' ORDER BY s.title, s.id');
     $stmt->execute([$seller]);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function sellerStockIncomingCount(PDO $pdo, int $seller): int
+{
+    $stmt = $pdo->prepare('SELECT COALESCE(SUM(IF(s.product_id IS NULL, s.quantites_totale, s.quantites_vendeur)), 0)
+        FROM stock s WHERE ' . sellerStockIncomingSql());
+    $stmt->execute([$seller]);
+    return (int) $stmt->fetchColumn();
 }
 
 function sellerStockCatalog(PDO $pdo, int $seller, string $term, string $status): array

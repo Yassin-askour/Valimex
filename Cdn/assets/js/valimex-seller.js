@@ -8,23 +8,31 @@
     const mobile = window.matchMedia('(max-width: 1199.98px)');
     const themeToggle = document.querySelector('[data-seller-theme-toggle]');
 
-    const pickupBadge = menu?.querySelector('[data-seller-pickup-count]');
-    if (pickupBadge) {
-        const pickupLink = pickupBadge.closest('a');
+    const pickupLink = menu?.querySelector('.seller-pickup-link');
+    if (pickupLink) {
         const endpoint = new URL(pickupLink.href);
         endpoint.searchParams.set('pickup', 'count');
+        const number = new Intl.NumberFormat('fr-FR');
+        const badges = [...pickupLink.querySelectorAll('[data-seller-pickup-count]')];
+        const description = document.getElementById('seller-pickup-count-description');
         let revision = 0;
-        const updatePickupCount = count => {
-            if (!Number.isInteger(count) || count < 0) return;
-            pickupBadge.hidden = count === 0;
-            pickupBadge.textContent = count || '';
-            document.getElementById('seller-pickup-count-description').textContent = count ? count + ' colis éligibles' : '';
-            if (count) pickupLink.setAttribute('aria-describedby', 'seller-pickup-count-description');
+        const updatePickupCounts = counts => {
+            if (!counts || ![counts.eligible, counts.stockEligible].every(value => Number.isInteger(value) && value >= 0)) return;
+            for (const badge of badges) {
+                const count = counts[badge.dataset.sellerPickupCount];
+                badge.hidden = count === 0;
+                badge.querySelector('b').textContent = number.format(count);
+            }
+            const labels = [];
+            if (counts.eligible) labels.push(number.format(counts.eligible) + ' colis éligible(s)');
+            if (counts.stockEligible) labels.push(number.format(counts.stockEligible) + ' unité(s) de stock en attente');
+            description.textContent = labels.join(' · ');
+            if (labels.length) pickupLink.setAttribute('aria-describedby', description.id);
             else pickupLink.removeAttribute('aria-describedby');
         };
         document.addEventListener('seller:pickup-count', event => {
             revision++;
-            updatePickupCount(event.detail);
+            updatePickupCounts(event.detail);
         });
         async function refreshPickupCount() {
             if (document.hidden) return;
@@ -32,8 +40,8 @@
             try {
                 const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
                 if (!response.ok || response.redirected) return;
-                const { eligible } = await response.json();
-                if (revision === requestRevision) updatePickupCount(eligible);
+                const counts = await response.json();
+                if (revision === requestRevision) updatePickupCounts(counts);
             } catch {
                 // Keep the last known count until the next refresh.
             }

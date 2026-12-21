@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/Parcel_Pickup.php';
 require_once __DIR__ . '/Parcel_Pickup_Bon.php';
+require_once __DIR__ . '/Parcel_Pickup_Create.php';
 require_once __DIR__ . '/../../Config/Parcel_Actions.php';
 
 const SELLER_PICKUP_MANAGE_ROUTE = 'operations/Modifier/Ramassage';
@@ -10,8 +11,58 @@ const SELLER_PICKUP_MANAGE_TOKEN = 'seller-pickup-management';
 function sellerPickupBonVersion(array $bon): string
 {
     return hash('sha256', serialize(array_intersect_key($bon, array_flip([
-        'last_uptade', 'statu', 'colis_list', 'vendeur_ville', 'vendeur_adresse', 'commentaire',
+        'last_uptade', 'statu', 'colis_list', 'vendeur_ville', 'vendeur_adresse', 'commentaire', 'seller_deleted_at',
     ]))));
+}
+
+function sellerPickupMayRestore(array $bon): bool
+{
+    $route = $bon['type'] === 'Stock' ? 'operations/Add/Ramassage_Stock' : 'operations/Add/Ramassage_Colis';
+    return !empty($bon['seller_deleted_at']) && $bon['statu'] === 'Annulé' && empty($bon['livreur_id'])
+        && valimexCanRoute('seller', $route, 'POST');
+}
+
+function sellerPickupRestore(PDO $pdo, int $seller, string $name, string $reference): void
+{
+    $pdo->beginTransaction();
+    try {
+        sellerPickupLockAccount($pdo, $seller);
+        $bon = sellerPickupBon($pdo, $seller, $reference, true);
+        if (!$bon || !sellerPickupMayRestore($bon) || !hash_equals(sellerPickupBonVersion($bon), valimexPostText('version'))) {
+            throw new DomainException('Cette demande a changé ou ne peut plus être restaurée.');
+        }
+        $manifest = sellerPickupManifest($bon);
+        if (!$manifest || count($manifest) !== count(array_unique($manifest))) {
+            throw new DomainException('La liste des éléments de ce bon ne permet pas sa restauration.');
+        }
+        $savedCity = sellerPickupBonText($bon['vendeur_ville']);
+        try {
+            $city = sellerPickupCity($pdo, $savedCity);
+        } catch (DomainException) {
+            $city = ['name' => $savedCity, 'id' => 0];
+        }
+        $context = sellerPickupCreateContext($seller, $name, [], $city,
+            sellerPickupBonText($bon['vendeur_adresse']), sellerPickupBonText($bon['commentaire']));
+        if ($bon['type'] === 'Stock') {
+            $items = array_column(sellerPickupBonItems($pdo, $bon), null, 'entry');
+            $quantities = [];
+            foreach ($manifest as $entry) {
+                $item = $items[$entry] ?? null;
+                if (!$item) throw new DomainException('Une référence de stock de ce bon est introuvable.');
+                $id = (int) ($item['product_id'] !== null ? $item['parent_stock_id'] : $item['id']);
+                if ($id < 1) throw new DomainException('Le stock d’origine d’une variante est introuvable.');
+                $quantity = stockQuantity($item['quantites_demandees'] ?? $item['quantites_totale']);
+                $quantities[$id] = ($quantities[$id] ?? 0) + $quantity;
+            }
+            sellerPickupCreateStock($pdo, $context, $quantities, $bon['ramassage_id'], $bon);
+        } else {
+            sellerPickupCreateParcels($pdo, $context, $manifest, $bon['ramassage_id'], $bon);
+        }
+        $pdo->commit();
+    } finally {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        $pdo->exec('SET @parcel_note = NULL');
+    }
 }
 
 function sellerPickupEditOptions(PDO $pdo, array $bon): array

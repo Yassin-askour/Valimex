@@ -30,6 +30,9 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     $canReceiveStock = false;
     if ($Ramassage['type'] === 'Stock') {
         $receivedStock = stockPickupLines($pdo, $Ramassage);
+        foreach (['vendeur_ville', 'vendeur_adresse', 'commentaire'] as $field) {
+            $Ramassage[$field] = html_entity_decode((string) $Ramassage[$field], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
         $canReceiveStock = $Ramassage['statu'] === 'Ramassé' && in_array('Ramassé', array_column($receivedStock, 'statu'), true);
         $_SESSION['stock_receipt_csrf'] ??= bin2hex(random_bytes(32));
     }

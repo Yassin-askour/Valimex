@@ -35,12 +35,12 @@ $url = static function (array $params = []) use ($base, $filters, $page): string
 $historyId = max(0, (int) $get('mouvements'));
 $historyPage = max(1, (int) $get('page_mouvements'));
 [$historyItem, $moves, $legacy, $more] = $historyId ? sellerStockMovements($pdo, (int) $user_id, $historyId, $historyPage) : [null, [], [], false];
-$mayPickup = valimexCanRoute('seller', 'Nouvelle_Ramassage_Stock');
+$mayPickup = valimexCanRoute('seller', 'operations/Add/Ramassage_Stock', 'POST');
 $mayCreate = valimexCanRoute('seller', 'Nouveau_Stock');
 $parcelEntryToolbar = static function () use ($mayCreate, $mayPickup): void { ?>
     <div class="d-flex flex-wrap gap-2">
         <?php if ($mayCreate): ?><a class="btn btn-outline-primary" href="<?= Vendeur_URL_ ?>Nouveau_Stock">Ajouter un produit</a><?php endif; ?>
-        <?php if ($mayPickup): ?><a class="btn btn-primary" href="<?= Vendeur_URL_ ?>Nouvelle_Ramassage_Stock"><i class="ti ti-truck-loading" aria-hidden="true"></i> Demander un ramassage</a><?php endif; ?>
+        <?php if ($mayPickup): ?><a class="btn btn-primary" href="<?= Vendeur_URL_ ?>Nouvelle_Ramassage_Colis?type=stock#pickup-stock-section"><i class="ti ti-truck-loading" aria-hidden="true"></i> Demander un ramassage</a><?php endif; ?>
     </div>
 <?php };
 
@@ -49,7 +49,8 @@ $stockPageContent = static function () use ($buckets, $totals, $catalog, $histor
     $actions = [
         'created' => 'Stock déclaré', 'replenished' => 'Réapprovisionnement déclaré', 'requested' => 'Réservation pour ramassage',
         'collected' => 'Ramassage confirmé', 'not_collected' => 'Quantité non ramassée', 'cancelled' => 'Ramassage annulé',
-        'removed' => 'Retrait du bon', 'received' => 'Réception au hub', 'used' => 'Unités affectées à un colis',
+        'removed' => 'Retrait du bon', 'restored' => 'Réservation après restauration du bon',
+        'received' => 'Réception au hub', 'used' => 'Unités affectées à un colis',
     ];
     $roles = ['seller' => 'Vendeur', 'admin' => 'Administration', 'courier' => 'Livreur', 'system' => 'Système'];
     $locations = ['seller' => 'Chez le vendeur', 'requested' => 'Réservées', 'transfer' => 'En transfert', 'hub' => 'Au hub', 'parcel' => 'Dans un colis'];
@@ -165,7 +166,7 @@ $stockPageContent = static function () use ($buckets, $totals, $catalog, $histor
                         </dl>
                         <div class="stock-item-actions">
                             <?php if ($mayPickup && $item['quantities']['seller'] && in_array($item['statu'], ['En Attente', 'Valide'], true)): ?>
-                                <a class="btn btn-outline-primary" href="<?= Vendeur_URL_ ?>Nouvelle_Ramassage_Stock?stock=<?= (int) $item['id'] ?>">Préparer le ramassage</a>
+                                <a class="btn btn-outline-primary" href="<?= Vendeur_URL_ ?>Nouvelle_Ramassage_Colis?type=stock&amp;stock=<?= (int) $item['id'] ?>#pickup-stock-section">Préparer le ramassage</a>
                             <?php endif; ?>
                             <a class="btn btn-outline-secondary" href="<?= parcelText($url(['mouvements' => $item['id']])) ?>#stock-history"
                                 aria-label="<?= parcelText('Historique · ' . $item['stock_id']) ?>"><i class="ti ti-history" aria-hidden="true"></i> Historique</a>

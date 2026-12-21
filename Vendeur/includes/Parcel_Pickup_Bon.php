@@ -103,6 +103,7 @@ function sellerPickupBonHistory(PDO $pdo, array $bon): array
         $action = match (true) {
             $isCreation => 'Création de la demande',
             str_starts_with($note, 'Suppression de la demande') => 'Suppression de la demande',
+            str_starts_with($note, 'Restauration de la demande') => 'Restauration de la demande',
             str_starts_with($note, 'Modification de la demande') => 'Modification de la demande',
             $state === 'Ramassage En Cour' => 'Affectation',
             in_array($state, SELLER_PICKUP_COMPLETE, true) => $state === 'Ramassé' ? 'Ramassage' : 'Réception en entrepôt',
@@ -124,9 +125,10 @@ function sellerPickupBonHistory(PDO $pdo, array $bon): array
             WHERE vendeur_id = ? AND creation_date >= ? AND code <> ? AND
             (LOCATE(CONCAT('Ajout au ramassage ', ?, ' · '), commentaire) = 1
             OR LOCATE(CONCAT('Retrait du ramassage ', ?, ' · '), commentaire) = 1
-            OR LOCATE(CONCAT('Suppression du ramassage ', ?, ' · '), commentaire) = 1) ORDER BY id");
+            OR LOCATE(CONCAT('Suppression du ramassage ', ?, ' · '), commentaire) = 1
+            OR LOCATE(CONCAT('Restauration du ramassage ', ?, ' · '), commentaire) = 1) ORDER BY id");
         $reference = $bon['ramassage_id'];
-        $stmt->execute([$bon['vendeur_id'], $bon['creation_date'], $reference, $reference, $reference, $reference]);
+        $stmt->execute([$bon['vendeur_id'], $bon['creation_date'], $reference, $reference, $reference, $reference, $reference]);
         foreach ($stmt as $event) {
             [$action, $change] = explode(' · ', $event['commentaire'], 2) + ['', ''];
             $events[] = ['date' => $event['creation_date'], 'actor' => sellerPickupBonText($event['action_par']),
@@ -153,6 +155,7 @@ function sellerPickupBonHistory(PDO $pdo, array $bon): array
         };
         $action = match (true) {
             str_starts_with($note, 'Suppression du ramassage') => 'Restauration après suppression',
+            str_starts_with($note, 'Restauration du ramassage') => 'Réintégration après restauration du bon',
             str_starts_with($note, 'Retrait du ramassage') => 'Retrait du ramassage',
             (bool) $event['pickup_attached'] => 'Ajout au ramassage',
             $event['status_code'] === 'picked_up' => 'Colis ramassé',
