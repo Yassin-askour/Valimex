@@ -513,6 +513,7 @@ $Ramassages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
                                         <form id="statusForm2" action="operations/Modifier/Ramassage_Statut" method="POST" enctype="multipart/form-data">
+                                            <?= valimexFormTokenField('courier-stock-pickup') ?>
                                             <div class="modal-body">
                                                 <input type="hidden" name="id" id="Ramassage_id" />
                                                 <div class="row">

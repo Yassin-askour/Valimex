@@ -2,6 +2,7 @@
 
 const PARCEL_PROOF_MAX_BYTES = 1048576;
 require_once __DIR__ . '/Upload_Security.php';
+require_once __DIR__ . '/Stock_Movements.php';
 
 function parcelActionDate($value): ?string
 {
@@ -45,7 +46,7 @@ function parcelOperationNote(PDO $pdo, string $note): void
     $pdo->prepare('SET @parcel_note = ?')->execute([$note === '' ? null : $note]);
 }
 
-function parcelPickupChange(PDO $pdo, int $id, string $input, ?string $report, string $note, string $role): void
+function parcelPickupChange(PDO $pdo, int $id, string $input, ?string $report, string $note, string $role, ?array $stockQuantities = null): void
 {
     $options = [
         'Ramassé' => ['Ramassé','Ramassé'],
@@ -85,11 +86,7 @@ function parcelPickupChange(PDO $pdo, int $id, string $input, ?string $report, s
         $pdo->prepare('UPDATE ramassage SET statu = ?, date_ramassage = COALESCE(?, date_ramassage) WHERE id = ?')
             ->execute([$pickupStatus, $report, $id]);
         if ($pickup['type'] === 'Stock') {
-            $stockStatus = $pickupStatus === 'Annulé' ? 'En Attente' : ($pickupStatus === 'Ramassé' ? 'Ramassé' : 'En Attente Ramassage');
-            $pdo->prepare("UPDATE stock SET statu = ?, ramassage_id = ?
-                WHERE ramassage_id = ? AND vendeur_id = ? AND statu = 'En Attente Ramassage'")
-                ->execute([$stockStatus, $pickupStatus === 'Annulé' ? null : $pickup['ramassage_id'],
-                    $pickup['ramassage_id'], $pickup['vendeur_id']]);
+            stockChangePickup($pdo, $pickup, $pickupStatus, $stockQuantities);
         } else {
             $pdo->prepare("UPDATE expeditions SET statut = ?, date_ramassage = IF(? = 'Ramassé', NOW(), date_ramassage)
                 WHERE (bon_ramassage_id = ? OR bon_ramassage_ref = ?) AND vendeur_id = ?

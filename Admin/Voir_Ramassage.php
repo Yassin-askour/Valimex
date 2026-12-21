@@ -1,6 +1,7 @@
 <?php
 require "Config/config.php";
 require 'operations/verify.php';
+require_once __DIR__ . '/../Config/Stock_Movements.php';
 
 // Liste des couleurs pour les statuts
 $classList = [
@@ -15,7 +16,7 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     $ramassage_id = trim($_GET["id"]);
     
     // 1. Récupération des infos du Ramassage
-    $stmt = $pdo->prepare("SELECT ramassage_id, type, vendeur_id, creation_date_text, statu, commentaire, vendeur_adresse, vendeur_phone, vendeur_ville, vendeur_profile, vendeur_name FROM ramassage WHERE id = :ramassage_id");
+    $stmt = $pdo->prepare("SELECT ramassage_id, type, vendeur_id, colis_list, creation_date_text, statu, commentaire, vendeur_adresse, vendeur_phone, vendeur_ville, vendeur_profile, vendeur_name FROM ramassage WHERE id = :ramassage_id");
     $stmt->execute([':ramassage_id' => $ramassage_id]);
     $Ramassage = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -28,10 +29,7 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     $receivedStock = [];
     $canReceiveStock = false;
     if ($Ramassage['type'] === 'Stock') {
-        $stmt = $pdo->prepare('SELECT title, stock_id, quantites_totale, statu FROM stock
-            WHERE ramassage_id = ? AND vendeur_id = ? ORDER BY id');
-        $stmt->execute([$Ramassage['ramassage_id'], $Ramassage['vendeur_id']]);
-        $receivedStock = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $receivedStock = stockPickupLines($pdo, $Ramassage);
         $canReceiveStock = $Ramassage['statu'] === 'Ramassé' && in_array('Ramassé', array_column($receivedStock, 'statu'), true);
         $_SESSION['stock_receipt_csrf'] ??= bin2hex(random_bytes(32));
     }
@@ -136,8 +134,12 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
                                             <ul class="list-group mb-3">
                                                 <?php foreach ($receivedStock as $item): ?>
                                                     <li class="list-group-item d-flex justify-content-between gap-3 flex-wrap">
-                                                        <span><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars($item['stock_id'], ENT_QUOTES, 'UTF-8') ?></span>
-                                                        <span><?= (int) $item['quantites_totale'] ?> unité(s) · <?= htmlspecialchars($item['statu'], ENT_QUOTES, 'UTF-8') ?></span>
+                                                        <span><?= parcelText($item['title']) ?> · <?= parcelText($item['item_reference']) ?></span>
+                                                        <span><?= (int) $item['requested'] ?> demandée(s)
+                                                            <?php if ($Ramassage['statu'] === 'Ramassé'): ?>
+                                                                · <?= (int) $item['quantites_totale'] ?> ramassée(s)<?= $item['statu'] === 'Valide' ? ' · Réception confirmée' : '' ?>
+                                                            <?php endif; ?>
+                                                        </span>
                                                     </li>
                                                 <?php endforeach; ?>
                                             </ul>

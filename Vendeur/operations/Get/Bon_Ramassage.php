@@ -102,7 +102,12 @@ ob_start();
                         <?php endif; ?>
                     <?php else: ?>Détail indisponible<?php endif; ?>
                 </td>
-                <?php if ($stock): ?><td class="money"><?= parcelText($item['quantites_totale'] ?? '—') ?></td>
+                <?php if ($stock): ?><td class="money">
+                    <?= parcelText($item['quantites_demandees'] ?? $item['quantites_totale'] ?? '—') ?>
+                    <?php if ($bon['statu'] === 'Ramassé' && isset($item['quantites_demandees'])): ?>
+                        <div class="item-label"><?= (int) $item['quantites_totale'] ?> ramassée(s)</div>
+                    <?php endif; ?>
+                </td>
                 <?php else: ?>
                     <td class="money"><?= $money($item['prix'] ?? null) ?></td>
                     <td class="money"><?= $money($item['tarif'] ?? null) ?></td>

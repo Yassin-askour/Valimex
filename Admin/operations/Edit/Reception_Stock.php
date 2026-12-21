@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/../../Config/config.php';
 require __DIR__ . '/../verify.php';
+require_once __DIR__ . '/../../../Config/Stock_Movements.php';
 
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 $token = $_POST['stock_receipt_csrf'] ?? '';
@@ -23,7 +24,7 @@ try {
         message('Le ramassage du stock doit être confirmé avant sa réception.', $location, 'error');
     }
 
-    $stmt = $pdo->prepare("SELECT id, stock_id, parent_stock_id, quantites_totale FROM stock
+    $stmt = $pdo->prepare("SELECT id, stock_id, parent_stock_id, product_id, quantites_totale FROM stock
         WHERE ramassage_id = ? AND vendeur_id = ? AND statu = 'Ramassé' ORDER BY id FOR UPDATE");
     $stmt->execute([$pickup['ramassage_id'], $pickup['vendeur_id']]);
     $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -33,9 +34,10 @@ try {
     }
 
     $activate = $pdo->prepare("UPDATE stock SET statu = 'Valide', quantites_disponibles = ? WHERE id = ?");
-    $replenish = $pdo->prepare("UPDATE stock SET quantites_disponibles = quantites_disponibles + ?,
+    $replenish = $pdo->prepare("UPDATE stock SET statu = 'Valide', quantites_disponibles = quantites_disponibles + ?,
         quantites_totale = quantites_totale + ?, derniere_quantite_ajoutee = ?
-        WHERE id = ? AND vendeur_id = ? AND statu = 'Valide'");
+        WHERE id = ? AND vendeur_id = ? AND parent_stock_id IS NULL AND product_id <=> ?
+            AND (statu = 'Valide' OR (product_id IS NOT NULL AND statu = 'En Attente'))");
     $history = $pdo->prepare("INSERT INTO historique (code, vendeur_id, statu, commentaire, action_par, date_text)
         VALUES (?, ?, 'Entrepote', ?, ?, ?)");
     $actor = 'VALIMEX Admin : ' . ($_SESSION['name'] ?? '');
@@ -47,13 +49,15 @@ try {
             message('Une quantité de stock est invalide.', $location, 'error');
         }
         if ($item['parent_stock_id']) {
-            $replenish->execute([$quantity, $quantity, $quantity, $item['parent_stock_id'], $pickup['vendeur_id']]);
+            $replenish->execute([$quantity, $quantity, $quantity, $item['parent_stock_id'], $pickup['vendeur_id'], $item['product_id']]);
             if ($replenish->rowCount() !== 1) {
                 $pdo->rollBack();
                 message('Le stock d’origine du réapprovisionnement est indisponible.', $location, 'error');
             }
         }
         $activate->execute([$item['parent_stock_id'] ? 0 : $quantity, $item['id']]);
+        stockMovement($pdo, (int) ($item['parent_stock_id'] ?? $item['id']), (int) $pickup['vendeur_id'],
+            'received', $quantity, 'transfer', 'hub', $pickup['ramassage_id']);
         $history->execute([$item['stock_id'], $pickup['vendeur_id'], "$quantity unité(s) réceptionnée(s).", $actor, $dateText]);
     }
     $history->execute([$pickup['ramassage_id'], $pickup['vendeur_id'], 'Réception du stock confirmée.', $actor, $dateText]);

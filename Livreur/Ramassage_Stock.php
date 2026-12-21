@@ -110,7 +110,7 @@ $pdo = null;
                                                                     data-id="<?= $Ramassage['ramassage_id']; ?>">
                                                                     <i class="ti ti-eye ti-md"></i>
                                                                 </a>
-                                                                <a class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill" href="Detail_Commande?id=<?= $Ramassage['id'] ?>" data-bs-toggle="tooltip" title="Détails">
+                                                                <a class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill" href="Detail_Ramassage?id=<?= (int) $Ramassage['id'] ?>" data-bs-toggle="tooltip" title="Détails du stock">
                                                                     <i class="ti ti-info-circle ti-md"></i>
                                                                 </a>
                                                             </td>
@@ -131,6 +131,7 @@ $pdo = null;
                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
                                         <form id="statusForm" action="operations/Modifier/Ramassage_Statut" method="POST" enctype="multipart/form-data">
+                                            <?= valimexFormTokenField('courier-stock-pickup') ?>
                                             <div class="modal-body">
                                                 <input type="hidden" name="id" id="Ramassage_id" />
                                                 <div class="row">

@@ -34,10 +34,12 @@ function sellerPickupBonItems(PDO $pdo, array $bon, bool $lock = false, array $a
     $reference = $bon['ramassage_id'];
     $suffix = $lock ? ' FOR UPDATE' : '';
     if ($bon['type'] === 'Stock') {
-        $stmt = $pdo->prepare("SELECT *, 'stock' AS source, stock_id AS code, statu AS raw_status,
-            CAST(id AS CHAR) AS entry, (ramassage_id = ?) AS linked
-            FROM stock WHERE vendeur_id = ? AND (ramassage_id = ? OR CAST(id AS CHAR) IN ($slots))
-            ORDER BY id$suffix");
+        $stmt = $pdo->prepare("SELECT s.*, 'stock' AS source, COALESCE(
+                (SELECT p.stock_id FROM stock p WHERE p.id = s.parent_stock_id AND p.vendeur_id = s.vendeur_id
+                    AND s.product_id IS NOT NULL), s.stock_id) AS code,
+            s.statu AS raw_status, CAST(s.id AS CHAR) AS entry, (s.ramassage_id = ?) AS linked
+            FROM stock s WHERE s.vendeur_id = ? AND (s.ramassage_id = ? OR CAST(s.id AS CHAR) IN ($slots))
+            ORDER BY s.id$suffix");
         $stmt->execute([$reference, $owner, $reference, ...$codes]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

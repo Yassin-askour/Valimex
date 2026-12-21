@@ -1,70 +1,88 @@
 <?php
 require __DIR__ . '/../../Config/config.php';
 require __DIR__ . '/../verify.php';
+require_once __DIR__ . '/../../includes/Stock_Catalog.php';
 
 $location = Vendeur_URL_ . 'Nouvelle_Ramassage_Stock';
-$items = is_string($_POST['Stock_List'] ?? null) ? json_decode($_POST['Stock_List'], true) : null;
-$address = is_string($_POST['Adresse'] ?? null) ? trim($_POST['Adresse']) : '';
-$city = is_string($_POST['ville'] ?? null) ? trim($_POST['ville']) : '';
-$comment = is_string($_POST['Commentaire'] ?? null) ? trim($_POST['Commentaire']) : '';
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ' . $location);
+    header('Location: ' . $location, true, 303);
     exit;
 }
-if (!is_array($items) || !$items || $city === '' || $address === '') {
-    message('Sélectionnez un stock et renseignez la ville et l’adresse.', $location, 'error');
-}
-$ids = array_unique(array_map('intval', array_column($items, 'ColiId')));
-if (!$ids || min($ids) < 1 || count($ids) > 500) {
-    message('Sélection de stock invalide.', $location, 'error');
-}
-
+valimexRequireFormToken('seller-stock-pickup');
+$seller = (int) $user_id;
+$address = valimexPostText('Adresse');
+$comment = valimexPostText('Commentaire');
 try {
-    $pdo->beginTransaction();
-    $placeholders = implode(',', array_fill(0, count($ids), '?'));
-    $params = array_merge([$user_id], $ids);
-    $stmt = $pdo->prepare("SELECT id, stock_id, quantites_totale FROM stock
-        WHERE vendeur_id = ? AND id IN ($placeholders) AND statu = 'En Attente' ORDER BY id FOR UPDATE");
-    $stmt->execute($params);
-    $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    if (count($products) !== count($ids)) {
-        $pdo->rollBack();
-        message('Un produit sélectionné a déjà été confié au ramassage ou est indisponible.', $location, 'error');
+    $values = $_POST['quantity'] ?? [];
+    if (valimexPostText('complete') !== 'yes' || !is_array($values)
+        || $address === '' || mb_strlen($address) > 255 || mb_strlen($comment) > 255) {
+        throw new DomainException('Renseignez l’adresse et vérifiez les quantités et le commentaire.');
     }
+    $city = valimexRequireDeliveryCity($pdo, valimexLocationId(valimexPostText('ville')))['name'];
+    $quantities = [];
+    foreach ($values as $id => $quantity) {
+        if ($quantity === '' || $quantity === '0') continue;
+        $quantities[stockQuantity($id)] = stockQuantity($quantity);
+    }
+    if (!$quantities || count($quantities) > 500) throw new DomainException('Sélectionnez entre 1 et 500 produits ou variantes.');
+    $total = array_sum($quantities);
+    if ($total > 2147483647) throw new DomainException('La quantité totale demandée est trop élevée.');
 
-    $reference = 'VL' . $user_id . strtoupper(bin2hex(random_bytes(5))) . 'RM-S';
-    $date = new IntlDateFormatter('fr_FR', IntlDateFormatter::FULL, IntlDateFormatter::SHORT);
-    $date->setPattern('EEEE d MMMM y, à HH:mm');
-    $dateText = ucfirst($date->format(new DateTime()));
-    $seller = $pdo->prepare('SELECT ramasseur_id, ramasseur_name FROM vendeurs WHERE id = ?');
-    $seller->execute([$user_id]);
-    $pickup = $seller->fetch(PDO::FETCH_ASSOC);
-    $pickupState = empty($pickup['ramasseur_id']) ? 'En Attente Ramassage' : 'Ramassage En Cour';
+    $pdo->beginTransaction();
+    $slots = implode(',', array_fill(0, count($quantities), '?'));
+    $stmt = $pdo->prepare("SELECT * FROM stock WHERE vendeur_id = ? AND id IN ($slots) ORDER BY id FOR UPDATE");
+    $stmt->execute([$seller, ...array_keys($quantities)]);
+    $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if (count($products) !== count($quantities)) throw new DomainException('Un produit sélectionné ne fait pas partie de votre stock.');
+
+    $reference = 'VL' . $seller . strtoupper(bin2hex(random_bytes(5))) . 'RM-S';
+    $date = stockMovementDate();
+    $account = $pdo->prepare('SELECT ramasseur_id, ramasseur_name FROM vendeurs WHERE id = ?');
+    $account->execute([$seller]);
+    $pickup = $account->fetch(PDO::FETCH_ASSOC);
+    $assigned = !empty($pickup['ramasseur_id']) && !empty($pickup['ramasseur_name']);
+    $state = $assigned ? 'Ramassage En Cour' : 'En Attente Ramassage';
+    $depot = $pdo->prepare("INSERT INTO stock (stock_id, stock_plus, parent_stock_id, product_id, vendeur_id, vendeur_name,
+        vendeur_phone, title, quantites_disponibles, quantites_totale, quantites_demandees, derniere_quantite_ajoutee,
+        commentaire, photo, statu, creation_date_text) VALUES (?, 'oui', ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, 'En Attente', ?)");
+    $reserve = $pdo->prepare('UPDATE stock SET quantites_vendeur = quantites_vendeur - ? WHERE id = ? AND quantites_vendeur >= ?');
+    $attach = $pdo->prepare("UPDATE stock SET ramassage_id = ?, statu = 'En Attente Ramassage' WHERE id = ?");
+    $history = $pdo->prepare('INSERT INTO historique (code, vendeur_id, statu, commentaire, action_par, date_text) VALUES (?, ?, ?, ?, ?, ?)');
+    $actor = 'VALIMEX Vendeur #' . $seller . ' · ' . mb_substr($nom_store, 0, 200);
+    $manifest = [];
+    foreach ($products as $item) {
+        $id = (int) $item['id'];
+        $quantity = $quantities[$id];
+        $line = $id;
+        if ($item['product_id'] !== null) {
+            if ($item['parent_stock_id'] !== null || !in_array($item['statu'], ['En Attente', 'Valide'], true)
+                || $item['quantites_vendeur'] < $quantity) {
+                throw new DomainException("La quantité encore chez le vendeur est insuffisante pour {$item['stock_id']}.");
+            }
+            $reserve->execute([$quantity, $id, $quantity]);
+            if ($reserve->rowCount() !== 1) throw new DomainException("La quantité disponible a changé pour {$item['stock_id']}.");
+            $depot->execute(['VL-ST' . $seller . strtoupper(bin2hex(random_bytes(8))), $id, $item['product_id'], $seller,
+                $nom_store, $_SESSION['telephone'] ?? '', $item['title'], $quantity, $quantity, $quantity, $comment, $item['photo'], $date]);
+            $line = (int) $pdo->lastInsertId();
+        } elseif ($item['statu'] !== 'En Attente' || $item['ramassage_id'] || $quantity !== (int) $item['quantites_totale']) {
+            throw new DomainException("Le dépôt historique {$item['stock_id']} doit être demandé en totalité et être libre.");
+        }
+        $attach->execute([$reference, $line]);
+        $manifest[] = $line;
+        stockMovement($pdo, $id, $seller, 'requested', $quantity, 'seller', 'requested', $reference);
+        $history->execute([$item['stock_id'], $seller, 'En Attente Ramassage', "$quantity unité(s) réservée(s) pour $reference.", $actor, $date]);
+    }
     $stmt = $pdo->prepare("INSERT INTO ramassage (type, ramassage_id, vendeur_id, vendeur_name, vendeur_phone,
         statu, quantite, colis_list, vendeur_ville, vendeur_adresse, commentaire, creation_date_text,
         colis_number, vendeur_profile, livreur_id, livreur_name)
         VALUES ('Stock', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->execute([$reference, $user_id, $nom_store, $_SESSION['telephone'] ?? '', $pickupState,
-        array_sum(array_column($products, 'quantites_totale')), implode(', ', $ids), $city, $address,
-        $comment, $dateText, count($ids), $_SESSION['image_profil'] ?? '', $pickup['ramasseur_id'], $pickup['ramasseur_name']]);
-    $stmt = $pdo->prepare("UPDATE stock SET ramassage_id = ?, statu = 'En Attente Ramassage'
-        WHERE vendeur_id = ? AND id IN ($placeholders)");
-    $stmt->execute(array_merge([$reference], $params));
-    $history = $pdo->prepare("INSERT INTO historique (code, vendeur_id, statu, commentaire, action_par, date_text)
-        VALUES (?, ?, 'En Attente Ramassage', ?, ?, ?)");
-    $actor = 'VALIMEX Vendeur : ' . $nom_store;
-    $history->execute([$reference, $user_id, $comment, $actor, $dateText]);
-    foreach ($products as $product) {
-        $history->execute([$product['stock_id'], $user_id, $comment, $actor, $dateText]);
-    }
+    $stmt->execute([$reference, $seller, $nom_store, $_SESSION['telephone'] ?? '', $state, $total, implode(', ', $manifest),
+        $city, $address, $comment, $date, count($manifest), $_SESSION['image_profil'] ?? '',
+        $assigned ? $pickup['ramasseur_id'] : null, $assigned ? $pickup['ramasseur_name'] : null]);
+    $history->execute([$reference, $seller, $state, $comment, $actor, $date]);
     $pdo->commit();
-    message('Demande de ramassage du stock enregistrée.', Vendeur_URL_ . 'List_Ramassage', 'success');
-} catch (PDOException $error) {
-    if ($pdo->inTransaction()) {
-        $pdo->rollBack();
-    }
-    error_log('VALIMEX stock pickup failed (' . $error->getCode() . ').');
-    message('La demande de ramassage n’a pas pu être créée.', $location, 'error');
+    message('Demande de ramassage du stock enregistrée.', valimexCanRoute('seller', 'List_Ramassage') ? Vendeur_URL_ . 'List_Ramassage' : $location, 'success');
+} catch (Throwable $error) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    message(valimexSafeError($error), $location, 'error');
 }
-

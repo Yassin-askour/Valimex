@@ -4,12 +4,16 @@ require 'operations/verify.php';
 
 if (isset($_GET["id"])) {
     $Ramassage_id = $_GET["id"];
-    $stmt = $pdo->prepare("SELECT * FROM ramassage WHERE id = ?");
-    $stmt->execute([$Ramassage_id]);
+    $stmt = $pdo->prepare("SELECT * FROM ramassage WHERE id = ? AND livreur_id = ?");
+    $stmt->execute([$Ramassage_id, $user_id]);
     $Ramassage = $stmt->fetch();
     if (!$Ramassage) {
         header('Location: ' . Livreur_URL_ . 'Ramassage_Colis');
         exit();
+    }
+    if ($Ramassage['type'] === 'Stock') {
+        require __DIR__ . '/includes/Stock_Pickup_Detail.php';
+        return;
     }
 
     $sql = "SELECT * FROM historique WHERE code = :code ORDER BY id DESC";

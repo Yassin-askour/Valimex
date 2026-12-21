@@ -33,6 +33,7 @@ $sellerMenu = [
                 ['Validés', $stock, '', 'Valide'],
                 ['Stocks morts', $stock, '', 'Mort'],
             ]],
+            ['Ramassage de stock', 'Nouvelle_Ramassage_Stock'],
         ], 'ti-stack-3'],
         ['Gestion des paiements', [
             ['Demandes de paiement', 'Demande_Paiement'],
@@ -74,13 +75,17 @@ $isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sell
             || ($target === $sellerParent && $item['category'] === 'tous');
     }
     if ($target === $pickupRoute) {
-        return in_array($sellerRoute, [$pickupRoute, 'Detail_Ramassage', 'Nouvelle_Ramassage_Stock'], true);
+        return in_array($sellerRoute, [$pickupRoute, 'Detail_Ramassage'], true);
     }
     if ($target === 'List_Ramassage') {
         return $sellerRoute === $target;
     }
 
     $status = $item[3] ?? '';
+    if ($target === 'List_Stock') {
+        $menuStockStatus = in_array($sellerStatus, ['En Attente', 'Valide', 'Mort'], true) ? $sellerStatus : '';
+        return $sellerRoute === $target && $status === $menuStockStatus;
+    }
     return ($target === $sellerRoute && $status === $sellerStatus)
         || ($target === $sellerParent && $status === '');
 };

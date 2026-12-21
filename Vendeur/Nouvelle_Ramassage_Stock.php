@@ -1,134 +1,99 @@
 <?php
-require "Config/config.php";
-require 'operations/verify.php';
+require __DIR__ . '/Config/config.php';
+require __DIR__ . '/operations/verify.php';
+require_once __DIR__ . '/includes/Stock_Catalog.php';
+require_once __DIR__ . '/includes/Parcel_Pricing.php';
 
-$statu = "En Attente";
-$sql = "SELECT id, title, photo, quantites_totale, stock_id FROM stock WHERE vendeur_id = :Vendeur_id AND statu = :statu ORDER BY id DESC";
-$stmt = $pdo->prepare($sql);
-$stmt->bindParam(':Vendeur_id', $user_id, PDO::PARAM_INT);
-$stmt->bindParam(':statu', $statu);
-$stmt->execute();
-$Stocks = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-$sql = "SELECT name AS ville_name FROM villes ORDER BY name ASC";
-$stmt = $pdo->prepare($sql);
-$stmt->execute();
-$Villes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?>
-<!doctype html>
-<html lang="fr" class="valimex-seller light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
-
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Icons -->
-    <!-- Fonts -->
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/fontawesome.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/flag-icons.css" />
-    <!-- Core CSS -->
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
-    <!-- Vendors CSS -->
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
-    <!-- Page CSS -->
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/tagify/tagify.css " />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-select/bootstrap-select.css" />
-
-    <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
-    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
-</head>
-
-<body>
-    <!-- Layout wrapper -->
-    <div class="layout-wrapper layout-content-navbar">
-        <div class="layout-container">
-            <?php include 'includes/Menu.php'; ?>
-            <div class="layout-page">
-                <?php include 'includes/Navbar.php'; ?>
-                <div class="content-wrapper">
-
-                    <div class="flex-grow-1 container-p-y container-fluid">
-                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-6 row-gap-4">
-                            <div class="d-flex flex-column justify-content-center">
-                                <h4 class="mb-1">Demander Ramassage Stock</h4>
-                                <p class="mb-0"></p>
+$mayWrite = valimexCanRoute('seller', 'operations/Add/Ramassage_Stock', 'POST');
+$items = sellerStockIncoming($pdo, (int) $user_id);
+$cities = valimexCityCatalog($pdo);
+$preferred = filter_var($_GET['stock'] ?? null, FILTER_VALIDATE_INT);
+$profile = $pdo->prepare('SELECT ville_ramassage, adresse_complete FROM vendeurs WHERE id = ?');
+$profile->execute([$user_id]);
+$profile = $profile->fetch(PDO::FETCH_ASSOC) ?: [];
+$cityMatches = valimexCityIndex($cities)[valimexCityKey($profile['ville_ramassage'] ?? '')] ?? [];
+$defaultCity = count($cityMatches) === 1 ? (int) array_key_first($cityMatches) : 0;
+if (valimexCanRoute('seller', 'List_Stock')) {
+    $parcelEntryToolbar = static function (): void { ?>
+        <a class="btn btn-outline-primary" href="<?= Vendeur_URL_ ?>List_Stock">Voir mon stock</a>
+    <?php };
+}
+$stockPageContent = static function () use ($mayWrite, $items, $cities, $preferred, $profile, $defaultCity): void {
+    if (!$mayWrite || !$items): ?>
+        <div class="card stock-card">
+            <p class="stock-empty"><?= !$mayWrite ? 'Vous ne disposez pas de l’autorisation de demander un ramassage de stock.'
+                : 'Aucun produit ni variante n’a de quantité disponible chez le vendeur.' ?></p>
+            <?php if (valimexCanRoute('seller', 'Nouveau_Stock')): ?><a class="btn btn-outline-primary mt-3 align-self-start" href="<?= Vendeur_URL_ ?>Nouveau_Stock">Ajouter du stock</a><?php endif; ?>
+        </div>
+    <?php return; endif; ?>
+    <form class="stock-form" method="post" action="<?= Vendeur_URL_ ?>operations/Add/Ramassage_Stock" data-stock-pickup>
+        <?= valimexFormTokenField('seller-stock-pickup') ?>
+        <section class="card stock-card" aria-labelledby="stock-select">
+            <h2 id="stock-select"><i class="ti ti-package-export" aria-hidden="true"></i> Produits à remettre</h2>
+            <p>Indiquez une quantité pour chaque référence à ramasser. Les autres unités restent chez vous.</p>
+            <div class="stock-pickup-search" hidden>
+                <label class="form-label" for="stock-pickup-search">Rechercher un produit ou une référence</label>
+                <input class="form-control" type="search" id="stock-pickup-search" data-stock-filter>
+            </div>
+            <ul class="stock-items">
+                <?php foreach ($items as $item): ?>
+                    <?php $legacy = $item['product_id'] === null; $pending = (int) $item['pending']; ?>
+                    <li class="stock-item stock-pickup-item" data-stock-choice>
+                        <div class="stock-product-heading">
+                            <span class="stock-preview stock-preview-small">
+                                <?php if ($photo = sellerStockPhoto($item['photo'])): ?><img src="<?= parcelText($photo) ?>" alt="" loading="lazy">
+                                <?php else: ?><i class="ti ti-package" aria-hidden="true"></i><?php endif; ?>
+                            </span>
+                            <div><strong><?= parcelText($item['title']) ?></strong>
+                                <small><?= parcelText($item['stock_id']) ?></small>
+                                <span class="stock-badge" data-tone="seller"><?= $pending ?> chez le vendeur</span>
                             </div>
                         </div>
-                        <div class="row">
-                            <!-- Tagify -->
-                            <div class="col-12">
-                                <div class="card mb-6">
-                                    <h5 class="card-header"></h5>
-                                    <div class="card-body">
-                                        <form action="operations/Add/Ramassage_Stock" method="POST">
-                                            <div class="row">
-                                                <div class="col-12 mb-4">
-                                                    <label for="TagifyUserList" class="form-label">Stock à ramasser</label>
-                                                    <input id="TagifyUserList" name="Stock_List" class="form-control" placeholder="Choisir Stock" required/>
-                                                </div>
-                                                <div class="mb-4 col-md-6">
-                                                    <label for="Select_Ville" class="form-label">Ville/Quartier du ramassage</label>
-                                                    <select id="Select_Ville" name="ville" class="selectpicker w-100" data-style="btn-default" data-live-search="true" required>
-                                                        <option value="">Sélectionnez Ville</option>
-                                                        <?php foreach ($Villes as $Ville): ?>
-                                                            <option data-tokens="<?= $Ville["ville_name"] ?>" <?= ($_SESSION['ville'] == $Ville["ville_name"]) ? 'selected' : '' ?>>
-                                                                <?= $Ville["ville_name"] ?>
-                                                            </option>
-                                                        <?php endforeach; ?>
-                                                    </select>
-                                                </div>
-                                                <div class="col-md-6 mb-4">
-                                                    <label class="form-label" for="Adresse">Adresse</label>
-                                                    <input type="text" class="form-control" id="Adresse" placeholder="Adresse" name="Adresse" value="<?= $sellerEscape($_SESSION['adresse'] ?? '') ?>" required/>
-                                                </div>
-                                                <div class="col-md-12 mb-4">
-                                                    <div class="">
-                                                        <label class="col-sm-3 col-form-label text-sm-start" for="Commentaire" style="width: 100%;">Commentaire</label>
-                                                        <textarea id="Commentaire" rows="3" class="form-control" spellcheck="false" name="Commentaire" style="overflow: hidden; overflow-wrap: break-word; resize: none; text-align: start; height: 87px;"></textarea>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex align-content-center flex-wrap gap-4 justify-content-end">
-                                                    <div class="d-flex gap-4">
-                                                        <button type="submit" class="btn btn-primary">Enregistrer</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
+                        <div>
+                            <label class="form-label" for="stock-qty-<?= (int) $item['id'] ?>">À ramasser <span class="visually-hidden"><?= parcelText($item['stock_id']) ?></span></label>
+                            <?php if ($legacy): ?>
+                                <select class="form-select" id="stock-qty-<?= (int) $item['id'] ?>" name="quantity[<?= (int) $item['id'] ?>]" data-stock-quantity>
+                                    <option value="">Aucune unité</option>
+                                    <option value="<?= $pending ?>" <?= (int) $item['id'] === $preferred ? 'selected' : '' ?>>Tout le dépôt (<?= $pending ?>)</option>
+                                </select>
+                            <?php else: ?>
+                                <input class="form-control" id="stock-qty-<?= (int) $item['id'] ?>" name="quantity[<?= (int) $item['id'] ?>]" type="number"
+                                    min="0" max="<?= $pending ?>" value="<?= (int) $item['id'] === $preferred ? '1' : '' ?>" data-stock-quantity>
+                            <?php endif; ?>
                         </div>
-                    </div>
-                    <?php include 'includes/Footer.php'; ?>
-                    <div class="content-backdrop fade"></div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <p class="stock-empty mt-3" data-stock-no-results hidden>Aucun produit ne correspond à la recherche.</p>
+        </section>
+        <section class="card stock-card">
+            <h2><i class="ti ti-map-pin" aria-hidden="true"></i> Adresse du ramassage</h2>
+            <div class="stock-grid">
+                <div>
+                    <label class="form-label" for="stock-pickup-city">Ville ou quartier</label>
+                    <select class="form-select" name="ville" id="stock-pickup-city" required>
+                        <option value="">Sélectionner une ville</option>
+                        <?php foreach ($cities as $city): ?>
+                            <option value="<?= (int) $city['id'] ?>" <?= (int) $city['id'] === $defaultCity ? 'selected' : '' ?>><?= parcelText($city['city_label']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="stock-pickup-address">Adresse</label>
+                    <input class="form-control" name="Adresse" id="stock-pickup-address" value="<?= parcelText($profile['adresse_complete'] ?? '') ?>" maxlength="255" required>
+                </div>
+                <div class="stock-full">
+                    <label class="form-label" for="stock-pickup-note">Commentaire</label>
+                    <textarea class="form-control" name="Commentaire" id="stock-pickup-note" rows="2" maxlength="255"></textarea>
                 </div>
             </div>
-        </div>
-        <div class="layout-overlay layout-menu-toggle"></div>
-        <div class="drag-target"></div>
-    </div>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/jquery/jquery.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/popper/popper.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/js/bootstrap.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/hammer/hammer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/js/menu.js"></script>
-    <!-- Main JS -->
-    <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/tagify/tagify.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-select/bootstrap-select.js"></script>
-    <script>
-        const usersList = <?php echo json_encode(array_map(function ($item) {return ['value' => $item['id'],'name' => $item['title'],'avatar' => $item['photo'],'Quantite' => $item['quantites_totale'],'Stock_Id' => $item['stock_id'],'ColiId' => $item['id']];}, $Stocks)); ?>;
-    </script>
-    <script src="<?= Cdn_URL_ ?>assets/js/Nouvelle_Ramassage_Stock.js"></script>
-</body>
-</html>
+        </section>
+        <section class="card stock-card stock-summary" aria-label="Récapitulatif du ramassage">
+            <div><h2><i class="ti ti-truck-loading" aria-hidden="true"></i> Quantité à remettre</h2>
+                <p><output data-stock-total aria-live="polite">0</output> unité(s)</p></div>
+            <input type="hidden" name="complete" value="yes">
+            <button class="btn btn-primary" type="submit">Envoyer la demande de ramassage</button>
+        </section>
+    </form>
+<?php };
+require __DIR__ . '/includes/Stock_Page.php';

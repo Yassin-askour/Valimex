@@ -1,176 +1,186 @@
 <?php
-require "Config/config.php";
-require "operations/verify.php";
+require __DIR__ . '/Config/config.php';
+require __DIR__ . '/operations/verify.php';
+require_once __DIR__ . '/includes/Stock_Catalog.php';
+require_once __DIR__ . '/includes/Parcel_Pricing.php';
 
-$fields = "id, stock_id, title, photo, 
-    quantites_disponibles, derniere_quantite_ajoutee, 
-    quantites_totale, statu, commentaire, last_operation_date";
-
-$sql = "SELECT $fields FROM stock WHERE vendeur_id = :vendeur_id";
-$params = [':vendeur_id' => $user_id];
-
-if (!empty($_GET['statu'])) {
-    $sql .= " AND statu = :statu";
-    $params[':statu'] = $_GET['statu'];
+$get = static fn (string $key): string => is_string($_GET[$key] ?? null) ? trim($_GET[$key]) : '';
+$search = mb_substr($get('q'), 0, 100);
+$status = $get('statu');
+$buckets = [
+    'seller' => ['Chez le vendeur', 'clock'],
+    'requested' => ['Ramassage demandé', 'clipboard-list'],
+    'transfer' => ['En transfert', 'truck-delivery'],
+    'hub' => ['Disponibles au hub', 'building-warehouse'],
+];
+$stateOptions = array_map(static fn (array $bucket): string => $bucket[0], $buckets)
+    + ['En Attente' => 'En attente', 'Valide' => 'Validés', 'Mort' => 'Stocks morts'];
+if (!isset($stateOptions[$status])) $status = '';
+$filters = array_filter(['q' => $search, 'statu' => $status]);
+$base = Vendeur_URL_ . 'List_Stock';
+$catalog = sellerStockCatalog($pdo, (int) $user_id, $search, $status);
+$totals = array_fill_keys(array_keys($buckets), 0);
+foreach ($catalog as $group) {
+    foreach ($group['items'] as $item) {
+        foreach ($item['quantities'] as $key => $quantity) $totals[$key] += $quantity;
+    }
 }
+$pages = max(1, (int) ceil(count($catalog) / 12));
+$page = min($pages, max(1, (int) $get('page')));
+$catalog = array_slice($catalog, ($page - 1) * 12, 12);
+$url = static function (array $params = []) use ($base, $filters, $page): string {
+    $query = http_build_query($params + $filters + ($page > 1 ? ['page' => $page] : []));
+    return $base . ($query !== '' ? '?' . $query : '');
+};
+$historyId = max(0, (int) $get('mouvements'));
+$historyPage = max(1, (int) $get('page_mouvements'));
+[$historyItem, $moves, $legacy, $more] = $historyId ? sellerStockMovements($pdo, (int) $user_id, $historyId, $historyPage) : [null, [], [], false];
+$mayPickup = valimexCanRoute('seller', 'Nouvelle_Ramassage_Stock');
+$mayCreate = valimexCanRoute('seller', 'Nouveau_Stock');
+$parcelEntryToolbar = static function () use ($mayCreate, $mayPickup): void { ?>
+    <div class="d-flex flex-wrap gap-2">
+        <?php if ($mayCreate): ?><a class="btn btn-outline-primary" href="<?= Vendeur_URL_ ?>Nouveau_Stock">Ajouter un produit</a><?php endif; ?>
+        <?php if ($mayPickup): ?><a class="btn btn-primary" href="<?= Vendeur_URL_ ?>Nouvelle_Ramassage_Stock"><i class="ti ti-truck-loading" aria-hidden="true"></i> Demander un ramassage</a><?php endif; ?>
+    </div>
+<?php };
 
-$sql .= " ORDER BY id DESC";
-$stmt = $pdo->prepare($sql);
-$stmt->execute($params);
-$Colis = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+$stockPageContent = static function () use ($buckets, $totals, $catalog, $historyId, $historyPage, $historyItem, $moves, $legacy,
+    $more, $url, $base, $search, $status, $stateOptions, $mayPickup, $page, $pages): void {
+    $actions = [
+        'created' => 'Stock déclaré', 'replenished' => 'Réapprovisionnement déclaré', 'requested' => 'Réservation pour ramassage',
+        'collected' => 'Ramassage confirmé', 'not_collected' => 'Quantité non ramassée', 'cancelled' => 'Ramassage annulé',
+        'removed' => 'Retrait du bon', 'received' => 'Réception au hub', 'used' => 'Unités affectées à un colis',
+    ];
+    $roles = ['seller' => 'Vendeur', 'admin' => 'Administration', 'courier' => 'Livreur', 'system' => 'Système'];
+    $locations = ['seller' => 'Chez le vendeur', 'requested' => 'Réservées', 'transfer' => 'En transfert', 'hub' => 'Au hub', 'parcel' => 'Dans un colis'];
 ?>
-<!doctype html>
-<html lang="fr" class="valimex-seller light-style layout-compact layout-menu-fixed" dir="ltr" data-theme="theme-semi-dark" data-assets-path="<?= Cdn_URL_ ?>assets/" data-template="vertical-menu-template-starter" data-style="light">
-
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/fontawesome.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/tabler-icons.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/fonts/flag-icons.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/core.css" class="template-customizer-core-css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/css/demo.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.css" />
-    <link rel="stylesheet" href="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-datepicker/bootstrap-datepicker.css" />
-    <script src="<?= Cdn_URL_ ?>assets/vendor/js/helpers.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/js/template-customizer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/config.js"></script>
-    <?php require __DIR__ . '/includes/Workspace_Head.php'; ?>
-</head>
-
-<body>
-    <div class="layout-wrapper layout-content-navbar">
-        <div class="layout-container">
-            <?php include 'includes/Menu.php'; ?>
-            <div class="layout-page">
-                <?php include 'includes/Navbar.php'; ?>
-                <div class="content-wrapper">
-                    <div class="flex-grow-1 container-p-y container-fluid">
-                        <div class="app-ecommerce">
-                            <div class="row">
-                                <div class="col-12 col-lg-12">
-                                    <div class="card mb-6">
-                                        <div class="card-header">
-                                            <h5 class="card-tile mb-0">Stock List</h5>
-                                        </div>
-                                        <div class="card-body">
-                                            <table id="ListArticles" class="table table-striped" style="width:100%">
-                                                <thead>
-                                                    <tr>
-                                                        <th>produit</th>
-                                                        <th>Code</th>
-                                                        <th>Dernières Quantités</th>
-                                                        <th>Quantités totale</th>
-                                                        <th>statu</th>
-                                                        <th>Note</th>
-                                                        <th>Dernière action</th>
-                                                        <th>Action</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <?php foreach ($Colis as $Coli): ?>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                                                    <div class="avatar-wrapper">
-                                                                        <div class="avatar avatar-sm me-3">
-                                                                            <img src="<?= Cdn_URL_ ?>doc/Stock/<?= htmlspecialchars($Coli["photo"]) ?>"
-                                                                                alt="<?= htmlspecialchars($Coli["title"]) ?>"
-                                                                                class="rounded-2" width="40">
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="d-flex flex-column">
-                                                                        <h6 class="text-heading mb-0">
-                                                                            <?= strlen($Coli["title"]) > 20 ? substr($Coli["title"], 0, 20) . '...' : $Coli["title"] ?>
-                                                                        </h6>
-                                                                        <small>Quantité Restante : <?= $Coli["quantites_disponibles"] ?></small>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td><?= $Coli['stock_id'] ?></td>
-                                                            <td><?= $Coli['derniere_quantite_ajoutee'] ?></td>
-                                                            <td><?= $Coli['quantites_totale'] ?></td>
-                                                            <td>
-                                                                <span class="badge bg-label-<?= $classList[$Coli["statu"]] ?? "secondary" ?>">
-                                                                    <?= $Coli["statu"] ?>
-                                                                </span>
-                                                            </td>
-                                                            <td>
-                                                                <?= strlen($Coli["commentaire"]) > 20 ? substr($Coli["commentaire"], 0, 20) . '...' : $Coli["commentaire"] ?>
-                                                            </td>
-                                                            <td><?= (new DateTime($Coli['last_operation_date']))->format('d/m/Y H:i') ?></td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill" data-bs-toggle="modal" data-bs-target="#editUser2" title="Activité d\'expédition" data-id="<?= $Coli["stock_id"] ?>">
-                                                                    <i class="ti ti-eye ti-md"></i>
-                                                                </a>
-                                                            </td>
-                                                        </tr>
-                                                    <?php endforeach; ?>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="modal fade" id="editUser2" tabindex="-1" aria-hidden="true">
-                                <div class="modal-dialog modal-dialog-centered modal-lg">
-                                    <div class="modal-content">
-                                        <div class="modal-header mb-4">
-                                            <h5 class="modal-title" id="modalCenterTitle">Activité d'expédition</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body pt-1">
-                                            <ul class="timeline pb-0 mb-0">
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
+    <dl class="stock-overview" aria-label="Quantités affichées">
+        <?php foreach ($buckets as $key => [$label, $icon]): ?>
+            <div class="card stock-counter" data-tone="<?= $key ?>">
+                <i class="ti ti-<?= $icon ?>" aria-hidden="true"></i>
+                <div><dt><?= $label ?></dt><dd><?= number_format($totals[$key], 0, ',', ' ') ?></dd></div>
+            </div>
+        <?php endforeach; ?>
+    </dl>
+    <?php if ($historyId): ?>
+        <section class="card stock-card stock-history" id="stock-history" tabindex="-1" aria-labelledby="stock-history-title">
+            <div class="stock-heading-row">
+                <h2 id="stock-history-title"><i class="ti ti-history" aria-hidden="true"></i> Historique des mouvements</h2>
+                <a class="btn btn-outline-secondary" href="<?= parcelText($url()) ?>">Fermer</a>
+            </div>
+            <?php if (!$historyItem): ?><p role="alert">Cette référence est introuvable dans votre stock.</p>
+            <?php else: ?>
+                <p><?= parcelText($historyItem['title'] . ' · ' . $historyItem['stock_id']) ?></p>
+                <?php if (!$moves && !$legacy): ?><p class="stock-empty">Aucun mouvement enregistré pour cette référence.</p><?php endif; ?>
+                <ol>
+                    <?php foreach ($moves as $move): ?>
+                        <li>
+                            <strong><?= parcelText($actions[$move['action']] ?? $move['action']) ?> · <?= (int) $move['quantity'] ?> unité(s)</strong>
+                            <span><?= isset($locations[$move['from_bucket']]) ? $locations[$move['from_bucket']] . ' → ' : '' ?><?= $locations[$move['to_bucket']] ?? '' ?></span>
+                            <small><?= parcelText(date('d/m/Y à H:i', strtotime($move['occurred_at']))) ?> ·
+                                <?= parcelText($roles[$move['actor_role']] ?? $move['actor_role']) ?>
+                                <?= $move['actor_id'] ? '#' . (int) $move['actor_id'] : '' ?>
+                                <?= $move['actor_name'] ? ' · ' . parcelText($move['actor_name']) : '' ?>
+                                <?= $move['pickup_ref'] ? ' · ' . parcelText($move['pickup_ref']) : '' ?>
+                            </small>
+                        </li>
+                    <?php endforeach; ?>
+                </ol>
+                <?php if ($legacy): ?>
+                    <details><summary>Historique précédent</summary>
+                        <ol><?php foreach ($legacy as $event): ?>
+                            <li><strong><?= parcelText($event['statu']) ?></strong>
+                                <span><?= parcelText($event['commentaire']) ?></span>
+                                <small><?= parcelText(date('d/m/Y à H:i', strtotime($event['creation_date'])) . ' · ' . $event['action_par']) ?></small>
+                            </li>
+                        <?php endforeach; ?></ol>
+                    </details>
+                <?php endif; ?>
+                <?php if ($historyPage > 1 || $more): ?>
+                    <nav class="stock-heading-row mt-3" aria-label="Pages de l’historique">
+                        <?php if ($historyPage > 1): ?><a class="btn btn-outline-secondary" href="<?= parcelText($url(['mouvements' => $historyId, 'page_mouvements' => $historyPage - 1])) ?>#stock-history">Précédent</a><?php endif; ?>
+                        <span>Page <?= $historyPage ?></span>
+                        <?php if ($more): ?><a class="btn btn-outline-secondary" href="<?= parcelText($url(['mouvements' => $historyId, 'page_mouvements' => $historyPage + 1])) ?>#stock-history">Suivant</a><?php endif; ?>
+                    </nav>
+                <?php endif; ?>
+            <?php endif; ?>
+        </section>
+    <?php endif; ?>
+    <section class="card stock-card" aria-labelledby="stock-search-title">
+        <h2 id="stock-search-title"><i class="ti ti-filter" aria-hidden="true"></i> Rechercher dans le stock</h2>
+        <form class="stock-grid stock-filter" action="<?= parcelText($base) ?>" method="get" role="search">
+            <div><label class="form-label" for="stock-search">Produit, catégorie ou référence</label>
+                <input class="form-control" type="search" id="stock-search" name="q" value="<?= parcelText($search) ?>" maxlength="100"></div>
+            <div><label class="form-label" for="stock-status">État</label>
+                <select class="form-select" id="stock-status" name="statu">
+                    <option value="">Tous les états</option>
+                    <?php foreach ($stateOptions as $key => $label): ?>
+                        <option value="<?= parcelText($key) ?>" <?= $key === $status ? 'selected' : '' ?>><?= parcelText($label) ?></option>
+                    <?php endforeach; ?>
+                </select></div>
+            <div class="stock-heading-row"><button class="btn btn-primary">Filtrer</button>
+                <?php if ($search !== '' || $status !== ''): ?><a class="btn btn-outline-secondary" href="<?= parcelText($base) ?>">Réinitialiser</a><?php endif; ?></div>
+        </form>
+    </section>
+    <?php if (!$catalog): ?><p class="stock-empty">Aucun produit ne correspond à cette liste.</p><?php endif; ?>
+    <?php foreach ($catalog as $group): ?>
+        <article class="card stock-card stock-product">
+            <header class="stock-heading-row">
+                <div class="stock-product-heading">
+                    <span class="stock-preview">
+                        <?php if ($photo = sellerStockPhoto($group['photo'])): ?><img src="<?= parcelText($photo) ?>" alt="" loading="lazy">
+                        <?php else: ?><i class="ti ti-package" aria-hidden="true"></i><?php endif; ?>
+                    </span>
+                    <div>
+                        <h2><?= parcelText($group['name']) ?></h2>
+                        <span><?= parcelText($group['reference']) ?><?= $group['category'] ? ' · ' . parcelText($group['category']) : '' ?></span>
+                    </div>
+                </div>
+                <?php if ($group['has_variants']): ?><small><?= count($group['items']) ?> variante(s) affichée(s)</small><?php endif; ?>
+            </header>
+            <?php if ($group['description']): ?><p class="stock-description"><?= parcelText($group['description']) ?></p><?php endif; ?>
+            <ul class="stock-items">
+                <?php foreach ($group['items'] as $item): ?>
+                    <li class="stock-item<?= $group['has_variants'] ? '' : ' stock-item-basic' ?>">
+                        <?php $showState = (!$item['quantities']['hub'] && $item['statu'] === 'Valide')
+                            || !in_array($item['statu'], ['En Attente', 'En Attente Ramassage', 'Ramassé', 'Valide'], true); ?>
+                        <?php if ($group['has_variants'] || $showState): ?>
+                        <div class="stock-product-heading">
+                            <?php if ($group['has_variants'] && ($photo = sellerStockPhoto($item['photo']))): ?>
+                                <span class="stock-preview stock-preview-small"><img src="<?= parcelText($photo) ?>" alt="" loading="lazy"></span>
+                            <?php endif; ?>
+                            <div>
+                                <?php if ($group['has_variants']): ?><strong><?= parcelText($item['title']) ?></strong><small><?= parcelText($item['stock_id']) ?></small><?php endif; ?>
+                                <?php if (!$item['quantities']['hub'] && $item['statu'] === 'Valide'): ?><span class="stock-badge">Reçu · solde hub nul</span>
+                                <?php elseif (!in_array($item['statu'], ['En Attente', 'En Attente Ramassage', 'Ramassé', 'Valide'], true)): ?>
+                                    <span class="stock-badge"><?= parcelText($item['statu']) ?></span>
+                                <?php endif; ?>
                             </div>
                         </div>
-                    </div>
-                    <?php include 'includes/Footer.php'; ?>
-                    <div class="content-backdrop fade"></div>
-                </div>
-            </div>
-        </div>
-        <div class="layout-overlay layout-menu-toggle"></div>
-        <div class="drag-target"></div>
-    </div>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/jquery/jquery.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/popper/popper.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/js/bootstrap.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/node-waves/node-waves.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/hammer/hammer.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/js/menu.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/bootstrap-datepicker/bootstrap-datepicker.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/js/main.js"></script>
-    <script src="<?= Cdn_URL_ ?>assets/ajax/Get_Historique.js"></script>
-    <script>
-        var dt_ajax_table = $('#ListArticles');
-        if (dt_ajax_table.length) {
-            var dt_ajax = dt_ajax_table.dataTable({
-                processing: true,
-                order: [],
-                dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6 d-flex justify-content-center justify-content-md-end mt-n6 mt-md-0"f>><"table-responsive"t><"row"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
-                language: {
-                    paginate: {
-                        next: '<i class="ti ti-chevron-right ti-sm"></i>',
-                        previous: '<i class="ti ti-chevron-left ti-sm"></i>'
-                    }
-                }
-            });
-        }
-    </script>
-</body>
-
-</html>
+                        <?php endif; ?>
+                        <dl class="stock-item-quantities">
+                            <?php foreach ($buckets as $key => [$label]): ?>
+                                <div><dt><?= $label ?></dt><dd class="stock-badge" data-tone="<?= $item['quantities'][$key] ? $key : 'empty' ?>"><?= (int) $item['quantities'][$key] ?></dd></div>
+                            <?php endforeach; ?>
+                        </dl>
+                        <div class="stock-item-actions">
+                            <?php if ($mayPickup && $item['quantities']['seller'] && in_array($item['statu'], ['En Attente', 'Valide'], true)): ?>
+                                <a class="btn btn-outline-primary" href="<?= Vendeur_URL_ ?>Nouvelle_Ramassage_Stock?stock=<?= (int) $item['id'] ?>">Préparer le ramassage</a>
+                            <?php endif; ?>
+                            <a class="btn btn-outline-secondary" href="<?= parcelText($url(['mouvements' => $item['id']])) ?>#stock-history"
+                                aria-label="<?= parcelText('Historique · ' . $item['stock_id']) ?>"><i class="ti ti-history" aria-hidden="true"></i> Historique</a>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </article>
+    <?php endforeach; ?>
+    <?php if ($pages > 1): ?>
+        <nav class="stock-heading-row" aria-label="Pages du stock">
+            <?php if ($page > 1): ?><a class="btn btn-outline-secondary" href="<?= parcelText($url(['page' => $page - 1])) ?>">Précédent</a><?php endif; ?>
+            <span>Page <?= $page ?> sur <?= $pages ?></span>
+            <?php if ($page < $pages): ?><a class="btn btn-outline-secondary" href="<?= parcelText($url(['page' => $page + 1])) ?>">Suivant</a><?php endif; ?>
+        </nav>
+    <?php endif; ?>
+<?php };
+require __DIR__ . '/includes/Stock_Page.php';

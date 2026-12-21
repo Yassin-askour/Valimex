@@ -18,7 +18,7 @@ function sellerPickupEditOptions(PDO $pdo, array $bon): array
 {
     if ($bon['type'] === 'Stock') {
         $stmt = $pdo->prepare("SELECT id AS entry, stock_id AS code, title FROM stock
-            WHERE vendeur_id = ? AND statu = 'En Attente' AND NULLIF(ramassage_id, '') IS NULL ORDER BY id DESC");
+            WHERE vendeur_id = ? AND product_id IS NULL AND statu = 'En Attente' AND NULLIF(ramassage_id, '') IS NULL ORDER BY id DESC");
     } else {
         $stmt = $pdo->prepare('SELECT e.tracking_code AS entry, e.tracking_code AS code, e.title
             FROM active_expeditions e WHERE ' . sellerPickupEligibleSql() . ' ORDER BY e.id DESC');
@@ -152,7 +152,7 @@ function sellerPickupManage(PDO $pdo, int $seller, string $actorName, string $re
             $slots = sellerPickupSlots($add);
             if ($stock) {
                 $query = $pdo->prepare("SELECT CAST(s.id AS CHAR) FROM stock s WHERE s.vendeur_id = ?
-                    AND s.statu = 'En Attente' AND NULLIF(s.ramassage_id, '') IS NULL AND CAST(s.id AS CHAR) IN ($slots)
+                    AND s.product_id IS NULL AND s.statu = 'En Attente' AND NULLIF(s.ramassage_id, '') IS NULL AND CAST(s.id AS CHAR) IN ($slots)
                     AND NOT EXISTS (SELECT 1 FROM ramassage r WHERE r.vendeur_id = s.vendeur_id AND r.type = 'Stock'
                         AND r.statu NOT IN ('Annulé', 'Ramassage Annulé')
                         AND FIND_IN_SET(s.id, REPLACE(r.colis_list, ' ', '')) > 0)");
@@ -192,6 +192,7 @@ function sellerPickupManage(PDO $pdo, int $seller, string $actorName, string $re
                 'colis' => 'UPDATE colis SET statu = ?, ramassage_id = NULL',
                 'stock' => 'UPDATE stock SET statu = ?, ramassage_id = NULL',
             };
+            if ($stock) stockReturnToSeller($pdo, $item, (int) $item['quantites_totale'], $bon['ramassage_id'], $delete ? 'cancelled' : 'removed');
             parcelOperationNote($pdo, $note);
             $pdo->prepare($sql . ' WHERE id = ? AND vendeur_id = ?')->execute([$prior[$entry], $item['id'], $seller]);
             // These raw states are already carried by the append-only parcel log and are absent from the legacy enum.
@@ -205,6 +206,8 @@ function sellerPickupManage(PDO $pdo, int $seller, string $actorName, string $re
             if ($stock) {
                 $pdo->prepare("UPDATE stock SET statu = 'En Attente Ramassage', ramassage_id = ? WHERE id = ? AND vendeur_id = ?")
                     ->execute([$bon['ramassage_id'], $item['id'], $seller]);
+                stockMovement($pdo, (int) $item['id'], $seller, 'requested', (int) $item['quantites_totale'],
+                    'seller', 'requested', $bon['ramassage_id']);
             } else {
                 $pdo->prepare("UPDATE expeditions SET statut = 'En Attente Ramassage', bon_ramassage_id = ?, bon_ramassage_ref = ?,
                     tarif = ?, frais_retour = ?, frais_refus = ?, delai_min_confirme = ?, delai_max_confirme = ?,
