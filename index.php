@@ -1,11 +1,13 @@
 <?php
 require __DIR__ . '/Landing_Assets/valimex-copy.php';
 require_once __DIR__ . '/Config/Portal_Urls.php';
+require_once __DIR__ . '/Config/Seller_Legal.php';
 
 $portalBases = valimexPortalBases('', 'Vendeur');
 $login = $portalBases['seller'] . 'Connecter';
 $loginIcons = ['admin' => 'shield-check', 'courier' => 'truck-delivery', 'seller' => 'building-store'];
 $register = $portalBases['seller'] . 'Inscription';
+$sellerLegalLinks = sellerLegalLinks($portalBases['seller'], $language);
 $pricing = 'Tarifs' . $languageQuery;
 $logo = 'Landing_Assets/img/valimex/wordmark-purple.png';
 $navigation = [
@@ -216,6 +218,9 @@ $trackingMessage = $submitted ? $t($trackingError ? 'track_invalid' : 'track_una
                     <a href="<?= $pricing ?>"><?= $t('rates') ?></a>
                     <a href="#suivi"><?= $t('tracking') ?></a>
                     <a href="#faq"><?= $t('faq_title') ?></a>
+                    <?php foreach ($sellerLegalLinks as [$legalHref, $legalLabel]): ?>
+                        <a href="<?= htmlspecialchars($legalHref, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($legalLabel, ENT_QUOTES, 'UTF-8') ?></a>
+                    <?php endforeach; ?>
                 </nav>
                 <div class="footer-contact">
                     <h2><?= $t('contact') ?></h2>

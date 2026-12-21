@@ -34,6 +34,31 @@
 
     const form = root.querySelector('.auth-form');
     if (!form) return;
+    const acceptance = form.elements.seller_legal_acceptance;
+    if (acceptance) {
+        const error = document.getElementById('seller-legal-error');
+        const showRequired = () => {
+            error.textContent = acceptance.dataset.requiredMessage;
+            error.hidden = false;
+            acceptance.setAttribute('aria-invalid', 'true');
+        };
+        acceptance.addEventListener('invalid', showRequired);
+        acceptance.addEventListener('change', () => {
+            if (acceptance.checked) {
+                error.hidden = true;
+                acceptance.removeAttribute('aria-invalid');
+            }
+        });
+        const requireAcceptance = (event) => {
+            if (acceptance.checked) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            showRequired();
+            acceptance.focus();
+        };
+        form.addEventListener('submit', requireAcceptance, true);
+        form.querySelector('button[type="submit"]').addEventListener('click', requireAcceptance, true);
+    }
     if (root.querySelector('#auth-feedback')) form.setAttribute('aria-describedby', 'auth-feedback');
     const brand = form.elements.brand_name;
     brand?.addEventListener('input', () => {

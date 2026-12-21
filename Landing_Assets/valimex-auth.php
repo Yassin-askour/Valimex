@@ -86,8 +86,8 @@ function publicAuthStart(string $role, string $layout, string $title, string $in
             <script defer src="<?= Cdn_URL_ ?>assets/vendor/libs/@form-validation/auto-focus.js"></script>
             <script defer src="<?= Cdn_URL_ ?>assets/js/pages-auth.js?v=3"></script>
         <?php endif; ?>
-        <link rel="stylesheet" href="<?= publicPageText(publicPageAsset('css/valimex-auth.css?v=2')) ?>">
-        <script defer src="<?= publicPageText(publicPageAsset('js/valimex-auth.js?v=2')) ?>"></script>
+        <link rel="stylesheet" href="<?= publicPageText(publicPageAsset('css/valimex-auth.css?v=3')) ?>">
+        <script defer src="<?= publicPageText(publicPageAsset('js/valimex-auth.js?v=3')) ?>"></script>
     </head>
     <body>
         <header class="auth-header">
@@ -120,12 +120,20 @@ function publicAuthStart(string $role, string $layout, string $title, string $in
                 <?php if ($role !== 'public') publicAuthNotice($roleClass === 'administration' && $layout === 'login' ? 'admin_login_error' : 'error');
 }
 
-function publicAuthEnd(): void
+function publicAuthEnd(array $legalLinks = [], string $language = 'fr'): void
 {
     ?>
             </section>
         </main>
-        <footer class="auth-footer auth-shell">© <?= gmdate('Y') ?> VALIMEX</footer>
+        <footer class="auth-footer auth-shell">© <?= gmdate('Y') ?> VALIMEX
+            <?php if ($legalLinks): ?>
+                <nav class="auth-legal-links" lang="<?= $language ?>" dir="<?= $language === 'ar' ? 'rtl' : 'ltr' ?>" aria-label="<?= $language === 'ar' ? 'الوثائق القانونية' : 'Documents légaux' ?>">
+                    <?php foreach ($legalLinks as [$href, $label]): ?>
+                        <a href="<?= publicPageText($href) ?>" target="_blank" rel="noopener"><?= publicPageText($label) ?></a>
+                    <?php endforeach; ?>
+                </nav>
+            <?php endif; ?>
+        </footer>
     </body>
     </html>
     <?php
@@ -146,14 +154,14 @@ function publicAuthPassword(string $id, string $label, string $autocomplete, boo
     <?php
 }
 
-function publicAuthCity(array $cities): void
+function publicAuthCity(array $cities, string $selected = ''): void
 {
     ?>
     <div class="auth-field auth-city mb-6">
         <label for="Select_Ville" id="seller-city-label">Ville <span aria-hidden="true">*</span></label>
         <select id="Select_Ville" name="ville" class="form-control" required data-style="form-control" data-width="100%" data-live-search="true">
             <option value="">Sélectionnez votre ville</option>
-            <?php foreach ($cities as $city): ?><option value="<?= publicPageText($city) ?>"><?= publicPageText($city) ?></option><?php endforeach; ?>
+            <?php foreach ($cities as $city): ?><option value="<?= publicPageText($city) ?>"<?= $city === $selected ? ' selected' : '' ?>><?= publicPageText($city) ?></option><?php endforeach; ?>
         </select>
     </div>
     <?php

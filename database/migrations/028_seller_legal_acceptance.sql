@@ -1,0 +1,4 @@
+ALTER TABLE vendeurs
+    ADD COLUMN IF NOT EXISTS terms_accepted_version VARCHAR(64) DEFAULT NULL,
+    ADD COLUMN IF NOT EXISTS privacy_accepted_version VARCHAR(64) DEFAULT NULL,
+    ADD COLUMN IF NOT EXISTS legal_accepted_at DATETIME DEFAULT NULL;
