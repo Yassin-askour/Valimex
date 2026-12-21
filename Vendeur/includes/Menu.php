@@ -24,6 +24,7 @@ $sellerMenu = [
             ['Lots Excel', 'Multi_Colis_List'],
         ], 'ti-file-spreadsheet'],
         ['Demande de ramassage', $pickupRoute, 'ti-truck-loading'],
+        ['Liste des ramassages', 'List_Ramassage', 'ti-list-details'],
         ['Gestion de stock', [
             ['Ajouter du stock', 'Nouveau_Stock'],
             ['Liste des stocks', [
@@ -73,7 +74,10 @@ $isSellerMenuItem = static function (array $item) use (&$isSellerMenuItem, $sell
             || ($target === $sellerParent && $item['category'] === 'tous');
     }
     if ($target === $pickupRoute) {
-        return in_array($sellerRoute, [$pickupRoute, 'List_Ramassage', 'Detail_Ramassage', 'Nouvelle_Ramassage_Stock'], true);
+        return in_array($sellerRoute, [$pickupRoute, 'Detail_Ramassage', 'Nouvelle_Ramassage_Stock'], true);
+    }
+    if ($target === 'List_Ramassage') {
+        return $sellerRoute === $target;
     }
 
     $status = $item[3] ?? '';
@@ -100,7 +104,7 @@ $renderSellerMenu = static function (array $items) use (&$renderSellerMenu, &$se
                 </a>
                 <ul class="menu-sub" id="<?= $menuId ?>"><?php $renderSellerMenu($target); ?></ul>
             <?php else:
-                $href = $target === $pickupRoute ? Vendeur_URL_ . $target : $target;
+                $href = in_array($target, [$pickupRoute, 'List_Ramassage'], true) ? Vendeur_URL_ . $target : $target;
                 if ($category !== null && $category !== 'tous') $href .= '?categorie=' . rawurlencode($category);
                 if (!empty($item[3])) $href .= '?statu=' . rawurlencode($item[3]);
                 ?>
